@@ -1,0 +1,31 @@
+# FFI 层：自造词增删查的返回码与 list_custom_words 的 JSON（键序、按编码排序、同码多词、特殊字符转义）
+init data/wubi86.txt
+list_custom_words
+add_custom_word 戈戈
+add_custom_word 晗戈
+add_custom_word 中华民国
+add_custom_word 晗晗
+add_custom_word 戈晗
+add_custom_word 晗戈
+add_custom_word 中国
+list_custom_words
+preview_word_code 戈晗
+remove_custom_word 戈晗 xxxx
+remove_custom_word 戈晗 \e
+remove_custom_word \e \e
+list_custom_words
+add_user_word kk 引"号\\斜\t
+add_user_word kk 普通
+list_custom_words
+save_user_dict
+remove_custom_word 晗晗 jwjw
+remove_custom_word 戈戈 agag
+remove_custom_word 戈戈 agag
+list_custom_words
+key a
+key g
+key a
+key g
+get_candidates
+escape
+save_user_dict

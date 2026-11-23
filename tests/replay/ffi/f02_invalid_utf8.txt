@@ -1,0 +1,31 @@
+# FFI 层：非法 UTF-8 / 截断多字节 / 内嵌 NUL 的字符串参数（按 to_string_lossy 修正，不崩溃）
+init data/\xffwubi86.txt
+init_pinyin data/wubi86.txt data/\xc0\x80pinyin.txt
+has_pinyin
+init_pinyin data/wubi86.txt data/pinyin.txt\x00garbage
+has_pinyin
+preview_word_code \xff\xfe
+preview_word_code 晗\xe6\x88
+preview_word_code \xe6\x99\x97\xe6\x88\x88
+preview_word_code 晗戈\x00\xff
+add_custom_word 晗\xff
+add_custom_word \xed\xa0\x80戈
+add_custom_word \xf4\x90\x80\x80
+add_custom_word \xe6\x99\x97\xe6\x88\x88\x00\xff
+list_custom_words
+remove_custom_word \xff jwag
+remove_custom_word 晗戈 jw\xffag
+remove_custom_word 晗戈\x00x jwag\x00y
+list_custom_words
+add_user_word \xffq 坏码
+add_user_word aw \xc3
+add_user_word ax \xe0\x80\x80\xf0\x80\x80\x80
+save_user_dict
+key a
+key w
+get_candidates
+escape
+save_user_dict @saved
+load_user_dict \xff@saved
+list_custom_words
+save_user_dict

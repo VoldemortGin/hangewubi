@@ -1,0 +1,38 @@
+# FFI 层：用户词典「保存 → 以不同参数重新初始化（重建、词典清空）→ 加载」往返；相同参数重复初始化保留用户词典
+init data/wubi86.txt
+add_user_word xy 自造
+add_custom_word 晗戈
+add_custom_word 中华民国
+list_custom_words
+init data/wubi86.txt
+list_custom_words
+key x
+key y
+escape
+save_user_dict @saved
+init_pinyin data/wubi86.txt data/pinyin.txt
+list_custom_words
+key x
+key y
+escape
+load_user_dict @saved
+list_custom_words
+key x
+key y
+space
+key j
+key w
+key a
+key g
+space
+save_user_dict @saved
+init_pinyin data/wubi86.txt data/pinyin.txt
+save_user_dict
+init data/wubi86.txt
+load_user_dict @saved
+save_user_dict
+remove_custom_word 晗戈 jwag
+remove_custom_word 晗戈 jwag
+list_custom_words
+load_user_dict @saved
+list_custom_words

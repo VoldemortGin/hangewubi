@@ -1,0 +1,31 @@
+# FFI 层：初始化时码表 / 拼音路径不存在、为目录、为空串；失败时保留原引擎
+init_pinyin tests/replay/fixtures/no_such_dict.txt tests/replay/fixtures/no_such_pinyin.txt
+has_pinyin
+key a
+init_pinyin data tests/replay/fixtures
+has_pinyin
+init_pinyin \e \e
+init_pinyin data/wubi86.txt tests/replay/fixtures/no_such_pinyin.txt
+has_pinyin
+key z
+key a
+escape
+add_user_word xy 自造
+init_pinyin data/wubi86.txt tests/replay/fixtures
+has_pinyin
+key x
+key y
+escape
+init_pinyin data/wubi86.txt \e
+has_pinyin
+init_pinyin data/wubi86.txt data
+has_pinyin
+init tests/replay/fixtures/no_such_dict.txt
+key x
+key y
+escape
+init_pinyin tests/replay/fixtures/user_dict_basic.json data/pinyin.txt
+has_pinyin
+key x
+key y
+escape

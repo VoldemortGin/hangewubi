@@ -1,0 +1,23 @@
+# FFI 层：已初始化引擎上对每个可空字符串参数传 NULL（均为安全默认值，且不影响引擎）
+init_pinyin data/wubi86.txt data/pinyin.txt
+key a
+preview_word_code -
+add_custom_word -
+remove_custom_word - -
+remove_custom_word 晗戈 -
+remove_custom_word - jwag
+add_user_word - -
+add_user_word xy -
+add_user_word - 自造
+save_user_dict -
+load_user_dict -
+list_custom_words
+get_buffer
+init_pinyin data/wubi86.txt -
+has_pinyin
+key a
+init -
+init_pinyin - -
+has_pinyin
+key a
+space
