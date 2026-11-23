@@ -3,7 +3,7 @@ package hangewubi
 
 import (
 	"fmt"
-	"sort"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -869,11 +869,14 @@ func (e *InputEngine) startAssociation(text string) {
 	for i, u := range e.userDict.CustomWithTextPrefix(text) {
 		add(u.Text, min(u.Weight, MaxDictWeight), true, base+i)
 	}
-	sort.SliceStable(list, func(i, j int) bool {
-		if list[i].Weight != list[j].Weight {
-			return list[i].Weight > list[j].Weight
+	slices.SortStableFunc(list, func(a, b Candidate) int {
+		if a.Weight != b.Weight {
+			if a.Weight > b.Weight {
+				return -1
+			}
+			return 1
 		}
-		return list[i].OriginIndex < list[j].OriginIndex
+		return a.OriginIndex - b.OriginIndex
 	})
 	seen := make(map[string]struct{})
 	kept := list[:0]
@@ -917,15 +920,17 @@ func (e *InputEngine) isTempPinyin() bool {
 
 // sortCandidates 确定性多级稳定排序：权重降序 → 编码长度升序 → origin_index 升序
 func sortCandidates(list []Candidate) {
-	sort.SliceStable(list, func(i, j int) bool {
-		a, b := &list[i], &list[j]
+	slices.SortStableFunc(list, func(a, b Candidate) int {
 		if a.Weight != b.Weight {
-			return a.Weight > b.Weight
+			if a.Weight > b.Weight {
+				return -1
+			}
+			return 1
 		}
 		if len(a.Code) != len(b.Code) {
-			return len(a.Code) < len(b.Code)
+			return len(a.Code) - len(b.Code)
 		}
-		return a.OriginIndex < b.OriginIndex
+		return a.OriginIndex - b.OriginIndex
 	})
 }
 

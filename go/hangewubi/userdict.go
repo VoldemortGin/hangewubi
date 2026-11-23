@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -153,47 +154,79 @@ func (u *UserDict) CustomEntries() []*UserEntry {
 	return list
 }
 
+// indexedEntry 词条及其在所属编码列表中的下标：按 (编码, 下标) 比较即复现「编码字节序遍历、
+// 同码按列表顺序」的收集顺序，用作稳定排序的最终决胜键，从而不必每次先排序全部编码键
+type indexedEntry struct {
+	e *UserEntry
+	i int
+}
+
+// sortIndexed 按 primary 排序，primary 相等时按 (编码, 下标) 决胜（与先按编码键序收集再稳定排序等价），
+// 返回词条列表
+func sortIndexed(list []indexedEntry, primary func(a, b *UserEntry) int) []*UserEntry {
+	slices.SortFunc(list, func(a, b indexedEntry) int {
+		if c := primary(a.e, b.e); c != 0 {
+			return c
+		}
+		if c := strings.Compare(a.e.Code, b.e.Code); c != 0 {
+			return c
+		}
+		return a.i - b.i
+	})
+	if len(list) == 0 {
+		return nil
+	}
+	out := make([]*UserEntry, len(list))
+	for k, x := range list {
+		out[k] = x.e
+	}
+	return out
+}
+
 // CustomLongerThan 编码以 prefix 开头且更长的自造词（前缀匹配补充），权重降序 → 编码 → 词
 func (u *UserDict) CustomLongerThan(prefix string) []*UserEntry {
-	var list []*UserEntry
-	for _, code := range u.sortedCodes() {
+	var list []indexedEntry
+	for code, v := range u.entries {
 		if len(code) <= len(prefix) || !strings.HasPrefix(code, prefix) {
 			continue
 		}
-		v := u.entries[code]
 		for i := range v {
 			if v[i].Custom {
-				list = append(list, &v[i])
+				list = append(list, indexedEntry{&v[i], i})
 			}
 		}
 	}
-	sort.SliceStable(list, func(i, j int) bool {
-		a, b := list[i], list[j]
+	return sortIndexed(list, func(a, b *UserEntry) int {
 		if a.Weight != b.Weight {
-			return a.Weight > b.Weight
+			if a.Weight > b.Weight {
+				return -1
+			}
+			return 1
 		}
-		if a.Code != b.Code {
-			return a.Code < b.Code
+		if c := strings.Compare(a.Code, b.Code); c != 0 {
+			return c
 		}
-		return a.Text < b.Text
+		return strings.Compare(a.Text, b.Text)
 	})
-	return list
 }
 
 // CustomWithTextPrefix 联想：文本以 prefix 开头且比它长的自造词（每次实时扫描，增删即时生效）
 func (u *UserDict) CustomWithTextPrefix(prefix string) []*UserEntry {
-	var list []*UserEntry
-	for _, code := range u.sortedCodes() {
-		v := u.entries[code]
+	var list []indexedEntry
+	for _, v := range u.entries {
 		for i := range v {
 			e := &v[i]
 			if e.Custom && len(e.Text) > len(prefix) && strings.HasPrefix(e.Text, prefix) {
-				list = append(list, e)
+				list = append(list, indexedEntry{e, i})
 			}
 		}
 	}
-	sortByCodeText(list)
-	return list
+	return sortIndexed(list, func(a, b *UserEntry) int {
+		if c := strings.Compare(a.Code, b.Code); c != 0 {
+			return c
+		}
+		return strings.Compare(a.Text, b.Text)
+	})
 }
 
 // HasCustomPrefix 是否存在编码以 prefix 开头（含相等）的自造词
@@ -260,11 +293,14 @@ func (u *UserDict) Lookup(code string) []*UserEntry {
 	for i := range v {
 		list[i] = &v[i]
 	}
-	sort.SliceStable(list, func(i, j int) bool {
-		if list[i].Weight != list[j].Weight {
-			return list[i].Weight > list[j].Weight
+	slices.SortStableFunc(list, func(a, b *UserEntry) int {
+		if a.Weight != b.Weight {
+			if a.Weight > b.Weight {
+				return -1
+			}
+			return 1
 		}
-		return list[i].Text < list[j].Text
+		return strings.Compare(a.Text, b.Text)
 	})
 	return list
 }

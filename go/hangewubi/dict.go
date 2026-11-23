@@ -4,7 +4,7 @@ package hangewubi
 import (
 	"errors"
 	"os"
-	"sort"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -232,18 +232,82 @@ func (d *DictEngine) PhraseCode(word string) (string, bool) {
 	return code.String(), true
 }
 
-// sortDictEntries 稳定排序：权重降序 → 编码长度升序 → 出现序升序
+// compareDictEntries 权重降序 → 编码长度升序 → 出现序升序。
+// 同一码表内出现序唯一，故这是全序：稳定与不稳定排序结果相同。
+func compareDictEntries(a, b *DictEntry) int {
+	if a.Weight != b.Weight {
+		if a.Weight > b.Weight {
+			return -1
+		}
+		return 1
+	}
+	if len(a.Code) != len(b.Code) {
+		return len(a.Code) - len(b.Code)
+	}
+	return a.OriginIndex - b.OriginIndex
+}
+
+// sortDictEntries 排序：权重降序 → 编码长度升序 → 出现序升序
 func sortDictEntries(list []*DictEntry) {
-	sort.SliceStable(list, func(i, j int) bool {
-		a, b := list[i], list[j]
-		if a.Weight != b.Weight {
-			return a.Weight > b.Weight
+	slices.SortFunc(list, compareDictEntries)
+}
+
+// topEntries 按 compareDictEntries 只保留最靠前的 k 个条目（大顶堆，堆顶为入选者中最靠后的），
+// 等价于对全部候选排序后取前 k 个，但只需 O(n log k) 且不必先收集全部候选
+type topEntries struct {
+	k    int
+	heap []*DictEntry
+}
+
+func newTopEntries(k int) *topEntries {
+	return &topEntries{k: k, heap: make([]*DictEntry, 0, max(k, 0))}
+}
+
+// push 候选入选判定；keep 非 nil 时为过滤条件，只在候选会入选时才求值（过滤条件须无副作用）
+func (t *topEntries) push(e *DictEntry, keep func(*DictEntry) bool) {
+	h := t.heap
+	if len(h) >= t.k && (t.k <= 0 || compareDictEntries(e, h[0]) >= 0) {
+		return
+	}
+	if keep != nil && !keep(e) {
+		return
+	}
+	var i int
+	if len(h) < t.k {
+		h = append(h, e)
+		i = len(h) - 1
+		for i > 0 {
+			p := (i - 1) / 2
+			if compareDictEntries(h[p], h[i]) >= 0 {
+				break
+			}
+			h[p], h[i] = h[i], h[p]
+			i = p
 		}
-		if len(a.Code) != len(b.Code) {
-			return len(a.Code) < len(b.Code)
+	} else {
+		h[0] = e
+		for {
+			l, worst := 2*i+1, i
+			if l < len(h) && compareDictEntries(h[l], h[worst]) > 0 {
+				worst = l
+			}
+			if r := l + 1; r < len(h) && compareDictEntries(h[r], h[worst]) > 0 {
+				worst = r
+			}
+			if worst == i {
+				break
+			}
+			h[i], h[worst] = h[worst], h[i]
+			i = worst
 		}
-		return a.OriginIndex < b.OriginIndex
-	})
+	}
+	t.heap = h
+}
+
+// sorted 入选条目按序排列
+func (t *topEntries) sorted() []*DictEntry {
+	sortDictEntries(t.heap)
+	return t.heap
 }
 
 func (d *DictEngine) entriesOf(indices []int) []*DictEntry {
@@ -276,18 +340,17 @@ func (d *DictEngine) LookupWildcard(pattern string) []*DictEntry {
 }
 
 // Lookup 查询候选词（综合方法）：
-// 含 z 且启用万能键时用通配符匹配；否则先精确匹配，再前缀匹配补充（补充只带全为汉字的条目）
+// 含 z 且启用万能键时用通配符匹配；否则先精确匹配，再前缀匹配补充（补充只带全为汉字的条目）。
+// 结果与「全量排序后截取 / 去重补充」逐项相同，只是用堆选前 maxResults 个，避免每键排序整棵子树。
 func (d *DictEngine) Lookup(input string, wildcardEnabled bool, maxResults int) []*DictEntry {
 	if input == "" {
 		return nil
 	}
 
 	if wildcardEnabled && strings.Contains(input, "z") {
-		results := d.LookupWildcard(input)
-		if len(results) > maxResults {
-			results = results[:maxResults]
-		}
-		return results
+		top := newTopEntries(maxResults)
+		wildcardEach(&d.trie.root, input, 0, func(i int) { top.push(&d.entries[i], nil) })
+		return top.sorted()
 	}
 
 	// 精确匹配放前面
@@ -296,42 +359,74 @@ func (d *DictEngine) Lookup(input string, wildcardEnabled bool, maxResults int) 
 		return exact[:maxResults]
 	}
 
-	// 用前缀匹配补充
-	prefix := d.LookupPrefix(input)
-	var results []*DictEntry
-	type key struct{ code, text string }
-	seen := make(map[key]struct{})
-	insert := func(e *DictEntry) bool {
-		k := key{e.Code, e.Text}
-		if _, ok := seen[k]; ok {
-			return false
+	// 精确匹配（编码长度 == 输入长度，即编码等于输入）去重：同码，故按词去重、保留先出现者
+	results := make([]*DictEntry, 0, max(maxResults, 0))
+	for k, e := range exact {
+		dup := false
+		for _, prev := range exact[:k] {
+			if prev.Text == e.Text {
+				dup = true
+				break
+			}
 		}
-		seen[k] = struct{}{}
-		return true
-	}
-
-	// 先加精确匹配（编码长度 == 输入长度）
-	for _, e := range prefix {
-		if len(e.Code) == len(input) && insert(e) {
+		if !dup {
 			results = append(results, e)
 		}
+	}
+	need := maxResults - len(results)
+	node := d.trie.find(input)
+	if need <= 0 || node == nil {
+		return results
 	}
 
 	// 再加前缀匹配（编码长度 > 输入长度）：只补充全为汉字的条目，
 	// 假名、希腊字母等符号条目只在输入完整编码时（精确匹配）出现
-	for _, e := range prefix {
-		if len(e.Code) > len(input) && allHan(e.Text) && insert(e) {
-			results = append(results, e)
+	keep := func(e *DictEntry) bool { return allHan(e.Text) }
+	top := newTopEntries(need)
+	eachValue(node, func(i int) {
+		if e := &d.entries[i]; len(e.Code) > len(input) {
+			top.push(e, keep)
 		}
+	})
+	longer := top.sorted()
+	if !hasDupCodeText(longer) {
+		return append(results, longer...)
+	}
+
+	// 前 need 个里有同码同词的重复条目（码表重复行）：退回全量排序后按序去重补足
+	var all []*DictEntry
+	eachValue(node, func(i int) {
+		if e := &d.entries[i]; len(e.Code) > len(input) && allHan(e.Text) {
+			all = append(all, e)
+		}
+	})
+	sortDictEntries(all)
+	type key struct{ code, text string }
+	seen := make(map[key]struct{})
+	for _, e := range all {
 		if len(results) >= maxResults {
 			break
 		}
-	}
-
-	if len(results) > maxResults {
-		results = results[:maxResults]
+		k := key{e.Code, e.Text}
+		if _, ok := seen[k]; ok {
+			continue
+		}
+		seen[k] = struct{}{}
+		results = append(results, e)
 	}
 	return results
+}
+
+// hasDupCodeText 列表中是否有同码同词的条目
+func hasDupCodeText(list []*DictEntry) bool {
+	for i, a := range list {
+		for _, b := range list[:i] {
+			if a.Code == b.Code && a.Text == b.Text {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // HasPrefix 码表中是否存在 Lookup 会匹配到的条目（同口径：含 z 通配时走等长通配，否则前缀）
@@ -340,7 +435,7 @@ func (d *DictEngine) HasPrefix(input string, wildcardEnabled bool) bool {
 		return false
 	}
 	if wildcardEnabled && strings.Contains(input, "z") {
-		return len(d.trie.WildcardMatch(input)) > 0
+		return wildcardAny(&d.trie.root, input, 0)
 	}
 	return d.trie.HasPrefix(input)
 }

@@ -92,29 +92,62 @@ func (t *Trie) HasPrefix(prefix string) bool {
 // WildcardMatch Z 键万能键匹配：z 可替代任意字母（等长匹配）
 func (t *Trie) WildcardMatch(pattern string) []int {
 	var results []int
-	wildcardSearch(&t.root, pattern, 0, &results)
+	wildcardEach(&t.root, pattern, 0, func(i int) { results = append(results, i) })
 	return results
 }
 
-func wildcardSearch(node *trieNode, pattern string, pos int, results *[]int) {
+// wildcardEach 按 WildcardMatch 的顺序逐个产出匹配的候选词索引（不分配结果切片）
+func wildcardEach(node *trieNode, pattern string, pos int, fn func(int)) {
 	if pos == len(pattern) {
-		*results = append(*results, node.values...)
+		for _, v := range node.values {
+			fn(v)
+		}
 		return
 	}
 	b := pattern[pos]
 	if b == 'z' {
 		// z 是万能键，匹配所有子节点
 		for _, c := range node.children {
-			wildcardSearch(c, pattern, pos+1, results)
+			wildcardEach(c, pattern, pos+1, fn)
 		}
 	} else if c := node.child(b); c != nil {
-		wildcardSearch(c, pattern, pos+1, results)
+		wildcardEach(c, pattern, pos+1, fn)
 	}
+}
+
+// wildcardAny 是否存在 WildcardMatch 会返回的索引（找到即停）
+func wildcardAny(node *trieNode, pattern string, pos int) bool {
+	if pos == len(pattern) {
+		return len(node.values) > 0
+	}
+	b := pattern[pos]
+	if b == 'z' {
+		for _, c := range node.children {
+			if wildcardAny(c, pattern, pos+1) {
+				return true
+			}
+		}
+		return false
+	}
+	if c := node.child(b); c != nil {
+		return wildcardAny(c, pattern, pos+1)
+	}
+	return false
 }
 
 func collectAll(node *trieNode, results *[]int) {
 	*results = append(*results, node.values...)
 	for _, c := range node.children {
 		collectAll(c, results)
+	}
+}
+
+// eachValue 按 collectAll 的顺序（先序、子节点按字节升序）逐个产出候选词索引（不分配结果切片）
+func eachValue(node *trieNode, fn func(int)) {
+	for _, v := range node.values {
+		fn(v)
+	}
+	for _, c := range node.children {
+		eachValue(c, fn)
 	}
 }
