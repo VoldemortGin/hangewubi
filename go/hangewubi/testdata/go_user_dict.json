@@ -1,0 +1,55 @@
+{
+  "entries": {
+    "a": [
+      {
+        "code": "a",
+        "text": "工",
+        "weight": 20,
+        "use_count": 2
+      }
+    ],
+    "ctl": [
+      {
+        "code": "ctl",
+        "text": "\u0001\b\f\t\n\r\u001f",
+        "weight": 7,
+        "use_count": 0,
+        "custom": true
+      }
+    ],
+    "jfag": [
+      {
+        "code": "jfag",
+        "text": "晗戈",
+        "weight": 510,
+        "use_count": 1,
+        "custom": true
+      }
+    ],
+    "q\\\"": [
+      {
+        "code": "q\\\"",
+        "text": "引\"号\\反斜杠/",
+        "weight": 500,
+        "use_count": 0,
+        "custom": true
+      }
+    ],
+    "x<y": [
+      {
+        "code": "x<y",
+        "text": "<b>&amp;</b>",
+        "weight": 4294967295,
+        "use_count": 0
+      }
+    ],
+    "zz/é": [
+      {
+        "code": "zz/é",
+        "text": "é  😀",
+        "weight": 10,
+        "use_count": 1
+      }
+    ]
+  }
+}
