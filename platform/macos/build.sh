@@ -5,8 +5,13 @@
 #   ./build.sh dev      — 同上
 #   ./build.sh release  — Developer ID 签名 + 强化运行时
 #   ./build.sh dist     — Developer ID 签名 + 公证 + DMG 打包
+#   ./build.sh local    — 本机自用：与 release 相同的编译选项（不定义 DEBUG、无 /tmp 日志）+ ad-hoc 签名，
+#                         不需要开发者证书、不公证；装到本机用 platform/macos/install.sh
 #   HANGEWUBI_EDITION=wubi-only ./build.sh [模式] — 纯五笔版（不含拼音数据，z 为万能键）；
 #                       默认 standard 标准版。纯五笔版输出到 target/macos-app-wubi-only/
+#   HANGEWUBI_CORE=go ./build.sh [模式] — 用 go/ 下的 Go 核心构建 libhangewubi.dylib（全程不调用
+#                       cargo/rustc，只需 Go ≥ 1.21 + Swift + clang）；默认 rust。Go 核心输出到
+#                       target/macos-app-go/（纯五笔版 target/macos-app-go-wubi-only/）
 set -e
 
 # ==================== 基本变量 ====================
@@ -14,12 +19,24 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 EDITION="${HANGEWUBI_EDITION:-standard}"
+CORE="${HANGEWUBI_CORE:-rust}"
 BUILD_DIR="$PROJECT_ROOT/target/macos-app"
 DMG_SUFFIX=""
-if [[ "$EDITION" == "wubi-only" ]]; then
-    BUILD_DIR="$PROJECT_ROOT/target/macos-app-wubi-only"
-    DMG_SUFFIX="-wubi-only"
+if [[ "$CORE" == "go" ]]; then
+    BUILD_DIR="$PROJECT_ROOT/target/macos-app-go"
+    DMG_SUFFIX="-go"
 fi
+if [[ "$EDITION" == "wubi-only" ]]; then
+    BUILD_DIR="$BUILD_DIR-wubi-only"
+    DMG_SUFFIX="$DMG_SUFFIX-wubi-only"
+fi
+# 核心动态库所在目录：Rust 为 cargo 的 target/release；Go 为 target/go（与 Rust 产物互不覆盖）
+CORE_LIB_DIR="$PROJECT_ROOT/target/release"
+if [[ "$CORE" == "go" ]]; then
+    CORE_LIB_DIR="$PROJECT_ROOT/target/go"
+fi
+# 与 Swift 壳的 -target arm64-apple-macos14.0 一致
+MACOS_MIN="14.0"
 APP_NAME="HangeWubi.app"
 BUILD_MODE="${1:-dev}"
 
@@ -58,9 +75,9 @@ load_credentials() {
 
 # ==================== 参数校验 ====================
 
-if [[ "$BUILD_MODE" != "dev" && "$BUILD_MODE" != "release" && "$BUILD_MODE" != "dist" ]]; then
+if [[ "$BUILD_MODE" != "dev" && "$BUILD_MODE" != "release" && "$BUILD_MODE" != "dist" && "$BUILD_MODE" != "local" ]]; then
     echo "错误: 未知的构建模式 '$BUILD_MODE'"
-    echo "用法: $0 [dev|release|dist]"
+    echo "用法: $0 [dev|release|dist|local]"
     exit 1
 fi
 
@@ -70,7 +87,17 @@ if [[ "$EDITION" != "standard" && "$EDITION" != "wubi-only" ]]; then
     exit 1
 fi
 
-echo "=== 构建晗戈五笔 macOS 输入法 (v${VERSION}, 模式: ${BUILD_MODE}, 版本类型: ${EDITION}) ==="
+if [[ "$CORE" != "rust" && "$CORE" != "go" ]]; then
+    echo "错误: 未知的核心 HANGEWUBI_CORE='$CORE'"
+    echo "可选: rust（默认）| go（go/ 下的 Go 核心，不需要 Rust 工具链）"
+    exit 1
+fi
+
+if [[ "$CORE" == "go" ]]; then
+    echo "=== 构建晗戈五笔 macOS 输入法 (v${VERSION}, 模式: ${BUILD_MODE}, 版本类型: ${EDITION}, 核心: go) ==="
+else
+    echo "=== 构建晗戈五笔 macOS 输入法 (v${VERSION}, 模式: ${BUILD_MODE}, 版本类型: ${EDITION}) ==="
+fi
 
 # release 和 dist 模式需要加载凭据
 if [[ "$BUILD_MODE" == "release" || "$BUILD_MODE" == "dist" ]]; then
@@ -88,11 +115,28 @@ if [[ "$BUILD_MODE" == "dist" && -z "$APPLE_APP_SPECIFIC_PASSWORD" ]]; then
     exit 1
 fi
 
-# ==================== 1. 编译 Rust 引擎 ====================
+# ==================== 1. 编译核心引擎 ====================
 
-echo "[1/6] 编译 Rust 引擎..."
 cd "$PROJECT_ROOT"
-cargo build --release
+if [[ "$CORE" == "go" ]]; then
+    echo "[1/6] 编译 Go 引擎..."
+    if ! command -v go >/dev/null 2>&1; then
+        echo "错误: HANGEWUBI_CORE=go 需要 Go ≥ 1.21（https://go.dev/dl/），未找到 go 命令"
+        exit 1
+    fi
+    mkdir -p "$CORE_LIB_DIR"
+    MACOSX_DEPLOYMENT_TARGET="$MACOS_MIN" \
+    CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 \
+    CGO_CFLAGS="-O2 -mmacosx-version-min=$MACOS_MIN" \
+    CGO_LDFLAGS="-mmacosx-version-min=$MACOS_MIN" \
+        go -C "$PROJECT_ROOT/go" build -buildmode=c-shared -trimpath -ldflags="-s -w" \
+        -o "$CORE_LIB_DIR/libhangewubi.dylib" ./cabi
+    # c-shared 会顺带生成 cgo 版头文件；宿主只用 include/hangewubi.h，删掉以免误用
+    rm -f "$CORE_LIB_DIR/libhangewubi.h"
+else
+    echo "[1/6] 编译 Rust 引擎..."
+    cargo build --release
+fi
 
 # ==================== 2. 创建 .app bundle 结构 ====================
 
@@ -102,6 +146,10 @@ mkdir -p "$BUILD_DIR/$APP_NAME/Contents/MacOS"
 mkdir -p "$BUILD_DIR/$APP_NAME/Contents/Resources/data"
 
 cp "$SCRIPT_DIR/Info.plist" "$BUILD_DIR/$APP_NAME/Contents/"
+# Go 核心构建标记：「关于」页版本文字据此追加「· Go 核心」；Rust 构建不写该键
+if [[ "$CORE" == "go" ]]; then
+    /usr/libexec/PlistBuddy -c "Add :HangeWubiCore string go" "$BUILD_DIR/$APP_NAME/Contents/Info.plist"
+fi
 
 # ==================== 3. 编译 Swift 壳 ====================
 
@@ -115,7 +163,7 @@ swiftc \
     $SWIFT_MODE_FLAGS \
     -target arm64-apple-macos14.0 \
     -import-objc-header "$SCRIPT_DIR/BridgingHeader.h" \
-    -L "$PROJECT_ROOT/target/release" \
+    -L "$CORE_LIB_DIR" \
     -lhangewubi \
     -framework InputMethodKit \
     -framework Cocoa \
@@ -126,7 +174,7 @@ swiftc \
 # ==================== 4. 复制资源文件 ====================
 
 echo "[4/6] 复制资源..."
-cp "$PROJECT_ROOT/target/release/libhangewubi.dylib" "$BUILD_DIR/$APP_NAME/Contents/MacOS/"
+cp "$CORE_LIB_DIR/libhangewubi.dylib" "$BUILD_DIR/$APP_NAME/Contents/MacOS/"
 cp "$PROJECT_ROOT/data/wubi86.txt" "$BUILD_DIR/$APP_NAME/Contents/Resources/data/"
 # 纯五笔版不带拼音数据：引擎找不到拼音文件时静默走纯五笔
 if [[ "$EDITION" == "standard" ]]; then
@@ -173,9 +221,9 @@ fi
 
 echo "[6/6] 代码签名..."
 
-if [[ "$BUILD_MODE" == "dev" ]]; then
-    # 开发模式: ad-hoc 签名
-    echo "  使用 ad-hoc 签名（开发模式）"
+if [[ "$BUILD_MODE" == "dev" || "$BUILD_MODE" == "local" ]]; then
+    # 开发 / 本机模式: ad-hoc 签名（不需要证书；不启用强化运行时，免得库校验拒载 ad-hoc 签名的 dylib）
+    echo "  使用 ad-hoc 签名（${BUILD_MODE} 模式）"
     codesign --force --sign - "$BUILD_DIR/$APP_NAME/Contents/MacOS/libhangewubi.dylib"
     codesign --force --deep --sign - "$BUILD_DIR/$APP_NAME"
 else
@@ -270,4 +318,8 @@ if [[ "$BUILD_MODE" == "dev" ]]; then
     echo "安装方法:"
     echo "  cp -r $BUILD_DIR/$APP_NAME ~/Library/Input\\ Methods/"
     echo "  然后注销重新登录，在系统设置 > 键盘 > 输入源中添加"
+fi
+if [[ "$BUILD_MODE" == "local" ]]; then
+    echo ""
+    echo "安装到本机: platform/macos/install.sh \"$BUILD_DIR/$APP_NAME\""
 fi

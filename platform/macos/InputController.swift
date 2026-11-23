@@ -30,7 +30,10 @@ private func debugLog(_ message: @autoclosure () -> String) {
 /// 「关于」页版本文字：读 Info.plist；包内无拼音数据（纯五笔版）时加后缀
 private func appVersionText() -> String {
     let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
-    return ffi_has_pinyin() ? version : "\(version)（纯五笔版）"
+    let text = ffi_has_pinyin() ? version : "\(version)（纯五笔版）"
+    // build.sh 以 HANGEWUBI_CORE=go 构建时在 Info.plist 写入 HangeWubiCore=go
+    let isGoCore = Bundle.main.object(forInfoDictionaryKey: "HangeWubiCore") as? String == "go"
+    return isGoCore ? "\(text) · Go 核心" : text
 }
 
 // MARK: - Notifications
