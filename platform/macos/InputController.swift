@@ -27,12 +27,15 @@ private func debugLog(_ message: @autoclosure () -> String) {
     #endif
 }
 
+// build.sh 以 HANGEWUBI_CORE=go 构建时在 Info.plist 写入 HangeWubiCore=go
+private let isGoCore = Bundle.main.object(forInfoDictionaryKey: "HangeWubiCore") as? String == "go"
+/// 「关于」等介绍文字里的引擎名
+private let coreEngineName = isGoCore ? "Go" : "Rust"
+
 /// 「关于」页版本文字：读 Info.plist；包内无拼音数据（纯五笔版）时加后缀
 private func appVersionText() -> String {
     let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     let text = ffi_has_pinyin() ? version : "\(version)（纯五笔版）"
-    // build.sh 以 HANGEWUBI_CORE=go 构建时在 Info.plist 写入 HangeWubiCore=go
-    let isGoCore = Bundle.main.object(forInfoDictionaryKey: "HangeWubiCore") as? String == "go"
     return isGoCore ? "\(text) · Go 核心" : text
 }
 
@@ -685,7 +688,7 @@ class PreferencesWindow: NSWindow, NSTabViewDelegate, NSTableViewDataSource, NST
         view.addSubview(versionLabel)
 
         // Description
-        let descLabel = NSTextField(labelWithString: "基于 Rust 引擎的高性能五笔输入法")
+        let descLabel = NSTextField(labelWithString: "基于 \(coreEngineName) 引擎的高性能五笔输入法")
         descLabel.font = NSFont.systemFont(ofSize: 13)
         descLabel.textColor = .secondaryLabelColor
         descLabel.alignment = .center
@@ -1467,7 +1470,7 @@ class InputController: IMKInputController {
     @objc private func showAbout(_ sender: Any?) {
         let alert = NSAlert()
         alert.messageText = "晗戈五笔"
-        alert.informativeText = "版本 \(appVersionText())\n基于 Rust 引擎的五笔输入法"
+        alert.informativeText = "版本 \(appVersionText())\n基于 \(coreEngineName) 引擎的五笔输入法"
         alert.alertStyle = .informational
         alert.addButton(withTitle: "确定")
         alert.runModal()
