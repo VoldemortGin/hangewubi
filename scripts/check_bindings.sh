@@ -18,8 +18,8 @@ cargo build
 echo "[check_bindings] 比对 $HEADER 是否与已提交版本一致 ..."
 if ! git diff --exit-code -- "$HEADER"; then
     echo "" >&2
-    echo "契约漂移：改了 src/ffi.rs 但没提交重新生成的 $HEADER。" >&2
-    echo "请运行 'cargo build' 后提交 $HEADER。" >&2
+    echo "契约漂移：改了 src/ffi.rs 但没提交重新生成的 ${HEADER}。" >&2
+    echo "请运行 'cargo build' 后提交 ${HEADER}。" >&2
     exit 1
 fi
 

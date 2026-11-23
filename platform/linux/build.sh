@@ -11,7 +11,7 @@ echo "项目根目录: $PROJECT_ROOT"
 # 检查依赖
 for cmd in cargo gcc pkg-config; do
     if ! command -v "$cmd" &>/dev/null; then
-        echo "错误: 未找到 $cmd，请先安装"
+        echo "错误: 未找到 ${cmd}，请先安装"
         exit 1
     fi
 done

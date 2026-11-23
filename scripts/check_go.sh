@@ -58,7 +58,7 @@ if [[ $is_mac -eq 1 ]] && command -v swiftc >/dev/null 2>&1; then
     LOG="${TMPDIR:-/tmp}/hangewubi-host-macos-go.log"
     if ! HANGEWUBI_CORE=go bash platform/macos/build.sh local >"$LOG" 2>&1; then
         tail -20 "$LOG" >&2
-        echo "FAIL host macos (go): build.sh local 失败（日志 $LOG）" >&2
+        echo "FAIL host macos (go): build.sh local 失败（日志 ${LOG}）" >&2
         exit 1
     fi
     APP_DYLIB="$ROOT_DIR/target/macos-app-go/HangeWubi.app/Contents/MacOS/libhangewubi.dylib"
