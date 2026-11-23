@@ -30,7 +30,7 @@ else
         fi
     done
     if [[ -z "$SRC" ]]; then
-        echo "错误: target/ 下没有构建好的 $APP_NAME，请先运行: HANGEWUBI_CORE=go platform/macos/build.sh local" >&2
+        echo "错误: target/ 下没有构建好的 ${APP_NAME}，请先运行: HANGEWUBI_CORE=go platform/macos/build.sh local" >&2
         exit 1
     fi
 fi
@@ -42,19 +42,21 @@ fi
 codesign --verify --deep --strict "$SRC"
 
 CORE=$(/usr/libexec/PlistBuddy -c "Print :HangeWubiCore" "$SRC/Contents/Info.plist" 2>/dev/null || echo rust)
-echo "=== 安装晗戈五笔（核心: $CORE）==="
+echo "=== 安装晗戈五笔（核心: ${CORE}）==="
 echo "  来源: $SRC"
 echo "  目标: $DEST"
 
 # 1. 结束正在运行的输入法进程（没有在运行也不算错）
-if pgrep -x HangeWubi >/dev/null; then
+# 按已安装路径匹配，避免误杀同名进程（如 iOS 模拟器里的 HangeWubi.app）
+PROC_PATTERN="^$DEST/Contents/MacOS/HangeWubi"
+if pgrep -f "$PROC_PATTERN" >/dev/null; then
     echo "[1/3] 结束正在运行的 HangeWubi ..."
-    pkill -x HangeWubi || true
+    pkill -f "$PROC_PATTERN" || true
     for _ in 1 2 3 4 5 6 7 8 9 10; do
-        pgrep -x HangeWubi >/dev/null || break
+        pgrep -f "$PROC_PATTERN" >/dev/null || break
         sleep 0.5
     done
-    if pgrep -x HangeWubi >/dev/null; then
+    if pgrep -f "$PROC_PATTERN" >/dev/null; then
         echo "错误: HangeWubi 进程未能结束" >&2
         exit 1
     fi
