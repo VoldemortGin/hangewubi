@@ -200,35 +200,73 @@ func (s *Session) Init(dictPath *string) int64 {
 // 码表加载失败时返回 -1 且保留原引擎；拼音文件加载失败静默降级为无拼音。
 // 成功加载拼音时按 set_config(true, true, 0, 0, 5, true) 默认启用拼音混输。
 func (s *Session) InitWithPinyin(dictPath, pinyinPath *string) int64 {
+	req := NewInitRequest(dictPath, pinyinPath)
+	if count, ok := s.ReusedInit(req); ok {
+		return count
+	}
+	prepared := req.Prepare()
+	if prepared == nil {
+		return -1
+	}
+	return s.Install(prepared)
+}
+
+// InitRequest 是规范化后的初始化参数（对应 ffi.rs 里 CStr → PathBuf 的转换）。
+// cgo 层按 ffi.rs 的加锁范围分步调用：ReusedInit 与 Install 在引擎锁内，Prepare（读文件）在锁外。
+type InitRequest struct {
+	dictPath   string
+	pinyinPath *string
+}
+
+// PreparedInit 是已在锁外加载完毕、待装入会话的新引擎
+type PreparedInit struct {
+	engine *InputEngine
+	key    sessionInitKey
+}
+
+// NewInitRequest 规范化 InitWithPinyin 的参数
+func NewInitRequest(dictPath, pinyinPath *string) InitRequest {
 	path := defaultDictPath
 	if dictPath != nil {
 		path = lossyUTF8(*dictPath)
 	}
-	pyPath := lossyPtr(pinyinPath)
+	return InitRequest{dictPath: path, pinyinPath: lossyPtr(pinyinPath)}
+}
 
-	if k := s.initKey; k != nil && samePath(k.dictPath, path) && sameOptPath(k.pinyinPath, pyPath) && s.engine != nil {
-		return k.count
+// ReusedInit 参数与上次成功初始化相同且引擎在时返回 (上次词条数, true)
+func (s *Session) ReusedInit(r InitRequest) (int64, bool) {
+	if k := s.initKey; k != nil && samePath(k.dictPath, r.dictPath) && sameOptPath(k.pinyinPath, r.pinyinPath) && s.engine != nil {
+		return k.count, true
 	}
+	return 0, false
+}
 
+// Prepare 加载码表与拼音词典并构造新引擎（不触碰会话）；码表加载失败返回 nil
+func (r InitRequest) Prepare() *PreparedInit {
 	dict := NewDictEngine()
-	count, err := dict.LoadFromFile(path)
+	count, err := dict.LoadFromFile(r.dictPath)
 	if err != nil {
-		return -1
+		return nil
 	}
 	engine := NewInputEngine(dict, NewUserDict(), DefaultConfig())
 
 	// 加载拼音词典（如果提供了路径）
-	if pyPath != nil {
+	if r.pinyinPath != nil {
 		py := NewDictEngine()
-		if _, err := py.LoadFromFile(*pyPath); err == nil {
+		if _, err := py.LoadFromFile(*r.pinyinPath); err == nil {
 			engine.SetPinyinDict(py)
 			engine.SetConfig(true, true, 0, 0, 5, true) // 默认启用拼音混输
 		}
 	}
+	return &PreparedInit{engine: engine, key: sessionInitKey{dictPath: r.dictPath, pinyinPath: r.pinyinPath, count: int64(count)}}
+}
 
-	s.engine = engine
-	s.initKey = &sessionInitKey{dictPath: path, pinyinPath: pyPath, count: int64(count)}
-	return int64(count)
+// Install 把 Prepare 构造的引擎装入会话，返回词条数
+func (s *Session) Install(p *PreparedInit) int64 {
+	s.engine = p.engine
+	key := p.key
+	s.initKey = &key
+	return key.count
 }
 
 // HasPinyin 对应 ffi_has_pinyin：未初始化或初始化时无拼音文件均为 false
@@ -562,10 +600,24 @@ func (s *Session) AddUserWord(code, text *string) {
 
 // SaveUserDict 对应 ffi_save_user_dict：path 为 nil、未初始化或写盘失败返回 false
 func (s *Session) SaveUserDict(path *string) bool {
-	if path == nil || s.engine == nil {
+	if path == nil {
 		return false
 	}
-	return s.engine.UserDict().Save(lossyUTF8(*path)) == nil
+	return SaveUserDictSnapshot(s.UserDictSnapshot(), *path)
+}
+
+// UserDictSnapshot 深拷贝当前用户词典；未初始化返回 nil（cgo 层在锁内调用，写盘在锁外）
+func (s *Session) UserDictSnapshot() *UserDict {
+	if s.engine == nil {
+		return nil
+	}
+	return s.engine.UserDict().Clone()
+}
+
+// SaveUserDictSnapshot 把快照写到 rawPath（C 字符串原始字节，内部按 to_string_lossy 修正）；
+// 快照为 nil 或写盘失败返回 false
+func SaveUserDictSnapshot(d *UserDict, rawPath string) bool {
+	return d != nil && d.Save(lossyUTF8(rawPath)) == nil
 }
 
 // LoadUserDict 对应 ffi_load_user_dict：文件不存在或解析失败时退化为空词典；
@@ -574,13 +626,24 @@ func (s *Session) LoadUserDict(path *string) bool {
 	if path == nil {
 		return false
 	}
-	loaded, err := LoadUserDict(lossyUTF8(*path))
+	return s.ApplyUserDict(ReadUserDictOrEmpty(*path))
+}
+
+// ReadUserDictOrEmpty 读取并解析 rawPath（C 字符串原始字节，内部按 to_string_lossy 修正）处的
+// 用户词典文件，失败退化为空词典（cgo 层在锁外调用）
+func ReadUserDictOrEmpty(rawPath string) *UserDict {
+	loaded, err := LoadUserDict(lossyUTF8(rawPath))
 	if err != nil {
-		loaded = NewUserDict()
+		return NewUserDict()
 	}
+	return loaded
+}
+
+// ApplyUserDict 用 d 替换引擎的用户词典；未初始化返回 false
+func (s *Session) ApplyUserDict(d *UserDict) bool {
 	if s.engine == nil {
 		return false
 	}
-	s.engine.SetUserDict(loaded)
+	s.engine.SetUserDict(d)
 	return true
 }
