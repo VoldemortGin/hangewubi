@@ -15,7 +15,7 @@ WINDOWS_TARGET := x86_64-pc-windows-gnu
 HOST_BUILD_TIMEOUT ?= 300
 TIMEOUT := $(shell if command -v timeout >/dev/null 2>&1; then echo "timeout $(HOST_BUILD_TIMEOUT)"; elif command -v gtimeout >/dev/null 2>&1; then echo "gtimeout $(HOST_BUILD_TIMEOUT)"; fi)
 
-.PHONY: help check core bindings check-hosts hosts-soft
+.PHONY: help check core bindings check-hosts hosts-soft check-go check-go-only
 
 help:
 	@echo "晗戈五笔 门禁目标："
@@ -23,6 +23,8 @@ help:
 	@echo "  make core         仅 core 门禁：cargo fmt --check → clippy(-D warnings) → test"
 	@echo "  make bindings     重新生成契约头 include/hangewubi.h（= cargo build）"
 	@echo "  make check-hosts  完整逐宿主构建（含 ios/android，重型；缺工具链响亮跳过）"
+	@echo "  make check-go     Go 核心门禁：gofmt → vet → test → 引擎层对拍 → Go 核心 macOS 构建 → ABI 校验（无 go 则 SKIP）"
+	@echo "  make check-go-only 不需要 Rust 的 Go 核心门禁（无 cargo 的机器用；需 Rust 产物的对拍 SKIP）"
 	@echo "  make help         显示本帮助"
 
 # ==================== core 门禁（硬门禁，失败即中止）====================
@@ -47,8 +49,11 @@ check: core
 	@echo ""
 	@$(MAKE) --no-print-directory hosts-soft
 	@echo ""
+	@echo "==> [go] Go 核心门禁（无 go 则整组 SKIP）"
+	@$(MAKE) --no-print-directory check-go
+	@echo ""
 	@echo "============================================================"
-	@echo " make check 通过：core 门禁 + 契约新鲜度 全绿；宿主摘要见上。"
+	@echo " make check 通过：core 门禁 + 契约新鲜度 + Go 核心 全绿；宿主摘要见上。"
 	@echo "============================================================"
 
 # ==================== 宿主构建（尽力而为：缺工具链/失败 → 响亮跳过，绝不静默）====================
@@ -120,3 +125,12 @@ check-hosts:
 	echo ""; \
 	if [ "$$fail" -ne 0 ]; then echo "check-hosts: 有宿主构建失败"; exit 1; fi; \
 	echo "check-hosts: 完成（失败 0）"
+
+# ==================== Go 核心门禁 ====================
+# 有 go 时为硬门禁（失败即中止）；没有 go 时整组响亮 SKIP。细节见 scripts/check_go.sh。
+check-go:
+	@bash scripts/check_go.sh
+
+# 不需要 Rust 工具链的版本：全程不调用 cargo（供只有 Go + Swift + clang 的机器使用）。
+check-go-only:
+	@bash scripts/check_go.sh --no-rust

@@ -17,6 +17,16 @@ edition = "2024"
 components = ["clippy", "rustfmt"]
 pinned = true
 
+# ==================== 核心：Go 移植版 ====================
+# go/ 下的 Go 核心（Rust 核心的逐项移植），供没有 Rust 工具链的机器从源码构建 macOS 输入法。
+# 与 go/go.mod 的 go 指令一致；需 cgo（clang）。无第三方依赖，GOPROXY=off 也能构建。
+[go_core]
+go = "1.21"          # 最低版本；本机开发用更新版本亦可
+module = "go/go.mod"
+build = "HANGEWUBI_CORE=go platform/macos/build.sh local"
+check = "make check-go（无 Rust：make check-go-only）"
+pinned = false
+
 # ==================== 生成器：契约绑定代码 ====================
 # 这些工具把"唯一声明的契约"（src/ffi.rs）派生成各宿主消费的产物。
 # 必须钉死：生成器版本变动会改变 include/hangewubi.h，触发契约漂移。

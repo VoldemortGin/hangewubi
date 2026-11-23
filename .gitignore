@@ -26,3 +26,13 @@ platform/android/local.properties
 *.mobileprovision
 *.p8
 *.pem
+
+# Go 核心构建产物（正式产物在 /target/go、/target/macos-app-go*/，已被 /target 覆盖；
+# 以下防止在 go/ 或 tests/abi/ 下手工构建时留下产物）
+/go/**/*.dylib
+/go/**/*.so
+/go/cabi/cabi
+/go/cabi/libhangewubi.h
+/go/cmd/replay/replay
+/tests/abi/*
+!/tests/abi/*.c
