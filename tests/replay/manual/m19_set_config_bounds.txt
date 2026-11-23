@@ -1,0 +1,83 @@
+# set_config 参数边界：candidate_count 钳到 [1,10]；enter/empty 动作越界值
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 0 0
+key a
+next_page
+next_page
+number 1
+key a
+number 2
+set_config 1 1 0 0 1 0
+key a
+next_page
+number 1
+set_config 1 1 0 0 10 0
+key a
+next_page
+number 10
+number 9
+set_config 1 1 0 0 11 0
+key a
+next_page
+set_config 1 1 0 0 255 0
+key a
+next_page
+prev_page
+escape
+set_config 1 1 1 0 5 0
+key a
+key b
+enter
+set_config 1 1 2 0 5 0
+key a
+key b
+enter
+set_config 1 1 3 0 5 0
+enter
+set_config 1 1 255 0 5 0
+enter
+escape
+set_config 1 1 0 3 5 0
+key a
+key a
+key a
+key b
+take_beep
+escape
+set_config 1 1 0 255 5 0
+key a
+key a
+key a
+key b
+take_beep
+escape
+set_config 1 1 0 0 3 0
+key a
+key a
+semicolon
+key a
+key a
+quote
+key a
+key a
+number 4
+set_config 1 1 0 0 2 0
+key a
+key a
+quote
+escape
+# 翻页中途改候选数：页码不重置，候选列表不重算
+key a
+key a
+next_page
+next_page
+set_config 1 1 0 0 10 0
+next_page
+next_page
+set_config 1 1 0 0 1 0
+next_page
+space
+key g
+next_page
+set_config 1 1 0 0 10 0
+number 1

@@ -1,0 +1,53 @@
+# 全角：字母/数字/空格/标点/临时英文/英文模式全角化
+init_pinyin data/wubi86.txt data/pinyin.txt
+toggle_full_width
+get_full_width
+space
+number 7
+number 0
+punct .
+number 2
+punct .
+punct ,
+punct @
+punct `
+punct |
+punct /
+punct 1
+punct a
+set_chinese_punct 0
+punct ,
+punct .
+punct @
+punct `
+punct |
+punct /
+punct 1
+punct a
+punct "
+punct '
+key a
+punct /
+quote
+semicolon
+set_chinese_punct 1
+semicolon
+key a
+number 1
+punct !
+enter
+toggle_mode
+key a
+key A
+number 3
+space
+punct ,
+semicolon
+quote
+toggle_mode
+key a
+enter
+toggle_full_width
+get_full_width
+space
+number 7

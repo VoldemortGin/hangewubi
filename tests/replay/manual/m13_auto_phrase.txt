@@ -1,0 +1,87 @@
+# 自动造词：连续逐字上屏的码表外词组第 2 次出现时入库；打断/关闭/临时拼音不计
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_auto_phrase 1
+key j
+key w
+key y
+key k
+key a
+number 5
+list_custom_words
+key j
+key w
+key y
+key k
+key a
+number 5
+list_custom_words
+key j
+key w
+key a
+key g
+escape
+key j
+key w
+key y
+key k
+break_auto_phrase
+key a
+number 5
+key j
+key w
+key y
+key k
+key a
+number 5
+key g
+space
+key j
+key w
+key y
+key k
+key a
+number 5
+key g
+space
+list_custom_words
+key z
+key w
+key o
+space
+key j
+key w
+key y
+key k
+key z
+key w
+key o
+space
+key j
+key w
+key y
+key k
+set_auto_phrase 0
+key q
+space
+key j
+key w
+key y
+key k
+key q
+space
+list_custom_words
+save_user_dict
+set_auto_phrase 1
+set_traditional 1
+key g
+space
+key g
+key g
+space
+key g
+space
+key g
+key g
+space
+list_custom_words

@@ -1,0 +1,399 @@
+# 随机对拍脚本：profile=custom_words seed=110005
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word 攫蚿蘾牏薟
+add_custom_word 晗x
+add_custom_word 尹嚥曘亁
+add_custom_word 蔟橁嬉箂儓
+add_custom_word 镒闑
+add_custom_word 靥袭
+add_custom_word 晗\s戈
+add_custom_word 虉旓
+list_custom_words
+key E
+key 0
+key 1
+key z
+enter
+key k
+key c
+key k
+key d
+next_page
+space
+preview_word_code 澎糣兤囋
+has_pinyin
+key y
+key y
+key n
+key x
+quote
+key z
+key b
+key a
+key y
+key a
+number 4
+key i
+key l
+key g
+key e
+punct .
+toggle_mode
+key Q
+toggle_mode
+key t
+key u
+key e
+key j
+quote
+key u
+key z
+key c
+key a
+key i
+key x
+key i
+key e
+semicolon
+escape
+key f
+backspace
+set_auto_phrase 0
+enter
+next_page
+backspace
+get_chinese_punct
+key i
+key a
+key z
+key z
+next_page
+number 2
+punct [
+key z
+key z
+key z
+key g
+number 9
+key l
+get_candidates
+add_custom_word 扙條农榩麀
+key g
+key y
+key y
+space
+key l
+toggle_mode
+semicolon
+quote
+toggle_mode
+key z
+key m
+key i
+key a
+key n
+key d
+key i
+number 1
+enter
+key b
+add_custom_word 呪醅
+backspace
+toggle_traditional
+enter
+key G
+key z
+key c
+key x
+key a
+space
+key c
+backspace
+key f
+key u
+key r
+key o
+punct @
+key m
+backspace
+key w
+key i
+space
+toggle_mode
+punct ,
+number 3
+toggle_mode
+take_beep
+backspace
+get_full_width
+take_beep
+backspace
+key o
+take_beep
+punct ;
+key y
+list_custom_words
+key l
+key l
+space
+key k
+space
+punct '
+key D
+key x
+key 1
+key 1
+key 9
+escape
+take_beep
+enter
+key z
+key z
+key h
+key s
+space
+prev_page
+key r
+key g
+space
+semicolon
+key a
+space
+key i
+punct ]
+key d
+key f
+key a
+key i
+space
+punct =
+key t
+punct >
+key c
+key o
+number 6
+key t
+key w
+key m
+key f
+key m
+space
+key u
+key j
+key s
+key m
+space
+get_full_width
+is_associating
+key t
+key h
+key e
+key g
+number 8
+add_custom_word 茋翀殉
+number 10
+escape
+key y
+key w
+key u
+next_page
+number 2
+key n
+key h
+key m
+key a
+space
+key s
+key l
+key h
+space
+key n
+key g
+key g
+punct ]
+key o
+punct -
+init_pinyin data/wubi86.txt data/pinyin.txt
+key p
+punct +
+key y
+key f
+key q
+key o
+key t
+key v
+space
+set_config 0 1 0 2 5 0
+key d
+key y
+key v
+key m
+remove_custom_word 呪醅 kksg
+get_candidate_hint 10
+add_custom_word 荽听壿
+key g
+key g
+key t
+key a
+space
+key p
+key u
+key p
+key d
+number 3
+key i
+key i
+space
+key u
+key s
+key b
+number 7
+key a
+key j
+key i
+key p
+punct !
+key f
+space
+remove_custom_word 靥袭 ddd
+key n
+key t
+number 9
+key y
+key w
+key u
+key d
+space
+key z
+key c
+key i
+key s
+key h
+key a
+space
+key t
+key m
+key w
+key w
+semicolon
+backspace
+key g
+key l
+key d
+key w
+space
+has_pinyin
+punct %
+backspace
+key s
+key y
+key c
+key e
+space
+key n
+number 8
+key u
+key a
+key w
+key s
+semicolon
+get_mode
+key u
+key x
+key g
+key k
+space
+remove_custom_word 虉旓 agyt
+key f
+is_associating
+key s
+key c
+key f
+key y
+space
+key u
+key q
+key a
+key v
+key s
+key c
+key f
+key y
+key u
+key q
+key a
+key v
+key s
+key f
+key c
+space
+key i
+key u
+key q
+key t
+space
+key k
+key h
+key a
+key n
+space
+get_candidates
+key a
+key j
+get_traditional
+key s
+remove_custom_word 攫蚿蘾牏薟 rjaa
+key k
+key x
+key x
+key t
+space
+key d
+key w
+key c
+key m
+number 2
+prev_page
+semicolon
+key q
+key u
+key q
+key f
+space
+punct /
+number 10
+key i
+key a
+key e
+key g
+space
+key s
+key n
+key t
+key t
+space
+key x
+key a
+key t
+key u
+key h
+punct }
+preview_word_code 腹鮭釟
+punct ^
+punct ,
+key r
+number 6
+key e
+key k
+key h
+key r
+key c
+space
+number 3
+key a
+key e
+key f
+key b
+space

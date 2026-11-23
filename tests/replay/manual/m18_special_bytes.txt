@@ -1,0 +1,53 @@
+# 任意字节参数：NUL、非 ASCII、大写、数字/符号走 key、字母走 punct、数字键越界值
+init_pinyin data/wubi86.txt data/pinyin.txt
+key \x00
+key \x7f
+key \x80
+key \xff
+key \s
+key 1
+key ,
+key \\
+punct a
+punct \s
+punct \x00
+punct \x80
+punct \xfe
+punct \t
+number 0
+number 10
+number 255
+key a
+number 0
+number 6
+number 10
+number 255
+escape
+semicolon
+key \x00
+key \x01
+get_buffer
+space
+semicolon
+key a
+key \x00
+enter
+semicolon
+key \x7f
+key \t
+key \n
+key "
+key \x80
+space
+toggle_mode
+key \x00
+key \x80
+punct \x00
+number 255
+toggle_mode
+toggle_full_width
+number 255
+number 10
+semicolon
+number 255
+space

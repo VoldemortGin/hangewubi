@@ -1,0 +1,389 @@
+# 随机对拍脚本：profile=no_pinyin seed=120007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+semicolon
+key d
+key i
+key y
+key a
+enter
+get_traditional
+semicolon
+init data/wubi86.txt
+key f
+key d
+key f
+key s
+space
+backspace
+next_page
+backspace
+key t
+key o
+key v
+backspace
+key h
+key b
+key t
+key n
+space
+key d
+key d
+key t
+key d
+key g
+key p
+punct "
+get_candidate_hint 2
+preview_word_code 誃蠝跶渎
+punct )
+toggle_mode
+key Q
+space
+toggle_mode
+key n
+key h
+key u
+next_page
+space
+get_full_width
+number 255
+key l
+key m
+key u
+key d
+key q
+backspace
+key r
+key w
+key v
+key t
+space
+key u
+key a
+space
+semicolon
+get_buffer
+key f
+semicolon
+key s
+key s
+key v
+key t
+key h
+number 7
+punct ^
+key f
+key m
+key r
+key s
+space
+key u
+key q
+space
+key w
+key w
+key a
+key j
+key g
+space
+get_candidate_hint 10
+key a
+key w
+key s
+key m
+key w
+number 6
+get_candidate_hint 1
+key n
+key x
+key p
+key f
+space
+key q
+key r
+key j
+number 2
+key j
+key j
+key f
+key n
+key d
+key f
+key y
+space
+key m
+key t
+key j
+key z
+space
+get_candidates
+key U
+key 1
+space
+key t
+enter
+key p
+key v
+space
+key d
+key g
+key k
+key e
+number 1
+key t
+key x
+key v
+key t
+space
+key I
+escape
+key w
+key c
+key u
+space
+key a
+key v
+key f
+key u
+key p
+key y
+key c
+key g
+space
+key a
+key q
+key u
+space
+key w
+key c
+key u
+space
+key a
+key v
+key f
+key u
+key p
+key y
+key c
+key g
+key a
+key q
+key u
+space
+get_candidates
+key y
+key g
+key l
+key i
+number 5
+key g
+key r
+key f
+key d
+space
+list_custom_words
+get_candidate_hint 9
+key k
+punct ]
+key r
+key z
+key t
+key k
+semicolon
+punct <
+punct ^
+list_custom_words
+enter
+key X
+key b
+key a
+key 0
+space
+load_user_dict -
+key t
+key g
+key t
+key y
+quote
+punct $
+quote
+key p
+key e
+key a
+key n
+space
+key y
+key y
+key g
+key w
+number 1
+key i
+key s
+key t
+key e
+space
+key z
+key f
+key z
+key m
+punct ^
+set_traditional 0
+punct }
+number 0
+key g
+key z
+key z
+key j
+punct +
+key n
+key t
+key r
+space
+key t
+key u
+key n
+key h
+space
+key q
+key d
+key s
+key k
+key h
+key g
+key g
+key w
+key q
+key d
+key s
+key k
+space
+key h
+key g
+key g
+key w
+enter
+number 0
+key v
+key e
+key r
+key l
+number 2
+key r
+key w
+key r
+key t
+punct _
+key C
+key 1
+key a
+key a
+space
+key y
+key h
+key a
+key g
+space
+key g
+key t
+key b
+key p
+next_page
+prev_page
+key n
+number 6
+key r
+key e
+space
+key p
+key j
+key s
+key u
+space
+key b
+get_candidates
+key h
+key x
+key e
+key v
+key g
+semicolon
+get_candidates
+quote
+key e
+key e
+key q
+key y
+space
+next_page
+key w
+take_beep
+get_mode
+add_custom_word 蝇曆惴紋澚
+set_traditional 0
+key z
+key v
+key z
+key z
+semicolon
+key y
+key w
+key w
+key u
+number 4
+key i
+key m
+key t
+key j
+space
+key s
+key p
+key r
+space
+key m
+key z
+key d
+key z
+number 9
+key A
+key a
+key 9
+key b
+key 9
+space
+number 0
+key y
+key j
+key w
+key t
+quote
+key u
+key z
+key w
+key o
+next_page
+number 2
+key z
+key h
+key e
+key g
+key e
+key n
+punct `
+key H
+key a
+key x
+key z
+punct .
+backspace
+key o
+key a
+key t
+key q
+quote
+key n
+key h
+key j
+key g
+number 8
+save_user_dict

@@ -1,0 +1,305 @@
+# 随机对拍脚本：profile=code_hint_off seed=30002
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_code_hint 0
+escape
+key d
+key e
+key p
+key t
+space
+key x
+key s
+key k
+key k
+key l
+key w
+key y
+key n
+key d
+key e
+key p
+key t
+space
+key x
+key s
+key k
+key k
+space
+key l
+key w
+key y
+key n
+space
+key q
+key c
+key l
+space
+number 3
+punct ,
+get_mode
+key n
+key k
+key c
+number 5
+key n
+key g
+key j
+key n
+semicolon
+punct @
+key q
+key j
+key x
+number 8
+key n
+key i
+key g
+key u
+space
+key r
+key k
+key f
+key j
+space
+get_mode
+punct <
+key y
+punct ,
+key X
+enter
+key u
+key m
+key s
+key h
+enter
+key q
+key p
+key w
+punct '
+key y
+key k
+key z
+key r
+key e
+key x
+key i
+key a
+key o
+number 5
+key x
+key g
+key n
+key t
+number 1
+key d
+key x
+quote
+backspace
+key S
+key b
+key 9
+backspace
+key l
+key k
+number 7
+key z
+key z
+key z
+key t
+space
+key u
+key s
+key r
+number 8
+punct -
+key a
+key h
+key x
+key h
+key f
+space
+punct \\
+key f
+number 0
+punct .
+key c
+key z
+key j
+key i
+key a
+key c
+key u
+space
+key c
+take_beep
+key i
+key i
+key m
+punct _
+key h
+key p
+number 7
+punct \s
+has_pinyin
+get_traditional
+get_traditional
+key r
+key v
+key n
+key f
+number 7
+key z
+key z
+key u
+key b
+key o
+number 5
+key p
+key d
+key n
+key r
+next_page
+prev_page
+key c
+key n
+number 2
+number 0
+key d
+key u
+key o
+key l
+key u
+number 6
+punct ]
+toggle_mode
+toggle_mode
+number 3
+backspace
+key y
+quote
+punct "
+key o
+key p
+key g
+punct \\
+key s
+get_traditional
+preview_word_code 赲綏
+key b
+key a
+key o
+key j
+key i
+key a
+number 9
+prev_page
+key p
+key s
+key t
+key i
+number 3
+key i
+key a
+key p
+space
+key r
+key f
+key n
+key n
+key p
+key y
+key n
+key n
+key r
+key f
+key n
+key n
+key p
+key y
+key n
+key n
+key l
+key s
+number 9
+punct \\
+punct "
+prev_page
+punct )
+key e
+key j
+key j
+key u
+semicolon
+key l
+key m
+key g
+key q
+key k
+space
+key q
+key d
+key p
+space
+backspace
+get_candidate_hint 10
+prev_page
+get_chinese_punct
+key c
+key m
+key r
+key g
+punct ~
+key N
+key 0
+key x
+backspace
+backspace
+key h
+key h
+space
+key q
+key t
+key w
+key n
+key y
+key t
+key a
+key e
+quote
+key e
+key I
+key x
+enter
+key x
+key r
+key l
+key t
+semicolon
+key r
+key h
+key w
+key p
+enter
+key v
+key h
+space
+number 7
+next_page
+key e
+key w
+key y
+key o
+space
+key b
+key q
+key g
+key a
+key h
+key d
+key p
+key v
+key t
+key e
+key g

@@ -1,0 +1,309 @@
+# 随机对拍脚本：profile=code_hint_off seed=30008
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_code_hint 0
+key z
+key n
+key z
+punct ,
+backspace
+key r
+key m
+key r
+key t
+space
+punct )
+key i
+key p
+key e
+key y
+quote
+next_page
+key b
+key c
+key f
+number 8
+key i
+key i
+quote
+take_beep
+prev_page
+key l
+key a
+key i
+key n
+key a
+semicolon
+key v
+key c
+space
+key r
+key u
+key w
+key z
+space
+key a
+key e
+key t
+key h
+space
+key p
+key t
+key f
+key n
+space
+prev_page
+key q
+key y
+key n
+key s
+number 7
+key x
+key t
+key h
+key k
+space
+escape
+key g
+key e
+key y
+key w
+key t
+number 5
+key s
+key w
+key v
+key i
+number 5
+key t
+key e
+key a
+key n
+key t
+key l
+key p
+key l
+space
+key g
+key m
+key k
+key q
+quote
+key u
+key u
+key g
+semicolon
+escape
+backspace
+toggle_mode
+quote
+key a
+toggle_mode
+key c
+break_auto_phrase
+key Q
+key z
+key z
+key 0
+key z
+punct .
+key j
+key q
+key j
+key q
+quote
+key j
+key c
+key x
+key t
+key d
+key z
+key f
+key m
+number 6
+toggle_mode
+enter
+punct ,
+toggle_mode
+escape
+punct {
+key P
+key b
+key 0
+escape
+key t
+key l
+key r
+key e
+key v
+key g
+key n
+key l
+key l
+key q
+key r
+key e
+space
+key t
+key l
+key r
+key e
+key v
+key g
+key n
+key l
+key l
+key q
+key r
+key e
+has_pinyin
+next_page
+set_code_hint 0
+key d
+key a
+key f
+key u
+punct !
+key s
+key p
+key m
+key h
+space
+key m
+key s
+key q
+key g
+semicolon
+key o
+key t
+key h
+space
+punct |
+backspace
+has_pinyin
+key y
+key e
+key t
+key o
+quote
+key o
+key w
+punct ]
+number 3
+key u
+key e
+key V
+key y
+escape
+punct ?
+punct @
+escape
+key t
+key m
+key x
+key f
+space
+space
+key y
+key n
+key w
+key e
+space
+preview_word_code 傛蛈碡虣娞
+toggle_mode
+space
+toggle_mode
+key k
+key r
+key z
+key g
+quote
+key a
+key z
+key z
+key z
+space
+key t
+key f
+key h
+key h
+space
+key f
+key g
+key e
+key e
+space
+key s
+key r
+key t
+key w
+space
+key x
+key s
+key l
+key t
+space
+key u
+key f
+number 9
+backspace
+key h
+key v
+key n
+key n
+space
+key p
+toggle_traditional
+key g
+key k
+number 9
+key z
+key m
+key i
+key j
+key i
+key n
+space
+key z
+key u
+key s
+key a
+key i
+key y
+key i
+key n
+key t
+key a
+key i
+punct =
+number 0
+key z
+key g
+key e
+key n
+key z
+key h
+key i
+next_page
+prev_page
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key r
+key z
+key h
+key a
+key i
+key b
+key o
+number 8
+escape
+get_candidates
+key z
+key h
+key a
+key o
+key p
+key a
+key i
+punct +
+save_user_dict

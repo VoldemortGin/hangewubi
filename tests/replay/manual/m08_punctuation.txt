@@ -1,0 +1,118 @@
+# 标点：全部映射逐个覆盖、成对标点交替、数字后小数点、有码时顶字+标点、英文标点状态
+init_pinyin data/wubi86.txt data/pinyin.txt
+punct ,
+punct .
+punct ?
+punct !
+punct :
+punct ;
+punct \\
+punct ~
+punct @
+punct #
+punct %
+punct &
+punct *
+punct -
+punct _
+punct +
+punct =
+punct $
+punct ^
+punct "
+punct '
+punct (
+punct )
+punct [
+punct ]
+punct {
+punct }
+punct <
+punct >
+punct `
+punct |
+punct /
+punct a
+punct 1
+punct \s
+punct "
+punct "
+punct "
+punct '
+punct '
+punct (
+punct (
+punct [
+punct <
+punct <
+punct {
+number 3
+punct .
+number 1
+number 4
+punct .
+punct .
+key a
+punct ,
+key k
+key h
+punct "
+key a
+key a
+key a
+key b
+punct .
+toggle_chinese_punct
+punct ,
+punct .
+punct ?
+punct !
+punct :
+punct ;
+punct \\
+punct ~
+punct @
+punct #
+punct %
+punct &
+punct *
+punct -
+punct _
+punct +
+punct =
+punct $
+punct ^
+punct "
+punct '
+punct (
+punct )
+punct [
+punct ]
+punct {
+punct }
+punct <
+punct >
+punct `
+punct |
+punct /
+punct a
+punct 1
+key a
+punct `
+key a
+punct |
+semicolon
+quote
+key a
+quote
+key q
+quote
+set_chinese_punct 1
+get_chinese_punct
+semicolon
+escape
+quote
+quote
+set_chinese_punct 0
+get_chinese_punct
+quote

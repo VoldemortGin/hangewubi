@@ -1,0 +1,406 @@
+# 随机对拍脚本：profile=auto_phrase seed=100006
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_auto_phrase 1
+punct [
+key m
+key y
+quote
+key n
+key r
+key n
+key g
+key r
+key s
+key q
+key f
+semicolon
+key a
+key o
+take_beep
+key i
+key m
+key k
+key f
+key q
+key t
+key f
+key m
+key i
+key t
+key v
+key g
+key x
+key d
+key g
+key t
+space
+punct ,
+key i
+key m
+key k
+key f
+key q
+key t
+key f
+key m
+key i
+key t
+key v
+key g
+key x
+key d
+key g
+key t
+key k
+key e
+key t
+key i
+key n
+key g
+space
+key n
+backspace
+key r
+key u
+key a
+key f
+space
+get_full_width
+key z
+key x
+key i
+key a
+key b
+key u
+get_traditional
+space
+key a
+key g
+key f
+key t
+number 2
+semicolon
+key B
+key z
+key c
+key 0
+key y
+enter
+semicolon
+key k
+key e
+key l
+key f
+space
+key j
+key f
+key d
+space
+key a
+key w
+key x
+key x
+key k
+key e
+key l
+key f
+key j
+key f
+key d
+space
+key a
+key w
+key x
+key x
+add_custom_word 銈萂锔
+key k
+key c
+key e
+key p
+key t
+key x
+key i
+key u
+key a
+key h
+key a
+key p
+space
+key n
+key u
+key d
+key h
+key k
+key c
+key e
+key p
+key t
+key x
+key i
+key u
+key a
+key h
+key a
+key p
+space
+key n
+key u
+key d
+key h
+space
+punct ,
+key a
+key i
+key a
+key s
+key j
+key v
+key f
+space
+key x
+key f
+key l
+key m
+space
+key t
+key a
+key g
+key f
+break_auto_phrase
+key a
+key i
+key a
+key s
+key j
+key v
+key f
+space
+key x
+key f
+key l
+key m
+space
+key t
+key a
+key g
+key f
+key e
+key f
+key f
+key g
+semicolon
+key i
+key t
+key t
+key e
+next_page
+number 2
+key q
+key i
+key u
+key g
+key o
+key u
+key y
+key o
+key u
+key s
+key u
+key n
+space
+key w
+key v
+key a
+key j
+space
+key v
+key g
+key m
+key y
+space
+key w
+key v
+key a
+key j
+key v
+key g
+key m
+key y
+space
+prev_page
+key p
+key k
+key s
+key r
+key t
+key r
+semicolon
+key g
+key j
+key v
+key b
+space
+toggle_mode
+toggle_mode
+key k
+key y
+key w
+key f
+key u
+key d
+key q
+key e
+key x
+key w
+key g
+key a
+key k
+key y
+key w
+key f
+key u
+key d
+key q
+key e
+key x
+key w
+key g
+key a
+key k
+key o
+key g
+key y
+key r
+key x
+key f
+key m
+key k
+key o
+key g
+key y
+key r
+key x
+key f
+key m
+break_auto_phrase
+key t
+key t
+key t
+space
+key d
+key a
+key h
+key l
+space
+key d
+key i
+key p
+key l
+key i
+key a
+key q
+key g
+space
+key d
+key a
+key h
+key l
+space
+key d
+key i
+key p
+key l
+key i
+key a
+key q
+key g
+key u
+key d
+key y
+key c
+quote
+key p
+key u
+key q
+space
+take_beep
+get_buffer
+key e
+key y
+key w
+key f
+space
+key v
+key f
+key c
+key y
+space
+key a
+key m
+key u
+space
+key t
+key y
+key c
+key t
+key e
+key y
+key w
+key f
+space
+key v
+key f
+key c
+key y
+key a
+key m
+key u
+space
+key t
+key y
+key c
+key t
+get_mode
+key c
+key w
+key k
+key l
+key q
+key q
+key e
+key g
+space
+key a
+key y
+key v
+key b
+key q
+key q
+key e
+key g
+space
+key a
+key y
+key v
+key b
+space
+key r
+key v
+key t
+key u
+space
+key t
+key f
+key e
+key n
+key d
+key a
+key o
+key h
+key e
+key n
+key k
+key u
+number 1

@@ -1,0 +1,325 @@
+# 随机对拍脚本：profile=code_hint_off seed=30003
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_code_hint 0
+key s
+key r
+key w
+key y
+space
+key m
+key e
+key m
+key s
+space
+punct \s
+key l
+key m
+key u
+key g
+key c
+punct +
+key w
+key g
+key p
+key x
+space
+key a
+key q
+key r
+key p
+punct (
+key x
+key t
+key u
+key q
+next_page
+number 2
+key d
+key r
+key j
+key q
+key n
+next_page
+number 2
+key z
+key x
+key i
+key a
+key h
+key u
+space
+key i
+key a
+key s
+space
+key k
+key y
+key t
+key q
+number 1
+key v
+enter
+key g
+key w
+key g
+key u
+quote
+key b
+key r
+space
+punct ,
+key j
+key a
+semicolon
+key z
+key z
+key d
+key z
+number 8
+key u
+key q
+key g
+key h
+key k
+number 1
+key z
+key e
+key r
+key s
+key a
+key i
+space
+key w
+key o
+key p
+key h
+space
+key j
+key u
+key f
+key k
+space
+key r
+get_mode
+load_user_dict @missing
+key t
+key q
+key b
+key k
+semicolon
+backspace
+key n
+key k
+key u
+key e
+key k
+key c
+key t
+key c
+key p
+space
+punct "
+escape
+key p
+key z
+key d
+key u
+key o
+key d
+key u
+key o
+punct ]
+key d
+key y
+key a
+number 5
+key z
+key z
+key e
+key y
+key i
+key n
+key g
+space
+key q
+key a
+key p
+key u
+key v
+key p
+space
+key q
+key t
+key e
+space
+number 5
+take_beep
+key h
+key c
+key a
+key j
+number 3
+key b
+key r
+key i
+key f
+key p
+quote
+key y
+key k
+key w
+key y
+key z
+key l
+key i
+key a
+key n
+key t
+key i
+key M
+backspace
+list_custom_words
+key U
+key x
+key a
+key y
+key z
+punct .
+punct ~
+key e
+key v
+key y
+space
+key m
+key f
+key k
+key e
+space
+key r
+key s
+quote
+key d
+prev_page
+prev_page
+key C
+key c
+punct .
+key l
+key q
+space
+quote
+quote
+get_full_width
+key g
+key r
+get_full_width
+key k
+key u
+key a
+key i
+key a
+key a
+key t
+key u
+quote
+key f
+key l
+key f
+space
+space
+key x
+key h
+key i
+key t
+key x
+key g
+key h
+key g
+key l
+key f
+key c
+key y
+key t
+key e
+key m
+key h
+key x
+key h
+key i
+key t
+key x
+key g
+key h
+key g
+space
+key l
+key f
+key c
+key y
+key t
+key e
+key m
+key h
+escape
+get_traditional
+number 10
+number 0
+key z
+key x
+key u
+key e
+key r
+key o
+key u
+toggle_mode
+quote
+toggle_mode
+enter
+key a
+key i
+space
+key d
+key e
+key v
+space
+key l
+key u
+key d
+key b
+number 1
+is_associating
+semicolon
+semicolon
+space
+key v
+space
+key s
+key i
+space
+quote
+number 1
+key e
+space
+key j
+key c
+key m
+key u
+quote
+key p
+key e
+key t
+key l
+space
+key g
+key x
+key g
+key q
+number 7
+escape
+key i
+key j
+key t
+key g
+quote

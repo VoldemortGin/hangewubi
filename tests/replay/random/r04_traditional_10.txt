@@ -1,0 +1,306 @@
+# 随机对拍脚本：profile=traditional seed=50010
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_traditional 1
+key x
+key e
+key t
+key g
+key w
+number 8
+punct |
+enter
+key c
+key m
+key p
+key w
+space
+key j
+key q
+key y
+key n
+space
+key t
+key h
+space
+key b
+key d
+key e
+key g
+space
+key u
+key e
+key f
+semicolon
+key s
+key y
+key p
+key j
+key n
+key v
+key s
+key o
+key w
+quote
+add_custom_word 聓辗
+key y
+key r
+key n
+key e
+punct =
+key x
+key t
+key m
+key b
+space
+key q
+key t
+key j
+key p
+key y
+punct \\
+key o
+key k
+key r
+key v
+semicolon
+key d
+key n
+key n
+space
+key q
+key e
+key n
+punct ,
+get_chinese_punct
+key q
+key y
+key p
+key v
+key t
+number 1
+add_custom_word 頠稡
+backspace
+key u
+space
+key M
+key b
+key 0
+key z
+enter
+key d
+key u
+key e
+key g
+punct *
+toggle_mode
+number 3
+toggle_mode
+key y
+key m
+key e
+key p
+space
+punct #
+punct >
+key u
+key t
+key t
+key g
+quote
+prev_page
+key s
+has_pinyin
+key q
+key t
+key t
+space
+get_candidate_hint 0
+key o
+key u
+key b
+key b
+space
+key r
+key b
+key r
+number 1
+key f
+key y
+key i
+key w
+semicolon
+get_full_width
+preview_word_code 晗\s戈
+key g
+key k
+space
+key k
+key r
+key k
+key p
+space
+toggle_traditional
+get_traditional
+key f
+key t
+key x
+key k
+space
+key y
+key q
+key k
+key m
+number 1
+key m
+key u
+key g
+key p
+key e
+space
+key z
+key c
+key h
+key u
+key l
+key u
+space
+punct _
+key q
+get_candidates
+key k
+take_beep
+escape
+key a
+next_page
+key h
+key l
+key q
+key o
+space
+enter
+key t
+key H
+key c
+key 0
+key a
+key y
+enter
+key r
+number 255
+key j
+key t
+key i
+key t
+space
+take_beep
+key z
+key n
+key i
+key n
+key e
+key n
+key g
+number 4
+key t
+key q
+key s
+key a
+key b
+key h
+number 6
+key W
+key x
+key y
+key 1
+key b
+enter
+init_pinyin data/wubi86.txt data/pinyin.txt
+key d
+number 2
+backspace
+number 10
+toggle_mode
+semicolon
+toggle_mode
+key l
+key d
+key g
+key t
+space
+key x
+key h
+key i
+key u
+space
+key h
+key q
+key w
+key f
+number 1
+backspace
+key d
+key n
+key q
+key q
+number 5
+key p
+key d
+key g
+key a
+number 7
+key q
+number 5
+key k
+key h
+space
+key f
+key p
+key t
+key d
+key b
+space
+key d
+key r
+key p
+key j
+key N
+key x
+key x
+key 1
+key z
+punct .
+key i
+key y
+key p
+space
+key w
+key y
+key l
+list_custom_words
+key x
+remove_custom_word 聓辗 amln
+key d
+key h
+key i
+key a
+space
+key p
+key b
+key i
+key d
+space
+key u
+key v
+key t
+key m
+space
+is_associating
+add_custom_word 赬羌溽
+get_chinese_punct
+key n
+key t
+key x
+key c
+punct -

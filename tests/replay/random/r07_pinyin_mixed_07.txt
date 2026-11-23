@@ -1,0 +1,312 @@
+# 随机对拍脚本：profile=pinyin_mixed seed=80007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 1
+key z
+key t
+key a
+key o
+key b
+key i
+quote
+key g
+key a
+key n
+key m
+key a
+key o
+punct \x80
+quote
+escape
+punct ?
+key x
+key t
+number 6
+punct ~
+key q
+key h
+key o
+key l
+space
+key l
+key a
+key s
+key i
+key z
+key i
+key n
+key v
+quote
+punct 1
+key k
+key z
+key b
+key z
+space
+key r
+key n
+key u
+key d
+quote
+key e
+key r
+key f
+key y
+key r
+key e
+key n
+key j
+key i
+space
+key p
+semicolon
+key q
+key i
+key n
+key g
+key a
+key i
+number 3
+load_user_dict @saved
+key p
+preview_word_code 鞪贈睟訥
+key g
+key e
+key n
+key g
+key a
+key i
+next_page
+space
+key j
+key m
+key i
+key n
+key j
+key u
+key y
+key o
+key u
+key n
+key a
+key n
+punct '
+punct =
+toggle_mode
+toggle_mode
+key q
+key i
+key n
+key g
+key m
+key o
+quote
+key z
+key f
+key e
+key n
+key b
+key u
+key c
+key i
+key d
+key a
+key i
+number 1
+key y
+key n
+key k
+key y
+semicolon
+key g
+key a
+key n
+key z
+key i
+space
+next_page
+key r
+key j
+key h
+key h
+number 8
+key V
+key 9
+key b
+key 9
+space
+key z
+key l
+key a
+key d
+key e
+punct @
+get_mode
+punct ~
+key j
+key p
+key t
+key f
+space
+key z
+key h
+key u
+key r
+key a
+key n
+space
+key r
+key x
+key i
+key p
+space
+key r
+key s
+key l
+key g
+space
+key h
+key u
+key b
+key i
+key n
+key t
+key o
+key u
+quote
+key n
+key j
+number 3
+key g
+key q
+key d
+key w
+space
+key s
+key u
+key o
+punct $
+key t
+key m
+key d
+key s
+key g
+key j
+key h
+key c
+punct ,
+key t
+key m
+key d
+key s
+key g
+key j
+key h
+key c
+key k
+key q
+key n
+key g
+punct "
+get_full_width
+backspace
+space
+get_candidates
+key m
+key u
+key t
+key o
+key n
+key g
+space
+take_beep
+key r
+key e
+get_mode
+number 0
+key p
+key a
+key w
+key i
+key w
+punct .
+punct (
+key k
+key m
+key r
+key g
+number 1
+toggle_mode
+enter
+quote
+toggle_mode
+get_buffer
+key z
+key n
+key a
+key c
+key u
+key i
+semicolon
+key i
+key i
+key w
+key m
+space
+key f
+key q
+key g
+key b
+space
+key u
+key j
+key i
+key f
+space
+key t
+has_pinyin
+number 0
+key x
+key i
+key n
+key y
+key u
+key e
+space
+key t
+key a
+key k
+key h
+space
+quote
+key p
+number 2
+key f
+space
+key t
+key g
+key u
+key i
+key t
+key o
+key u
+number 8
+key w
+key u
+key c
+key e
+key n
+key g
+key t
+key o
+key u
+key n
+key i
+key u
+space
+key q
+key g
+key u
+key z
+key i
+space

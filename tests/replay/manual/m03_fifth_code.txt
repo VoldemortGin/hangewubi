@@ -1,0 +1,30 @@
+# 五码顶字：第五码顶出当前页首选；关闭后吞键；翻页后顶当前页首选
+init data/wubi86.txt
+key k
+key h
+key l
+key g
+key k
+key h
+backspace
+backspace
+escape
+set_config 0 1 0 0 5 0
+key g
+key g
+key g
+key g
+key a
+next_page
+key a
+take_beep
+set_config 0 0 0 0 5 0
+key a
+key a
+key a
+key a
+key b
+key c
+take_beep
+backspace
+key d

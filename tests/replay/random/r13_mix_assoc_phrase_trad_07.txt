@@ -1,0 +1,401 @@
+# 随机对拍脚本：profile=mix_assoc_phrase_trad seed=140007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+set_auto_phrase 1
+set_traditional 1
+set_common_chars_only 1
+key s
+key L
+key 9
+key b
+space
+key e
+key r
+space
+escape
+next_page
+number 3
+key l
+toggle_full_width
+key q
+key q
+key q
+key s
+number 7
+key r
+key b
+space
+key x
+key m
+space
+prev_page
+escape
+key e
+key j
+space
+key u
+key h
+key h
+key y
+key j
+key r
+key c
+key y
+key m
+key f
+key d
+space
+punct ,
+key u
+key h
+key h
+key y
+key j
+key r
+key c
+key y
+key m
+key f
+key d
+space
+key g
+key r
+number 3
+key k
+key h
+key o
+key v
+space
+key n
+key r
+space
+key y
+key i
+key n
+key j
+key i
+key k
+key a
+key i
+key s
+key u
+key o
+number 4
+key c
+key o
+key o
+punct <
+key s
+key p
+key a
+key e
+quote
+get_candidate_hint 5
+key i
+number 6
+prev_page
+key f
+key p
+key g
+key c
+space
+prev_page
+space
+get_traditional
+key z
+key z
+key h
+key u
+key s
+key h
+key u
+space
+key z
+key d
+key a
+key p
+key e
+key i
+space
+key o
+key d
+space
+quote
+key y
+key g
+key k
+key g
+key w
+key y
+key g
+key b
+space
+key s
+key h
+key u
+key i
+key b
+key a
+space
+key s
+key f
+key l
+key f
+semicolon
+key u
+key d
+number 2
+key b
+key u
+space
+key t
+key v
+key y
+key f
+number 6
+toggle_mode
+punct ,
+toggle_mode
+break_auto_phrase
+key J
+space
+escape
+punct _
+key s
+key w
+key k
+space
+key m
+key d
+key t
+quote
+key k
+key f
+key i
+space
+key v
+key d
+space
+space
+space
+punct #
+key h
+key g
+key w
+key m
+key q
+space
+key l
+key t
+key g
+key a
+next_page
+prev_page
+key q
+key c
+key j
+space
+prev_page
+key l
+key w
+key k
+key s
+key m
+space
+key y
+key j
+key e
+key f
+space
+key s
+key r
+key i
+key y
+space
+key j
+key e
+key f
+space
+key s
+key r
+key i
+key y
+space
+key x
+key t
+key h
+key p
+space
+key p
+key n
+number 5
+key o
+key o
+key p
+key i
+number 2
+key d
+key t
+key i
+key g
+key o
+space
+quote
+next_page
+take_beep
+key o
+escape
+punct =
+key f
+key g
+key y
+key e
+space
+key k
+key m
+number 7
+key k
+has_pinyin
+get_buffer
+key Y
+key b
+punct .
+key n
+key x
+space
+key x
+key h
+space
+prev_page
+punct ,
+key n
+key u
+key g
+key e
+punct !
+key w
+space
+key g
+key u
+key g
+key n
+space
+get_candidates
+get_full_width
+key w
+backspace
+key w
+key w
+key i
+key y
+number 5
+key i
+key m
+key g
+key n
+space
+key m
+key q
+key i
+space
+key k
+key a
+key q
+key y
+break_auto_phrase
+key i
+key m
+key g
+key n
+space
+key m
+key q
+key i
+space
+key k
+key a
+key q
+key y
+escape
+key s
+key m
+key t
+key e
+number 8
+has_pinyin
+key o
+key a
+key r
+key h
+space
+key i
+key t
+key q
+next_page
+space
+key t
+punct (
+key u
+key d
+key n
+key v
+space
+list_custom_words
+key k
+key h
+key w
+key n
+space
+key i
+key o
+key y
+next_page
+space
+key z
+key x
+key u
+key m
+key u
+key y
+key e
+next_page
+key x
+next_page
+number 2
+key o
+key y
+key m
+key k
+space
+key f
+key c
+quote
+key e
+key p
+number 1
+key d
+key q
+key t
+key g
+quote
+key q
+key k
+key q
+key h
+space
+key h
+key n
+key e
+key y
+punct {
+preview_word_code 分分钟
+key k
+key g
+key f
+key m
+quote
+key V
+key 9
+punct .

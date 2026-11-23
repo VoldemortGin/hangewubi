@@ -1,0 +1,326 @@
+# 随机对拍脚本：profile=config_variants seed=130004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 0 0 0 2 5 0
+take_beep
+key t
+key y
+key h
+key h
+space
+key k
+enter
+key r
+key f
+key u
+key p
+semicolon
+key K
+key c
+key c
+escape
+key f
+key k
+key r
+key r
+space
+set_config 0 0 0 2 5 0
+escape
+get_traditional
+key N
+key 1
+key c
+key x
+key 9
+escape
+key k
+key d
+key e
+key a
+semicolon
+key s
+key v
+key p
+key n
+space
+key z
+key z
+key o
+key n
+key g
+key l
+key i
+space
+key i
+key u
+key l
+key r
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key i
+key y
+key w
+key r
+semicolon
+punct @
+number 6
+key a
+key i
+key q
+key i
+key n
+key g
+semicolon
+key j
+key c
+key u
+key u
+space
+key w
+space
+break_auto_phrase
+punct ?
+key m
+key u
+key g
+key o
+key n
+key g
+key a
+key m
+key w
+space
+get_buffer
+key f
+quote
+key c
+key w
+key g
+key f
+next_page
+number 2
+get_mode
+key y
+key u
+key q
+key k
+quote
+enter
+space
+prev_page
+key a
+key d
+key u
+key n
+number 9
+key i
+number 8
+is_associating
+key i
+key j
+key y
+key v
+number 6
+key d
+key i
+number 1
+prev_page
+key g
+key u
+key h
+space
+key G
+key z
+key x
+key 0
+space
+key z
+key v
+key n
+key z
+space
+key q
+key m
+key d
+key m
+space
+key q
+key u
+key f
+key g
+space
+key k
+key q
+key n
+space
+key a
+space
+number 8
+key i
+key d
+key a
+key q
+space
+number 255
+quote
+key p
+key u
+key s
+key n
+number 1
+key y
+key r
+key v
+key l
+key u
+space
+key p
+key q
+key p
+key e
+space
+key i
+key s
+key n
+semicolon
+backspace
+key e
+key z
+key j
+key u
+key n
+key f
+key a
+space
+key a
+key f
+next_page
+number 2
+get_candidates
+enter
+key r
+semicolon
+key k
+key f
+key t
+key p
+key e
+space
+key f
+key o
+key f
+key o
+quote
+key d
+key p
+key u
+key o
+space
+key b
+key a
+key o
+key f
+key a
+key l
+key u
+key o
+key h
+key u
+space
+punct ?
+key t
+key e
+key x
+key i
+key e
+punct "
+key o
+key v
+key t
+key y
+quote
+is_associating
+key e
+key q
+key n
+key e
+space
+key v
+key i
+key l
+key f
+key g
+key w
+key j
+key h
+key t
+key l
+key e
+key g
+break_auto_phrase
+key e
+key q
+key n
+key e
+key v
+key i
+key l
+key f
+key g
+key w
+key j
+key h
+key t
+key l
+key e
+key g
+key y
+semicolon
+key u
+key y
+space
+punct ;
+punct *
+escape
+number 6
+key u
+key d
+key u
+key t
+space
+key q
+key v
+key a
+key w
+key t
+space
+key b
+key p
+key s
+key h
+space
+key y
+key o
+key n
+key g
+key h
+key u
+number 2
+key y
+key o
+key u
+key d
+key i
+number 5
+key k
+key f
+key w
+key y
+space
+key x
+key l
+number 6
+key i
+key p
+quote
+punct ;
+set_config 0 1 2 0 5 1

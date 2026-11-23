@@ -1,0 +1,312 @@
+# 随机对拍脚本：profile=no_pinyin seed=120002
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+enter
+number 8
+key I
+key c
+key b
+key b
+space
+key u
+key z
+key z
+key z
+space
+key q
+key u
+key n
+key l
+key u
+key o
+key t
+key o
+key u
+key q
+key i
+quote
+key r
+key z
+number 7
+is_associating
+key g
+key h
+key m
+key m
+space
+key w
+key f
+key j
+space
+key J
+key c
+backspace
+key x
+key y
+key y
+key y
+space
+key y
+key m
+key h
+space
+key f
+key a
+key w
+key e
+key c
+space
+key h
+key p
+key g
+key c
+next_page
+space
+key u
+next_page
+number 2
+key G
+key x
+key z
+key x
+key y
+backspace
+key b
+key i
+key i
+key y
+key t
+number 1
+key k
+key g
+key e
+key b
+number 6
+key n
+key c
+key r
+key d
+space
+is_associating
+key t
+key d
+key d
+key n
+space
+key u
+key t
+key f
+key i
+key y
+semicolon
+key z
+key z
+key g
+key d
+semicolon
+enter
+key e
+key y
+key l
+key f
+quote
+key a
+key i
+space
+escape
+space
+backspace
+key q
+key x
+key k
+quote
+key n
+key q
+next_page
+number 2
+key o
+key d
+key m
+key y
+semicolon
+key r
+key n
+key q
+key w
+number 1
+key y
+space
+key k
+key f
+key f
+key u
+key u
+semicolon
+set_association 0
+key c
+key e
+key p
+key g
+number 6
+enter
+key L
+punct .
+key p
+key o
+key c
+key h
+key u
+key r
+key e
+key l
+key i
+key e
+space
+semicolon
+enter
+key u
+number 0
+key t
+space
+key b
+key h
+space
+quote
+semicolon
+number 2
+key O
+key b
+key b
+space
+key u
+number 5
+key a
+key y
+key i
+key j
+key i
+key a
+space
+get_candidate_hint 50
+key z
+key g
+key i
+key y
+space
+key e
+key g
+key o
+space
+punct .
+key d
+key j
+key h
+key i
+space
+key a
+key j
+key f
+space
+key u
+key m
+key n
+key a
+next_page
+prev_page
+key d
+key x
+preview_word_code 冰凉
+key y
+quote
+key w
+key v
+key z
+key z
+punct $
+key u
+key u
+key p
+key a
+quote
+key f
+key t
+key h
+semicolon
+key a
+punct $
+key k
+key c
+key q
+key n
+key j
+key i
+key u
+key s
+key h
+key u
+key d
+key i
+key a
+key o
+key z
+key i
+key z
+key z
+key k
+key z
+space
+key z
+key u
+key i
+key l
+key e
+key g
+escape
+key E
+escape
+key s
+key t
+key f
+key h
+number 4
+key s
+key i
+key m
+key i
+key a
+key o
+punct %
+key y
+key i
+key n
+key t
+key a
+key i
+quote
+backspace
+list_custom_words
+key s
+key g
+get_buffer
+add_user_word mrjx 晗x
+key o
+key z
+key s
+key z
+key g
+space
+key x
+key w
+key o
+key o
+space
+key t
+key j
+key d
+key e
+space
+key a
+key y
+key n
+key x
+space

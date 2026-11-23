@@ -1,0 +1,34 @@
+# 空码处理：0=转临时英文，1=提示音（回退末码），2=不处理；take_beep 取走并清除
+init data/wubi86.txt
+key a
+key a
+key a
+key b
+take_beep
+space
+set_config 1 1 0 1 5 0
+key a
+key a
+key a
+key b
+take_beep
+take_beep
+key b
+key a
+take_beep
+escape
+set_config 1 1 0 2 5 0
+key a
+key a
+key a
+key b
+take_beep
+escape
+set_config 1 1 0 0 5 0
+key z
+key z
+key z
+key b
+backspace
+key z
+take_beep

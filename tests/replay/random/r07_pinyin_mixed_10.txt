@@ -1,0 +1,348 @@
+# 随机对拍脚本：profile=pinyin_mixed seed=80010
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 1
+key f
+key a
+key n
+key n
+key i
+key j
+key i
+key u
+key m
+key e
+key i
+number 8
+key p
+key w
+key n
+key a
+key x
+space
+key g
+key m
+key e
+key p
+space
+get_candidate_hint 5
+key d
+key w
+key k
+key k
+semicolon
+key z
+key d
+key a
+key s
+key u
+key i
+number 7
+key h
+key e
+key m
+key u
+key k
+key u
+key a
+key i
+key y
+key i
+next_page
+prev_page
+key u
+semicolon
+punct a
+key t
+key i
+key q
+key p
+next_page
+prev_page
+semicolon
+key q
+key b
+key x
+next_page
+space
+key w
+key c
+key y
+punct *
+key k
+key h
+key v
+quote
+key x
+key u
+key e
+key b
+key a
+key i
+space
+key b
+key a
+key i
+key d
+key i
+semicolon
+key j
+key v
+key h
+key j
+space
+key j
+key i
+key c
+key h
+key e
+space
+get_chinese_punct
+key k
+key l
+key f
+key y
+number 9
+key u
+key f
+key t
+key l
+space
+key n
+key v
+key h
+key a
+key i
+number 1
+key g
+key o
+key s
+key j
+space
+key l
+key g
+key g
+key r
+key n
+number 3
+key d
+key d
+key f
+key e
+key t
+key p
+key z
+key b
+key u
+key s
+key h
+key u
+key o
+space
+get_mode
+key s
+key i
+key t
+key e
+key z
+key h
+key i
+key h
+key o
+key u
+next_page
+number 2
+key g
+space
+set_association 0
+key r
+key a
+key s
+key u
+key v
+key g
+number 3
+toggle_mode
+semicolon
+key a
+key a
+toggle_mode
+key u
+key q
+key w
+key k
+key q
+key d
+key i
+key y
+key t
+key l
+key q
+key n
+break_auto_phrase
+key u
+key q
+key w
+key k
+space
+key q
+key d
+key i
+key y
+key t
+key l
+key q
+key n
+space
+punct ;
+key g
+key v
+key a
+key v
+space
+key w
+key t
+key w
+key w
+space
+key q
+key o
+key t
+key t
+space
+key m
+get_candidates
+key p
+space
+key t
+key u
+key o
+key f
+key u
+key y
+key n
+key g
+key c
+number 1
+key l
+key i
+key u
+key s
+key h
+key u
+key r
+key o
+key n
+key g
+key x
+key u
+quote
+key w
+key e
+key n
+key z
+key e
+key k
+key u
+key d
+key u
+punct ,
+number 7
+take_beep
+semicolon
+key d
+key a
+key n
+key g
+key k
+key e
+key z
+key o
+key u
+key y
+key u
+key n
+key o
+key f
+backspace
+key h
+key o
+key n
+key g
+key b
+key o
+number 1
+punct }
+key r
+key j
+key x
+key m
+space
+punct -
+space
+key w
+key a
+key i
+key c
+key e
+key z
+key h
+key i
+key d
+key e
+number 1
+prev_page
+key x
+key u
+key a
+key n
+key y
+key u
+key m
+key u
+key b
+key u
+punct %
+get_mode
+key d
+key e
+key p
+key b
+key n
+key g
+key m
+key j
+space
+key l
+key d
+key g
+key t
+key d
+key e
+key p
+key b
+key n
+key g
+key m
+key j
+key l
+key d
+key g
+key t
+punct ,
+init_pinyin data/wubi86.txt data/pinyin.txt
+add_user_word b 磕憴蘍乛榎
+enter
+quote
+key q
+key r
+key n
+key i
+next_page
+number 2
+backspace
+key r
+key r
+key y
+space
+save_user_dict

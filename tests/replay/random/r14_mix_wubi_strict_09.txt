@@ -1,0 +1,353 @@
+# 随机对拍脚本：profile=mix_wubi_strict seed=150009
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 1 0 1 1 7 0
+set_code_hint 0
+toggle_full_width
+set_chinese_punct 0
+punct ~
+semicolon
+prev_page
+key s
+key o
+key z
+key z
+space
+is_associating
+key f
+key i
+key b
+key b
+set_config 1 1 0 2 9 0
+punct >
+key u
+key t
+key q
+key g
+space
+number 255
+preview_word_code 爌軹蕦鷋藲
+punct .
+key m
+key g
+key n
+key g
+space
+get_buffer
+key d
+key g
+key t
+next_page
+number 2
+toggle_mode
+key Q
+quote
+toggle_mode
+key a
+key b
+key f
+key i
+key i
+number 9
+set_auto_phrase 1
+get_chinese_punct
+punct ^
+key r
+key g
+key v
+semicolon
+key u
+key v
+key w
+key t
+number 5
+key i
+key t
+space
+key j
+key n
+key k
+key h
+space
+get_buffer
+key z
+key e
+key v
+key z
+space
+key t
+key t
+key g
+key r
+space
+key p
+key f
+key t
+key m
+number 7
+key n
+get_mode
+key g
+key d
+space
+semicolon
+load_user_dict @saved
+has_pinyin
+number 5
+key d
+key p
+space
+next_page
+number 3
+next_page
+key h
+punct -
+key b
+key c
+key z
+key t
+punct =
+key x
+preview_word_code 箺暦瓰顋
+get_buffer
+key v
+key j
+key b
+key b
+key w
+key t
+key y
+key n
+key l
+key m
+key q
+key u
+key l
+space
+key v
+key u
+space
+quote
+take_beep
+take_beep
+key t
+key f
+key s
+key p
+key d
+punct $
+punct '
+key n
+key b
+key l
+key k
+number 6
+key n
+key u
+key q
+key s
+space
+number 1
+key l
+key k
+key n
+key d
+space
+key q
+enter
+key b
+key k
+key h
+key c
+key d
+space
+key g
+key q
+key p
+key w
+quote
+get_buffer
+backspace
+has_pinyin
+key c
+key a
+key o
+key g
+key e
+key n
+space
+take_beep
+key t
+key j
+space
+number 1
+number 2
+space
+key g
+key o
+key g
+key d
+punct ^
+punct ^
+key y
+key f
+key w
+key u
+space
+is_associating
+prev_page
+toggle_mode
+toggle_mode
+key r
+enter
+key q
+key s
+key d
+key g
+space
+key u
+key k
+key w
+key g
+semicolon
+key i
+key m
+key y
+key j
+quote
+has_pinyin
+key u
+key k
+key k
+key h
+space
+key j
+backspace
+take_beep
+key x
+key g
+key i
+key f
+key n
+key e
+key w
+key w
+space
+key t
+key w
+key t
+key f
+semicolon
+key r
+key b
+key r
+key m
+space
+toggle_mode
+key a
+toggle_mode
+key c
+punct <
+space
+key t
+key m
+key d
+space
+key r
+key p
+space
+get_mode
+key g
+key a
+key n
+key g
+key b
+key i
+key s
+key a
+key o
+key d
+key i
+space
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key b
+key y
+key i
+key c
+semicolon
+get_buffer
+get_candidates
+key t
+key a
+key n
+key c
+key h
+key i
+space
+key b
+key e
+key i
+key o
+key u
+key l
+key i
+key a
+key n
+key h
+key e
+space
+key c
+punct $
+key w
+key x
+key g
+key o
+key p
+key f
+key z
+key z
+key r
+key h
+key u
+key u
+number 2
+get_candidates
+key w
+key a
+key x
+key w
+semicolon
+key e
+key a
+next_page
+prev_page
+key b
+toggle_chinese_punct
+key b
+key d
+key m
+key d
+next_page
+prev_page
+key u
+key g
+key z
+key z
+number 8
+key n
+key y
+key n
+key j
+number 3
+get_candidates
+key m
+list_custom_words
+escape
+get_chinese_punct
+space
+key w
+key v
+key n
+number 9
+key r
+save_user_dict

@@ -1,0 +1,30 @@
+# z 键：有拼音词典时为临时拼音反查（不学习、不受逐码提示影响）；无拼音时为万能键
+init_pinyin data/wubi86.txt data/pinyin.txt
+key z
+key h
+key o
+key n
+key g
+get_candidate_hint 0
+get_candidate_hint 1
+next_page
+space
+key z
+key x
+key x
+key x
+key x
+take_beep
+escape
+set_code_hint 0
+key z
+key w
+key o
+number 2
+set_code_hint 1
+key a
+key z
+key a
+key d
+escape
+save_user_dict

@@ -1,0 +1,323 @@
+# 随机对拍脚本：profile=no_pinyin seed=120009
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+next_page
+preview_word_code 矘縶颽尦
+key i
+key g
+key w
+key q
+space
+key y
+key t
+key u
+key j
+number 7
+list_custom_words
+key y
+key l
+key u
+key y
+next_page
+prev_page
+escape
+key j
+key f
+key a
+key k
+number 1
+save_user_dict -
+set_config 1 0 2 1 5 1
+key a
+key m
+key g
+key y
+space
+key y
+key a
+space
+key j
+key f
+key c
+key q
+space
+next_page
+key q
+key x
+key k
+key j
+number 7
+key z
+key z
+key z
+key p
+number 4
+key F
+key 9
+key y
+key 9
+escape
+key h
+key g
+key z
+key x
+key m
+space
+add_custom_word 軁嘗瞯
+punct @
+key c
+key b
+key t
+key f
+key z
+key h
+key u
+key c
+key h
+key u
+key c
+key h
+key e
+key j
+key i
+key a
+next_page
+space
+get_full_width
+key l
+key r
+key i
+key u
+punct (
+key j
+get_candidate_hint 10
+key d
+key p
+key y
+key s
+key m
+space
+key g
+space
+punct :
+key d
+key b
+key w
+key y
+next_page
+number 2
+key q
+key a
+key p
+quote
+key q
+key i
+key g
+key o
+number 9
+key t
+key w
+key f
+next_page
+number 2
+key n
+space
+key y
+key w
+key z
+key z
+space
+key f
+next_page
+space
+escape
+key t
+get_chinese_punct
+key j
+key f
+number 7
+escape
+key c
+key p
+get_chinese_punct
+key l
+key i
+key e
+key h
+key e
+key n
+key e
+punct /
+key r
+key w
+key z
+key m
+number 7
+quote
+semicolon
+key s
+key l
+key n
+key y
+next_page
+number 2
+punct ,
+semicolon
+key g
+number 3
+punct a
+key n
+key t
+key v
+key f
+number 1
+key w
+key y
+key v
+key f
+space
+key x
+key d
+key c
+key z
+key u
+key t
+key q
+number 4
+key c
+key d
+key l
+key j
+semicolon
+key h
+punct @
+key y
+key i
+number 9
+key r
+key z
+key z
+key z
+semicolon
+key k
+key h
+next_page
+number 2
+key i
+key y
+key q
+key t
+number 6
+key f
+key p
+key l
+space
+key q
+get_buffer
+key n
+key n
+key j
+key j
+key a
+key g
+key t
+key d
+number 7
+enter
+enter
+prev_page
+get_chinese_punct
+key u
+key x
+key s
+key r
+space
+key o
+key f
+key y
+key b
+punct =
+backspace
+key d
+quote
+backspace
+key x
+key p
+key f
+key d
+key h
+space
+key y
+key m
+key h
+key i
+number 5
+key s
+key y
+key y
+key g
+space
+key y
+take_beep
+punct )
+key v
+key c
+key r
+key y
+space
+key q
+key y
+key b
+key g
+space
+key r
+key t
+key a
+key k
+space
+key n
+key a
+key o
+key k
+key e
+space
+set_common_chars_only 0
+key W
+enter
+key a
+key w
+key y
+key c
+space
+key u
+key s
+key w
+key s
+space
+key g
+key m
+key y
+key b
+number 2
+take_beep
+toggle_mode
+key Q
+enter
+toggle_mode
+key f
+key a
+key d
+key l
+space
+quote
+get_buffer
+number 10
+take_beep
+punct \x00
+key u
+get_full_width
+key n
+key z
+key c
+key y
+space

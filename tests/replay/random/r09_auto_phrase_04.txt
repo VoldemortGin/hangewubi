@@ -1,0 +1,440 @@
+# 随机对拍脚本：profile=auto_phrase seed=100004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_auto_phrase 1
+save_user_dict
+key g
+number 7
+key u
+key i
+key x
+key y
+key s
+space
+key e
+key g
+key m
+key h
+key t
+key r
+key w
+key g
+key i
+key x
+key y
+key s
+key e
+key g
+key m
+key h
+key t
+key r
+key w
+key g
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key b
+key q
+key u
+key d
+number 8
+set_chinese_punct 0
+key z
+key l
+key i
+key a
+key n
+key x
+key i
+space
+key s
+key w
+key y
+space
+key t
+key n
+key b
+space
+key g
+key c
+key u
+space
+key j
+key c
+key e
+key f
+space
+punct ,
+key s
+key w
+key y
+space
+key t
+key n
+key b
+space
+key g
+key c
+key u
+space
+key j
+key c
+key e
+key f
+get_buffer
+key l
+key f
+space
+punct ,
+space
+number 7
+punct ?
+save_user_dict -
+quote
+key z
+key c
+key a
+key i
+key w
+key u
+number 3
+enter
+punct _
+key i
+key m
+key k
+key t
+key j
+key a
+key m
+key d
+key i
+key u
+key v
+key g
+key g
+key m
+key y
+key b
+space
+key i
+key m
+key k
+key t
+space
+key j
+key a
+key m
+key d
+space
+key i
+key u
+key v
+key g
+key g
+key m
+key y
+key b
+key z
+key l
+key i
+key y
+key u
+key a
+key n
+number 8
+get_traditional
+is_associating
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+get_mode
+key u
+key z
+key t
+key u
+key c
+key e
+key n
+key g
+space
+key y
+key e
+key r
+key l
+punct =
+key m
+key g
+key d
+key d
+space
+take_beep
+punct <
+key r
+key b
+punct $
+number 0
+key m
+key g
+space
+key y
+key h
+space
+escape
+punct ,
+prev_page
+key p
+key w
+key g
+key w
+number 3
+key k
+key g
+key q
+key m
+key j
+key q
+key r
+key o
+key m
+key c
+key w
+key t
+key t
+key t
+key g
+key h
+key k
+key g
+key q
+key m
+key j
+key q
+key r
+key o
+key m
+key c
+key w
+key t
+key t
+key t
+key g
+key h
+space
+break_auto_phrase
+key j
+key g
+key j
+key f
+space
+key n
+key u
+key d
+key e
+space
+get_full_width
+key f
+key k
+key u
+key k
+key q
+key n
+key u
+key f
+key l
+key n
+key w
+key e
+space
+break_auto_phrase
+key f
+key k
+key u
+key k
+space
+key q
+key n
+key u
+key f
+space
+key l
+key n
+key w
+key e
+space
+key w
+key d
+key s
+key k
+key r
+key f
+key l
+key g
+key m
+key t
+key f
+key m
+key w
+key d
+key s
+key k
+key r
+key f
+key l
+key g
+key m
+key t
+key f
+key m
+get_full_width
+key F
+escape
+punct ]
+key l
+key u
+key j
+key f
+key g
+space
+has_pinyin
+is_associating
+key j
+key u
+key k
+next_page
+prev_page
+has_pinyin
+key o
+key q
+key b
+key t
+space
+key j
+key m
+key a
+key w
+key i
+key f
+key a
+key k
+key a
+key q
+key q
+key w
+key o
+key q
+key b
+key t
+key j
+key m
+key a
+key w
+key i
+key f
+key a
+key k
+space
+key a
+key q
+key q
+key w
+break_auto_phrase
+list_custom_words
+quote
+key e
+key b
+space
+key k
+key n
+key i
+key f
+key p
+space
+semicolon
+key z
+key g
+key o
+key u
+key h
+key e
+key n
+space
+key s
+key i
+key a
+key v
+key k
+key i
+semicolon
+key x
+key x
+key l
+key g
+next_page
+prev_page
+key w
+space
+key n
+key i
+key p
+next_page
+prev_page
+get_mode
+list_custom_words
+toggle_chinese_punct
+key q
+key n
+key w
+key q
+space
+punct '
+key a
+next_page
+set_association 1
+key g
+key s
+key c
+next_page
+prev_page
+backspace
+key e
+escape
+key r
+key r
+key q
+key u
+semicolon
+space
+key q
+key g
+key k
+space
+key e
+key t
+key t
+key t
+key a
+key t
+key j
+key n
+key l
+key f
+key o
+key t
+space
+key v
+key r
+key q
+key c
+key a
+key t
+key j
+key n
+space
+key l
+key f
+key o
+key t
+key v
+key r
+key q
+key c
+escape

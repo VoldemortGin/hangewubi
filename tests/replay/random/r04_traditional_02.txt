@@ -1,0 +1,308 @@
+# 随机对拍脚本：profile=traditional seed=50002
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_traditional 1
+key w
+key g
+key w
+key d
+space
+has_pinyin
+key t
+key g
+key r
+key b
+space
+key z
+key w
+key a
+key n
+key r
+key e
+key n
+number 8
+key b
+key a
+get_full_width
+key g
+key h
+key d
+key h
+key a
+key f
+key e
+key g
+number 6
+key g
+key f
+key l
+space
+break_auto_phrase
+key a
+key d
+key w
+space
+next_page
+key z
+key t
+key a
+key h
+key e
+key t
+key a
+space
+key w
+key e
+key s
+key a
+space
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+toggle_full_width
+key m
+key q
+semicolon
+list_custom_words
+semicolon
+key i
+key i
+key o
+key s
+space
+quote
+key u
+key g
+key u
+key x
+key t
+quote
+key y
+punct \\
+space
+key u
+key v
+key i
+key h
+number 8
+key r
+key x
+key r
+quote
+punct #
+key d
+key u
+key g
+key k
+quote
+enter
+key u
+key u
+key g
+space
+key d
+key h
+key e
+key c
+space
+key k
+key o
+key g
+key f
+key z
+key m
+key a
+key i
+key x
+key i
+key a
+space
+key w
+key y
+key v
+key h
+number 9
+punct \x80
+backspace
+key u
+key d
+key e
+key c
+number 8
+get_candidates
+backspace
+get_chinese_punct
+key q
+get_buffer
+key w
+key t
+key t
+space
+key z
+key c
+key a
+key n
+key b
+key a
+key i
+space
+key x
+key j
+key a
+key f
+semicolon
+key q
+key q
+punct <
+add_custom_word 靭良秃毓
+remove_custom_word 靭良秃毓 aytt
+toggle_chinese_punct
+key a
+key p
+quote
+key l
+key x
+space
+key u
+key w
+key s
+key e
+key b
+key r
+key f
+key d
+key g
+key n
+space
+key j
+key i
+key u
+key m
+key a
+key i
+space
+key h
+key x
+space
+key a
+key u
+key f
+key k
+space
+punct &
+key f
+key i
+key i
+key j
+key y
+key b
+number 1
+key o
+key f
+key w
+key v
+key t
+key g
+key z
+key n
+key i
+key l
+key o
+key n
+key g
+key y
+key b
+key d
+key p
+quote
+key u
+key j
+key t
+key e
+space
+key q
+next_page
+prev_page
+space
+quote
+set_chinese_punct 1
+key h
+key j
+key t
+key j
+key u
+space
+key a
+key b
+key w
+key y
+key w
+key m
+key t
+space
+key u
+key q
+key u
+semicolon
+key z
+key w
+key o
+key q
+key u
+key e
+space
+enter
+punct 1
+key v
+key s
+key w
+key f
+number 1
+key y
+key q
+key d
+key m
+punct <
+key F
+space
+key q
+punct "
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key g
+key v
+space
+prev_page
+backspace
+init_pinyin data/wubi86.txt data/pinyin.txt
+has_pinyin
+key i
+key j
+key g
+key o
+punct ?
+key i
+key p
+key u
+key y
+space
+get_buffer
+key p
+key n
+key w
+key u
+space
+key g
+key a
+key n
+key c
+key h
+key u
+key m
+key a
+key o
+key l
+key v
+key g
+key e
+space
+punct ]
+punct `

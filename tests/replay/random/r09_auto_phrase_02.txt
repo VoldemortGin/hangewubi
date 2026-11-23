@@ -1,0 +1,414 @@
+# 随机对拍脚本：profile=auto_phrase seed=100002
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_auto_phrase 1
+key c
+enter
+space
+key b
+key f
+key u
+key d
+key p
+punct #
+key p
+key w
+key v
+key k
+space
+key q
+key k
+key j
+key g
+semicolon
+key z
+key z
+key y
+key d
+number 8
+key c
+key c
+key c
+key c
+key y
+key w
+key v
+key o
+key w
+key q
+key m
+key y
+space
+key s
+key q
+key q
+key j
+break_auto_phrase
+key c
+key c
+key c
+key c
+space
+key y
+key w
+key v
+key o
+space
+key w
+key q
+key m
+key y
+key s
+key q
+key q
+key j
+key u
+key x
+key w
+key w
+number 9
+list_custom_words
+key d
+key e
+key d
+key c
+punct ]
+key t
+key a
+key j
+key g
+punct _
+key t
+key t
+key f
+punct &
+key h
+key x
+key b
+key z
+space
+key u
+key r
+key q
+key c
+key y
+key n
+key t
+key w
+key u
+key r
+key q
+key c
+key y
+key n
+key t
+key w
+key l
+key d
+key g
+space
+key q
+key h
+key c
+key y
+key n
+key x
+key f
+key m
+space
+break_auto_phrase
+key l
+key d
+key g
+space
+key q
+key h
+key c
+key y
+key n
+key x
+key f
+key m
+escape
+key v
+key i
+space
+number 3
+number 1
+escape
+key t
+key k
+number 5
+key y
+key w
+key a
+key b
+space
+preview_word_code 飛攔歯
+punct ~
+key q
+key t
+key y
+punct )
+key h
+key h
+key y
+key m
+number 9
+key x
+key e
+key y
+key y
+number 5
+get_buffer
+key i
+key d
+key i
+key a
+key o
+key r
+key u
+key t
+key a
+key n
+key t
+key e
+next_page
+prev_page
+key y
+key r
+key g
+key g
+space
+key k
+key l
+key y
+key w
+number 3
+key u
+key x
+key q
+key f
+quote
+key m
+punct \\
+key h
+key g
+key s
+key m
+key y
+space
+key s
+key j
+key f
+key h
+key q
+key k
+key h
+key y
+space
+key y
+key t
+key h
+key f
+key a
+key e
+key e
+key q
+key s
+key j
+key f
+key h
+key q
+key k
+key h
+key y
+key y
+key t
+key h
+key f
+key a
+key e
+key e
+key q
+break_auto_phrase
+semicolon
+key c
+key s
+number 4
+escape
+key n
+key d
+key s
+next_page
+space
+add_custom_word 翽蔦
+key h
+space
+key t
+key e
+key y
+key a
+key m
+key j
+key f
+key f
+space
+key o
+key d
+key e
+key y
+key t
+key e
+key y
+key a
+space
+key m
+key j
+key f
+key f
+space
+key o
+key d
+key e
+key y
+key n
+key t
+key f
+key j
+key g
+semicolon
+key p
+key u
+key y
+key g
+space
+key b
+key a
+key i
+key f
+key a
+key w
+key u
+key s
+key h
+key a
+key n
+semicolon
+escape
+semicolon
+key t
+key l
+key p
+key v
+break_auto_phrase
+backspace
+semicolon
+key y
+key g
+key q
+key t
+key m
+key e
+key j
+key s
+space
+key d
+key f
+key d
+space
+key y
+key g
+key q
+key t
+key m
+key e
+key j
+key s
+space
+key d
+key f
+key d
+space
+key z
+key q
+key i
+key n
+key g
+key n
+key i
+number 3
+key k
+space
+semicolon
+key f
+key q
+key k
+key m
+punct ,
+key f
+semicolon
+key l
+backspace
+next_page
+is_associating
+key e
+key r
+key e
+key y
+space
+key t
+key h
+key g
+key f
+space
+key g
+key i
+key e
+key g
+space
+punct ,
+key e
+key r
+key e
+key y
+key t
+key h
+key g
+key f
+key g
+key i
+key e
+key g
+break_auto_phrase
+key e
+space
+toggle_chinese_punct
+key y
+key o
+key u
+key f
+key o
+key u
+space
+add_custom_word 烸鲠痲
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+set_code_hint 1
+get_mode
+key d
+key c
+key y
+key w
+space
+add_user_word eohj 傐寕萫傆齕
+get_chinese_punct
+key w
+key z
+key l
+key u
+key e
+key g
+key u
+key o
+number 2

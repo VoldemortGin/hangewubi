@@ -1,0 +1,311 @@
+# 随机对拍脚本：profile=mix_assoc_phrase_trad seed=140006
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+set_auto_phrase 1
+set_traditional 1
+set_common_chars_only 1
+get_candidate_hint 5
+key v
+key e
+space
+semicolon
+quote
+space
+key a
+key w
+key g
+key j
+number 5
+key m
+key h
+key a
+key d
+space
+backspace
+list_custom_words
+get_candidates
+key i
+key w
+key x
+next_page
+space
+key f
+key n
+space
+number 1
+key l
+key p
+key x
+key c
+space
+key w
+key y
+key t
+key s
+number 4
+key z
+key s
+key u
+key s
+key h
+key e
+space
+toggle_mode
+punct ,
+space
+quote
+toggle_mode
+key c
+key w
+key n
+key c
+space
+backspace
+key e
+key e
+key v
+key h
+space
+get_mode
+key x
+key a
+key a
+key p
+space
+key j
+key f
+key y
+key g
+number 1
+key k
+key u
+key a
+key n
+key y
+key u
+number 3
+key w
+key w
+key k
+key n
+space
+key r
+key t
+key a
+key n
+space
+key w
+key w
+key k
+key n
+key r
+key t
+key a
+key n
+punct ,
+key u
+key k
+key n
+semicolon
+punct +
+key q
+key g
+punct ,
+enter
+key y
+key f
+key w
+number 6
+key q
+number 8
+key x
+key h
+key s
+key t
+number 7
+key n
+punct \x80
+key n
+backspace
+escape
+is_associating
+next_page
+key j
+key e
+key b
+key g
+key h
+punct .
+get_traditional
+get_candidates
+prev_page
+next_page
+key l
+key i
+key u
+key b
+key a
+key i
+space
+key z
+key p
+key z
+key r
+number 4
+load_user_dict @saved
+toggle_mode
+key Q
+toggle_mode
+key t
+space
+key c
+key m
+key f
+key k
+quote
+punct \x00
+key f
+key c
+key m
+key t
+space
+key f
+key e
+key n
+key j
+key i
+key n
+key d
+key a
+key h
+key e
+key n
+key g
+space
+key n
+key g
+key w
+key g
+space
+toggle_mode
+key a
+toggle_mode
+key i
+punct _
+has_pinyin
+key u
+key d
+key j
+key n
+key e
+key a
+key n
+key n
+space
+key i
+key q
+key y
+key j
+key q
+key g
+key g
+key e
+key u
+key d
+key j
+key n
+space
+key e
+key a
+key n
+key n
+key i
+key q
+key y
+key j
+key q
+key g
+key g
+key e
+key Z
+enter
+key v
+key b
+space
+space
+enter
+key z
+key h
+key z
+key z
+next_page
+space
+get_full_width
+key i
+key u
+key g
+key h
+semicolon
+key w
+key v
+key g
+key y
+key a
+key d
+key m
+key y
+space
+key w
+key v
+key g
+key y
+key a
+key d
+key m
+key y
+key p
+key x
+key x
+key g
+space
+key i
+key y
+space
+number 2
+key o
+key q
+key w
+punct :
+key j
+set_chinese_punct 0
+list_custom_words
+set_config 1 0 1 0 5 1
+add_user_word mvgm 糾鑳
+key u
+key d
+space
+semicolon
+quote
+escape
+key n
+space
+number 1
+key y
+key e
+key g
+key u
+space
+get_candidate_hint 1
+punct #
+get_chinese_punct
+key y
+key w
+key p
+key q
+key v
+space
+key q
+space
+save_user_dict

@@ -1,0 +1,341 @@
+# 随机对拍脚本：profile=english_punct seed=60003
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_chinese_punct 0
+next_page
+set_association 0
+has_pinyin
+enter
+key t
+space
+backspace
+backspace
+list_custom_words
+key f
+key c
+key s
+key m
+number 7
+escape
+key t
+escape
+enter
+get_candidate_hint 4
+backspace
+punct ?
+key g
+key f
+key p
+key j
+next_page
+prev_page
+punct "
+key f
+key x
+space
+number 255
+next_page
+punct |
+punct -
+key i
+next_page
+key d
+key u
+key e
+quote
+get_mode
+key y
+key g
+key f
+key t
+space
+key r
+get_buffer
+key f
+key r
+key j
+key x
+key j
+number 4
+preview_word_code 鞫辬
+key Q
+key 9
+key c
+backspace
+key z
+key q
+key i
+key g
+key a
+key n
+space
+punct (
+key o
+key l
+key f
+key g
+space
+escape
+punct '
+key g
+key i
+key u
+key d
+space
+add_custom_word 眒底
+key q
+key t
+key q
+key k
+remove_custom_word 眒底 hjy
+get_mode
+key z
+key m
+key e
+key n
+key g
+key z
+key i
+space
+key j
+key y
+key j
+key t
+space
+punct @
+key z
+key g
+key u
+key j
+key u
+key j
+key i
+space
+toggle_mode
+enter
+punct ,
+toggle_mode
+punct ?
+semicolon
+punct ^
+key p
+key u
+key e
+key v
+space
+key i
+key p
+key n
+key t
+quote
+backspace
+save_user_dict
+get_chinese_punct
+key c
+key g
+space
+punct }
+key w
+key s
+key h
+number 2
+key c
+key a
+key y
+key y
+number 4
+quote
+key y
+key n
+key n
+key m
+space
+get_chinese_punct
+key X
+key 0
+escape
+punct _
+punct @
+key t
+key k
+key t
+key k
+semicolon
+key d
+key a
+key l
+key t
+number 4
+punct 1
+number 1
+number 10
+key i
+key s
+key q
+key q
+quote
+key x
+key n
+key x
+key n
+space
+key a
+key a
+key r
+key r
+space
+punct [
+key k
+key c
+key t
+key l
+space
+key g
+key a
+key w
+key y
+space
+get_candidates
+key o
+key n
+key x
+key q
+space
+punct =
+key j
+punct >
+key r
+key d
+key w
+key a
+next_page
+space
+next_page
+key k
+space
+key g
+key b
+key b
+key l
+space
+key f
+key r
+key r
+key q
+semicolon
+key c
+key p
+punct .
+add_user_word v 折雛槔碒痎
+punct ,
+get_traditional
+key r
+key n
+key l
+key l
+space
+take_beep
+key i
+key h
+key u
+key o
+key r
+key e
+key h
+key u
+key a
+key f
+key e
+key i
+next_page
+prev_page
+number 9
+punct .
+get_full_width
+take_beep
+prev_page
+punct "
+key k
+key q
+key t
+key a
+space
+number 0
+key c
+key b
+space
+key g
+key m
+key f
+key g
+punct ,
+key q
+key j
+space
+backspace
+key d
+key s
+key s
+key t
+quote
+get_candidates
+key a
+key d
+key v
+key t
+punct "
+punct `
+preview_word_code 鉸賽蛧检
+space
+space
+punct [
+backspace
+key p
+space
+toggle_mode
+number 3
+semicolon
+quote
+toggle_mode
+punct ,
+get_traditional
+key x
+key x
+next_page
+space
+key s
+key h
+key i
+key z
+key u
+key i
+space
+key u
+key g
+key t
+key k
+space
+prev_page
+key n
+key t
+key l
+key f
+next_page
+prev_page
+key f
+key n
+key n
+key t
+space
+punct _
+key q
+key g
+key r
+key w
+semicolon
+key p
+key u
+key n
+key w
+punct {

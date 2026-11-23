@@ -1,0 +1,340 @@
+# 随机对拍脚本：profile=chaos seed=160009
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 1 0 0 1 5 0
+set_code_hint 1
+set_common_chars_only 0
+set_traditional 0
+set_chinese_punct 0
+set_association 0
+set_auto_phrase 0
+toggle_full_width
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key i
+key a
+key u
+key x
+number 3
+key i
+toggle_traditional
+number 0
+get_mode
+save_user_dict
+number 0
+set_association 1
+key a
+space
+space
+key a
+key v
+number 6
+key Q
+space
+key g
+key i
+key e
+key t
+space
+key r
+key h
+key d
+key n
+key j
+key f
+key w
+key w
+semicolon
+key d
+key w
+key k
+key g
+key a
+key i
+key u
+key h
+number 2
+toggle_mode
+enter
+space
+toggle_mode
+key r
+key u
+key p
+key t
+number 2
+get_mode
+add_user_word sw 寧蕚悾褕齕
+key k
+key x
+key w
+key v
+space
+key q
+space
+key q
+key t
+key f
+key q
+semicolon
+set_traditional 0
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+escape
+key e
+key b
+key o
+key w
+number 1
+take_beep
+punct -
+list_custom_words
+key w
+key x
+key u
+key f
+space
+get_mode
+key y
+key r
+key h
+get_full_width
+key u
+key y
+space
+key z
+key f
+key u
+key z
+key e
+key n
+key g
+space
+key G
+key y
+key b
+key 0
+punct .
+add_custom_word 釡膖
+add_user_word u 居民楼
+toggle_mode
+toggle_mode
+add_user_word yxiq 廃軜
+key l
+key m
+key x
+key t
+key h
+key k
+key t
+key k
+key t
+space
+key w
+key c
+key b
+key h
+space
+semicolon
+list_custom_words
+key k
+key m
+key t
+key h
+key f
+key i
+key p
+space
+key t
+key e
+key y
+key x
+space
+number 10
+toggle_chinese_punct
+key z
+key a
+key n
+key q
+key i
+number 8
+key i
+quote
+set_auto_phrase 1
+take_beep
+key l
+key m
+key l
+key b
+space
+number 4
+key n
+key i
+key l
+key g
+key l
+punct $
+get_full_width
+get_traditional
+key s
+key o
+key o
+key l
+number 8
+prev_page
+set_traditional 0
+key y
+key b
+key f
+key p
+space
+next_page
+key q
+key g
+key i
+key t
+punct ]
+toggle_full_width
+key y
+key u
+key k
+key r
+next_page
+number 2
+semicolon
+break_auto_phrase
+punct +
+key u
+key s
+key f
+key h
+number 1
+set_traditional 0
+key z
+key k
+key z
+key t
+number 9
+key g
+key u
+key i
+key g
+key u
+key h
+key o
+key u
+key p
+key a
+key i
+space
+key h
+key k
+key h
+key x
+space
+key c
+key i
+key u
+semicolon
+backspace
+key n
+key i
+key y
+key o
+key n
+key g
+space
+take_beep
+key a
+key a
+key g
+key w
+key f
+number 7
+set_common_chars_only 1
+backspace
+key g
+key x
+key u
+key j
+space
+key q
+key g
+key p
+set_association 1
+key x
+key p
+key x
+key w
+punct $
+toggle_full_width
+key z
+key n
+key a
+key n
+key e
+key n
+key g
+space
+key j
+key i
+key e
+key f
+key e
+key i
+semicolon
+key s
+key h
+key n
+key a
+punct $
+break_auto_phrase
+has_pinyin
+set_association 0
+key r
+key l
+key l
+key e
+space
+set_common_chars_only 1
+key e
+key k
+key h
+key q
+key h
+key w
+key y
+key c
+key u
+space
+key u
+key y
+key u
+key h
+key k
+key h
+key q
+key h
+key w
+key y
+key c
+key u
+space
+key u
+key y
+key u
+key h
+key L
+key x
+key 1
+key 9
+key x
+escape
+key r
+key m
+key s
+key m
+number 6
+backspace
+quote
+break_auto_phrase
+key y
+save_user_dict

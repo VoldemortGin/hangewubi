@@ -1,0 +1,372 @@
+# 随机对拍脚本：profile=english_punct seed=60010
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_chinese_punct 0
+enter
+key w
+key x
+key y
+number 9
+punct #
+key v
+key o
+key d
+key g
+key f
+key w
+key w
+key g
+number 5
+prev_page
+toggle_mode
+enter
+toggle_mode
+key r
+key v
+key y
+key n
+semicolon
+key u
+key d
+key p
+key w
+quote
+key z
+key f
+key a
+key h
+key o
+key n
+key g
+space
+number 1
+quote
+punct _
+number 6
+key w
+semicolon
+punct ;
+key w
+key g
+key h
+key i
+punct "
+space
+prev_page
+key g
+space
+punct ?
+key d
+key i
+key n
+key g
+key l
+key i
+space
+take_beep
+key p
+key u
+key n
+key u
+space
+key n
+key d
+space
+semicolon
+key r
+key n
+key w
+key a
+number 9
+escape
+key w
+key h
+key t
+key h
+punct &
+punct 1
+enter
+key t
+semicolon
+enter
+punct &
+key n
+key t
+key i
+key c
+key k
+key t
+key j
+key w
+key k
+key t
+key v
+key c
+key u
+key t
+key i
+key c
+key k
+key t
+key j
+key w
+key k
+space
+key t
+key v
+key c
+key u
+key s
+punct \x00
+key f
+key t
+key m
+key t
+space
+punct ;
+key Y
+key 0
+key 1
+key 1
+escape
+get_full_width
+punct )
+key w
+key w
+key k
+key d
+space
+backspace
+space
+key y
+key p
+key u
+key b
+key w
+space
+key k
+punct >
+semicolon
+key z
+key c
+key h
+key e
+key s
+key h
+key i
+space
+key b
+punct :
+key t
+key i
+key z
+key a
+key o
+semicolon
+get_candidates
+key x
+key m
+key w
+key y
+space
+key f
+punct !
+get_chinese_punct
+key p
+key c
+key w
+key t
+key u
+key q
+key t
+key y
+key i
+key c
+key w
+key t
+key u
+key q
+key t
+key y
+key i
+number 2
+key h
+key u
+key u
+key i
+space
+key r
+key u
+key s
+key b
+next_page
+space
+punct |
+punct ~
+get_chinese_punct
+key h
+key e
+key y
+key x
+key x
+key r
+number 5
+key w
+key a
+punct ~
+break_auto_phrase
+backspace
+add_custom_word 线伙﨧鲸
+add_custom_word 真善美
+key z
+key b
+key e
+key n
+key w
+key e
+key n
+number 9
+key t
+backspace
+punct \x00
+key u
+key x
+key v
+next_page
+space
+key k
+key w
+key s
+key i
+number 2
+take_beep
+key j
+key c
+space
+number 1
+space
+take_beep
+key g
+key s
+space
+next_page
+number 1
+semicolon
+key x
+key f
+key p
+key b
+space
+key d
+key n
+key b
+key m
+key w
+key g
+key k
+key m
+key h
+key l
+key o
+key a
+key x
+key f
+key p
+key b
+key d
+key n
+key b
+key m
+space
+key w
+key g
+key k
+key m
+space
+key h
+key l
+key o
+key a
+number 6
+prev_page
+punct ^
+key z
+key s
+key h
+key i
+key h
+key o
+key u
+number 1
+key e
+next_page
+has_pinyin
+key o
+key i
+space
+number 2
+punct (
+load_user_dict @saved
+key U
+space
+key i
+key o
+key p
+key g
+space
+punct ]
+key q
+key e
+key r
+number 3
+key v
+key i
+key q
+key n
+key i
+key u
+space
+punct '
+key g
+key g
+key i
+key c
+space
+punct :
+key c
+key o
+key x
+quote
+key g
+key j
+number 4
+key g
+key a
+key y
+key f
+next_page
+number 2
+key d
+key q
+key f
+key k
+space
+punct {
+prev_page
+punct [
+punct ~
+semicolon
+get_candidates
+quote
+key f
+key g
+key k
+key b
+quote
+number 1
+key d
+key h
+key d
+key h
+space

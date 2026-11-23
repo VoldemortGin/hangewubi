@@ -1,0 +1,305 @@
+# 随机对拍脚本：profile=mix_wubi_strict seed=150005
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 1 0 1 1 7 0
+set_code_hint 0
+toggle_full_width
+set_chinese_punct 0
+key l
+key l
+key l
+key l
+space
+punct >
+key v
+key k
+key z
+key y
+key w
+space
+key k
+key h
+key m
+space
+key s
+key m
+key g
+key u
+key n
+key k
+key n
+key d
+key s
+key m
+key g
+key u
+key n
+key k
+key n
+key d
+space
+key a
+space
+key g
+key q
+key q
+number 5
+key m
+key w
+key e
+key s
+key k
+space
+prev_page
+key h
+key s
+key m
+space
+space
+key v
+punct $
+key q
+key g
+key x
+key v
+space
+key i
+key q
+key i
+key l
+key g
+add_user_word os 鲀黾諆埂
+key r
+key u
+number 8
+has_pinyin
+key g
+break_auto_phrase
+key L
+key z
+punct .
+key a
+space
+number 6
+take_beep
+key d
+key n
+key u
+key t
+space
+punct +
+key m
+key g
+key q
+key t
+space
+key i
+key u
+key c
+key o
+key j
+key p
+semicolon
+key k
+key h
+key r
+is_associating
+key i
+key p
+space
+key r
+number 5
+toggle_mode
+toggle_mode
+key q
+key q
+key u
+key q
+space
+key n
+key s
+punct "
+key l
+key t
+space
+set_config 0 0 0 0 3 1
+key n
+key y
+key z
+key r
+space
+key M
+key c
+key 9
+key x
+key z
+enter
+key r
+space
+punct ~
+key r
+key p
+key n
+key l
+key y
+key m
+key k
+key c
+space
+get_full_width
+enter
+key u
+key g
+key k
+space
+get_buffer
+key g
+key t
+key m
+key f
+key n
+key u
+key d
+key e
+key h
+key u
+key a
+number 6
+punct %
+key u
+key j
+key t
+key s
+next_page
+number 2
+number 255
+key i
+key e
+key d
+key n
+space
+key w
+key g
+key j
+key j
+space
+key t
+key m
+key w
+key s
+space
+key d
+key y
+key w
+key i
+key D
+key x
+enter
+has_pinyin
+key e
+key t
+key f
+key t
+quote
+key z
+key z
+key z
+key x
+semicolon
+preview_word_code 跮挸货
+backspace
+punct :
+get_candidate_hint 0
+punct +
+punct ~
+key n
+key a
+key a
+key m
+space
+key w
+punct 1
+get_chinese_punct
+key s
+punct `
+key q
+key o
+key d
+key e
+semicolon
+punct )
+punct ~
+key a
+key c
+key e
+key p
+number 3
+get_candidate_hint 50
+load_user_dict @saved
+key O
+key 1
+key 9
+escape
+punct ;
+get_candidates
+space
+take_beep
+is_associating
+quote
+key n
+key a
+key q
+key z
+semicolon
+key r
+key f
+space
+key k
+key h
+key m
+key h
+space
+key l
+key s
+key p
+key w
+key y
+number 4
+key w
+key g
+key m
+key h
+key l
+key w
+key w
+key u
+key v
+key w
+key u
+key f
+space
+key w
+key g
+key m
+key h
+space
+key l
+key w
+key w
+key u
+key v
+key w
+key u
+key f
+key g
+key a
+key l
+key q
+number 1
+key e
+key p
+key v
+number 9
+number 4
+key d
+enter

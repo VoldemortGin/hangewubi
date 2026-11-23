@@ -1,0 +1,321 @@
+# 随机对拍脚本：profile=mixed_off seed=20007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+key W
+key a
+key z
+key y
+backspace
+escape
+key t
+key p
+key s
+take_beep
+get_candidate_hint 2
+key t
+key m
+key r
+key m
+key w
+key k
+number 6
+key n
+key d
+key o
+space
+key q
+key n
+key y
+key e
+space
+key b
+punct ~
+key m
+key f
+key p
+key z
+key e
+number 8
+key n
+key c
+key q
+key s
+punct "
+get_candidates
+key g
+key n
+key g
+key v
+space
+key l
+key t
+key x
+key k
+space
+key p
+key w
+key p
+key t
+number 3
+key k
+key n
+key y
+key y
+space
+key i
+key w
+key g
+key t
+key j
+key l
+key t
+key y
+punct ,
+key k
+key n
+key y
+key y
+key i
+key w
+key g
+key t
+key j
+key l
+key t
+key y
+space
+escape
+key z
+key h
+key u
+key a
+key t
+key o
+key u
+space
+key o
+punct !
+punct (
+key r
+key e
+space
+number 7
+next_page
+key z
+key n
+key u
+key a
+key n
+key y
+key i
+number 7
+key r
+key w
+key x
+key y
+key l
+space
+key c
+key o
+key u
+space
+key z
+key j
+key i
+key e
+key b
+key a
+punct -
+take_beep
+key z
+key m
+key i
+key g
+key u
+key o
+space
+get_full_width
+key n
+punct %
+key i
+key d
+key a
+key t
+number 1
+key b
+key t
+key w
+key w
+number 8
+enter
+get_traditional
+key k
+key f
+key x
+key v
+key a
+key u
+key k
+space
+key v
+key e
+key x
+key w
+space
+key c
+key b
+key t
+key m
+number 5
+set_association 0
+key j
+key d
+key s
+space
+semicolon
+key o
+key g
+key d
+key i
+semicolon
+key E
+key x
+key 1
+escape
+backspace
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key a
+key v
+key t
+key s
+space
+key t
+key y
+key r
+key e
+space
+has_pinyin
+get_buffer
+punct (
+key q
+key k
+key f
+key a
+space
+key g
+key i
+key i
+key f
+number 8
+key q
+key i
+key a
+key t
+space
+semicolon
+key t
+space
+key f
+key d
+key e
+space
+key r
+space
+key r
+key i
+key g
+key a
+number 8
+key s
+key y
+key l
+key e
+punct >
+key f
+key a
+key o
+key g
+semicolon
+semicolon
+key i
+key d
+key k
+next_page
+number 2
+semicolon
+key i
+key i
+key m
+space
+key g
+number 5
+enter
+key l
+key w
+key t
+number 5
+escape
+backspace
+key w
+key i
+key i
+key t
+space
+key i
+number 1
+key q
+key w
+key v
+key n
+key d
+key w
+key w
+key m
+key v
+key y
+key g
+key f
+key q
+key w
+key v
+key n
+key d
+key w
+key w
+key m
+key v
+key y
+key g
+key f
+punct ]
+key o
+punct .
+key d
+key g
+space
+next_page
+key w
+key v
+key r
+key a
+space
+add_user_word s 避雨
+key w
+key p
+key u
+key k
+space
+key l
+quote
+set_config 1 0 0 1 7 1
+key c
+key o
+key o
+space
+take_beep
+key z
+key z
+key m
+key z
+semicolon

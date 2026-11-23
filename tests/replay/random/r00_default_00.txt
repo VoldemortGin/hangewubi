@@ -1,0 +1,380 @@
+# 随机对拍脚本：profile=default seed=10000
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+take_beep
+enter
+key Q
+key c
+key b
+punct .
+key a
+get_traditional
+punct ,
+key v
+key p
+semicolon
+quote
+semicolon
+set_common_chars_only 1
+key p
+key t
+key p
+key r
+next_page
+prev_page
+backspace
+key u
+key e
+key q
+key u
+number 7
+get_candidates
+key h
+key w
+key g
+key l
+key b
+next_page
+prev_page
+punct %
+get_traditional
+quote
+key f
+key r
+key t
+key l
+key k
+key n
+key d
+key w
+key t
+semicolon
+key a
+key w
+key u
+key t
+space
+punct ,
+key f
+key f
+key t
+semicolon
+key w
+key t
+key r
+punct &
+key t
+key h
+key r
+key t
+next_page
+prev_page
+key n
+key g
+key n
+key h
+key l
+key a
+key i
+key h
+key u
+key a
+number 9
+key m
+key g
+key j
+space
+backspace
+key w
+key g
+key a
+key q
+number 2
+set_association 0
+key b
+key m
+key f
+key j
+punct &
+key x
+key r
+key r
+key r
+semicolon
+key q
+key e
+key v
+key h
+key g
+key g
+key k
+key m
+space
+key q
+key e
+key v
+key h
+key g
+key g
+key k
+key m
+punct &
+key e
+enter
+key d
+key h
+key j
+key t
+punct [
+key d
+punct -
+get_candidate_hint 5
+key q
+key H
+key 9
+key x
+key x
+enter
+key v
+key w
+key k
+key s
+number 1
+key n
+key n
+key h
+key y
+key x
+key g
+key s
+space
+punct <
+key t
+key f
+key y
+key e
+key v
+next_page
+space
+prev_page
+key a
+number 4
+semicolon
+next_page
+punct @
+escape
+key p
+key l
+key b
+key w
+space
+key z
+key y
+key a
+key o
+key b
+key a
+key i
+punct *
+key i
+key q
+key s
+key f
+number 2
+toggle_mode
+toggle_mode
+key l
+key d
+key k
+key y
+next_page
+prev_page
+key w
+key v
+key w
+space
+key d
+key i
+key t
+key g
+punct }
+escape
+key m
+key a
+key q
+key v
+space
+prev_page
+next_page
+key z
+key l
+key u
+key y
+key o
+key u
+number 2
+key z
+key g
+key e
+key n
+key g
+number 8
+set_common_chars_only 1
+get_candidate_hint 2
+key w
+key l
+key c
+key t
+number 4
+key h
+key t
+semicolon
+key a
+key a
+key u
+key m
+space
+semicolon
+key a
+key j
+key t
+key e
+semicolon
+key q
+key e
+key w
+key w
+space
+key s
+key g
+key l
+key q
+number 5
+key s
+key s
+number 7
+number 10
+key z
+key t
+key z
+key z
+space
+key b
+key m
+key q
+key g
+key k
+space
+punct [
+key t
+key i
+key d
+key q
+semicolon
+key Y
+key c
+key c
+key y
+backspace
+key j
+key z
+key z
+key b
+next_page
+number 2
+escape
+key g
+key x
+key j
+key h
+space
+key b
+quote
+backspace
+next_page
+key z
+key d
+key u
+key o
+key s
+key h
+key u
+space
+key k
+key o
+number 2
+key u
+key y
+key v
+space
+key g
+space
+key w
+key w
+number 9
+key p
+key u
+key f
+key j
+number 5
+has_pinyin
+quote
+key g
+number 8
+quote
+key u
+key a
+number 2
+key o
+key o
+key p
+key q
+number 9
+backspace
+take_beep
+get_traditional
+key r
+quote
+punct '
+backspace
+key f
+key r
+list_custom_words
+key a
+next_page
+add_custom_word 挞踵
+key s
+key o
+key n
+key g
+key w
+key o
+semicolon
+toggle_mode
+toggle_mode
+next_page
+key y
+key b
+key m
+key h
+punct _
+key u
+key c
+key a
+key e
+key b
+space
+key c
+key e
+key x
+key c
+semicolon
+get_traditional
+escape
+key y
+key i
+key s
+key o
+key u
+quote
+save_user_dict

@@ -1,0 +1,310 @@
+# 随机对拍脚本：profile=common_chars seed=40007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_common_chars_only 1
+key f
+key v
+key s
+space
+toggle_mode
+toggle_mode
+key q
+key m
+key q
+key p
+space
+key a
+key z
+key y
+key o
+key u
+key a
+key n
+space
+add_custom_word 盦磅坪
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key z
+key q
+key r
+key z
+space
+key k
+key r
+key z
+key z
+next_page
+space
+key j
+number 5
+get_chinese_punct
+key l
+key n
+key z
+key j
+space
+next_page
+next_page
+enter
+key n
+key g
+key t
+key r
+space
+key k
+key s
+key u
+semicolon
+key q
+key q
+key b
+number 7
+key M
+key y
+key 9
+enter
+key q
+key t
+key u
+key o
+key b
+key e
+key i
+space
+key y
+key n
+key x
+space
+key a
+key l
+key a
+key f
+key u
+key w
+key u
+key q
+key i
+punct ;
+space
+key z
+key y
+key u
+key n
+key h
+key a
+key i
+number 1
+key m
+toggle_mode
+number 3
+space
+toggle_mode
+is_associating
+key j
+key q
+key h
+semicolon
+number 4
+key z
+key s
+key u
+key n
+key n
+key a
+key n
+next_page
+number 2
+key a
+space
+punct @
+punct <
+key w
+key w
+key k
+punct =
+number 255
+key m
+key j
+key w
+key f
+space
+key j
+key f
+key a
+key n
+key y
+key a
+key n
+space
+key r
+key c
+key u
+key q
+space
+toggle_mode
+key Q
+space
+key a
+toggle_mode
+key k
+key f
+key a
+key m
+key z
+key f
+key z
+key z
+space
+key z
+key m
+key o
+key u
+key d
+key i
+number 9
+key a
+key w
+key a
+key q
+key v
+key b
+key g
+punct %
+key v
+key t
+key a
+key w
+space
+punct &
+add_custom_word 褂锕欼戏稠
+punct (
+key m
+space
+punct }
+key f
+key t
+key v
+key h
+space
+key e
+key p
+key q
+space
+number 0
+backspace
+prev_page
+key h
+key d
+key x
+key t
+enter
+key k
+key r
+key n
+key a
+next_page
+number 2
+key z
+key z
+key h
+key u
+key y
+key a
+key n
+number 8
+key q
+key f
+key a
+key p
+space
+key b
+key a
+key s
+key h
+key i
+space
+key f
+key t
+punct %
+break_auto_phrase
+key b
+key z
+key w
+key z
+quote
+key n
+key l
+key a
+key o
+key n
+key i
+key u
+space
+key n
+key g
+key e
+key f
+next_page
+number 2
+key d
+key a
+key i
+key g
+key e
+key i
+key m
+key o
+key u
+key g
+key e
+space
+key y
+key o
+key m
+key h
+semicolon
+backspace
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key c
+key i
+key l
+key f
+key v
+key r
+key h
+space
+preview_word_code 平畴
+key T
+key 1
+key y
+backspace
+key s
+key w
+key x
+key a
+key n
+key k
+key u
+key u
+quote
+key r
+key v
+key s
+key r
+space
+key f
+key j
+key v
+key n
+punct (
+key p
+key g
+key a
+key j
+quote
+key a
+key r
+key r
+key r
+number 8
+save_user_dict

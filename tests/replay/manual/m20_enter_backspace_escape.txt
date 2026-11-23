@@ -1,0 +1,28 @@
+# 回车 / 退格 / ESC 在各状态下的行为
+init data/wubi86.txt
+enter
+backspace
+escape
+key a
+key b
+enter
+key a
+backspace
+backspace
+key a
+key b
+escape
+escape
+key a
+key b
+key c
+backspace
+space
+set_config 1 1 1 0 5 0
+key g
+enter
+set_config 1 1 2 0 5 0
+key g
+enter
+backspace
+enter

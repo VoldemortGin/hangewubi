@@ -1,0 +1,11 @@
+{
+  "entries": {
+    "a": [
+      { "code": "a", "text": "工", "weight": 30, "use_count": 3 },
+      { "code": "a", "text": "戈", "weight": 10, "use_count": 1 }
+    ],
+    "xy": [
+      { "code": "xy", "text": "自造", "weight": 500, "use_count": 0 }
+    ]
+  }
+}

@@ -1,0 +1,398 @@
+# 随机对拍脚本：profile=mixed_off seed=20005
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+key n
+key u
+key t
+key s
+quote
+key v
+key b
+key y
+key t
+space
+get_candidate_hint 4
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+punct |
+key r
+key u
+key q
+key q
+space
+key i
+key h
+key b
+key y
+space
+key E
+punct .
+get_buffer
+key y
+key m
+semicolon
+list_custom_words
+get_candidates
+key q
+key n
+key b
+key g
+punct =
+key t
+key u
+key p
+key f
+space
+get_buffer
+key c
+key y
+space
+prev_page
+prev_page
+punct ,
+key u
+key q
+number 6
+key r
+key k
+key q
+key g
+punct "
+get_candidate_hint 5
+key u
+key d
+key p
+punct +
+punct "
+key N
+key 9
+key 9
+punct .
+key w
+key d
+key b
+key n
+get_buffer
+key w
+key p
+key f
+key u
+space
+key d
+key f
+key f
+key f
+space
+key q
+key d
+key e
+key g
+space
+key a
+key c
+key h
+key u
+key t
+key i
+key z
+key e
+key m
+key i
+key n
+quote
+key i
+key c
+key g
+key m
+number 2
+key p
+key g
+key i
+key r
+number 5
+next_page
+key i
+key m
+key u
+key d
+space
+backspace
+number 7
+key g
+set_association 1
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key u
+key q
+key d
+key g
+space
+toggle_mode
+semicolon
+space
+number 3
+toggle_mode
+key s
+key g
+key g
+key a
+space
+key i
+key t
+key u
+key u
+space
+key x
+key r
+key t
+key h
+semicolon
+backspace
+get_candidates
+key j
+get_traditional
+has_pinyin
+has_pinyin
+key b
+key d
+key m
+key g
+quote
+key u
+key m
+key b
+key j
+space
+key s
+key w
+key t
+key j
+punct ?
+init_pinyin data/wubi86.txt data/pinyin.txt
+key n
+key t
+key r
+key w
+semicolon
+key t
+key l
+key g
+key y
+key d
+key l
+key k
+punct (
+key m
+key a
+key i
+key l
+key u
+key o
+key g
+key a
+key n
+key z
+key o
+key u
+space
+key h
+key i
+key d
+space
+enter
+key l
+key u
+key l
+key n
+number 2
+key s
+space
+key a
+has_pinyin
+key x
+key i
+key a
+key z
+key h
+key i
+key f
+key a
+key n
+key g
+key k
+key e
+space
+number 0
+key i
+key h
+key b
+key v
+key q
+space
+semicolon
+space
+key b
+key u
+key m
+key e
+key n
+quote
+key z
+key t
+key i
+key a
+key o
+key x
+key i
+space
+take_beep
+number 255
+backspace
+key z
+key h
+key e
+key d
+key a
+key o
+space
+key k
+key b
+key h
+space
+key z
+key g
+key u
+key o
+key g
+key a
+key o
+space
+number 0
+key r
+key e
+key n
+key h
+key e
+next_page
+prev_page
+get_candidates
+key y
+key k
+key k
+key t
+number 3
+key h
+key z
+key h
+key a
+key i
+key p
+key a
+space
+get_mode
+key z
+key q
+key i
+key m
+key o
+space
+key y
+key a
+key a
+key h
+key o
+key f
+key y
+space
+key r
+key c
+key d
+key l
+space
+key o
+key f
+key y
+space
+key r
+key c
+key d
+key l
+prev_page
+key m
+key t
+key i
+key t
+key d
+space
+key u
+key v
+key s
+key i
+key j
+space
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key i
+prev_page
+key a
+key a
+space
+prev_page
+key r
+key t
+key x
+key r
+space
+key k
+key m
+key q
+key g
+quote
+key v
+key d
+space
+number 3
+number 1
+key y
+list_custom_words
+get_buffer
+key z
+key x
+key u
+key e
+key s
+key h
+key u
+space
+punct -
+key w
+key g
+space
+is_associating
+key q
+next_page
+key u
+key t
+key p
+key o
+semicolon
+key v
+key o
+key c
+punct $
+has_pinyin
+escape
+key j
+key t
+key k
+key d
+key w
+space
+get_candidates
+key i
+key p
+key i
+key j
+number 6
+key l
+next_page
+prev_page
+save_user_dict

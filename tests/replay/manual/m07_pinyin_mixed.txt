@@ -1,0 +1,31 @@
+# 拼音混输：init_pinyin 默认开启；五笔优先，拼音补充，长输入不自动上屏
+init_pinyin data/wubi86.txt data/pinyin.txt
+key n
+key i
+key h
+key a
+key o
+next_page
+space
+key w
+key o
+key m
+key e
+key n
+number 1
+key k
+key h
+key l
+key g
+key k
+key h
+backspace
+space
+set_config 1 1 0 0 5 0
+key n
+key i
+key h
+key a
+key o
+take_beep
+escape

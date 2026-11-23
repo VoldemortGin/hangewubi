@@ -1,0 +1,23 @@
+# 无拼音词典：z 为万能键，通配只做等长匹配，hint 为完整编码
+init data/wubi86.txt
+has_pinyin
+key z
+key h
+get_candidate_hint 0
+key l
+key g
+next_page
+space
+key k
+key z
+key l
+key z
+escape
+key z
+key z
+key z
+key z
+key z
+take_beep
+escape
+save_user_dict

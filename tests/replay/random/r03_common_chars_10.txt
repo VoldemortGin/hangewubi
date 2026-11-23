@@ -1,0 +1,308 @@
+# 随机对拍脚本：profile=common_chars seed=40010
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_common_chars_only 1
+key l
+key s
+key k
+key u
+key y
+semicolon
+key g
+key o
+key j
+key n
+space
+key z
+key b
+key a
+key o
+key t
+key a
+semicolon
+key l
+key y
+key j
+key e
+key s
+space
+key z
+key j
+key i
+key t
+key u
+key o
+punct ;
+key r
+key d
+key g
+key e
+key l
+space
+punct ;
+key m
+key y
+key f
+number 5
+key z
+key z
+key z
+key z
+space
+key i
+key y
+key f
+key p
+number 6
+number 255
+escape
+key u
+key y
+key f
+key w
+space
+key a
+key w
+key x
+key b
+space
+key v
+number 255
+key j
+key s
+key q
+get_candidate_hint 0
+semicolon
+get_candidates
+punct .
+punct ~
+key D
+key 1
+key b
+key y
+key x
+escape
+number 0
+key a
+key t
+key q
+number 9
+key z
+key g
+key a
+key n
+key y
+key u
+number 7
+key e
+key o
+key y
+key s
+key t
+space
+quote
+key g
+key x
+key w
+key a
+number 3
+key j
+key g
+key n
+space
+get_buffer
+has_pinyin
+key f
+key e
+key z
+key z
+space
+take_beep
+key f
+key n
+key y
+space
+key d
+key l
+key g
+key o
+space
+key O
+key 1
+key b
+key x
+key 9
+space
+punct 1
+backspace
+set_code_hint 1
+key d
+key h
+key i
+key y
+space
+key d
+key c
+key l
+key f
+next_page
+number 2
+key s
+key e
+key u
+key l
+punct ]
+key p
+key u
+key g
+key m
+semicolon
+key a
+key u
+key q
+key i
+key q
+key q
+space
+key z
+key h
+key u
+key a
+key s
+key h
+key i
+space
+preview_word_code 毽攻孱鶨埀
+key g
+key y
+key v
+space
+key d
+key t
+key m
+key y
+key w
+punct ,
+next_page
+key s
+key j
+key f
+key q
+next_page
+prev_page
+key y
+space
+key a
+key t
+key h
+key p
+number 6
+key z
+key t
+key a
+key i
+key q
+key i
+key u
+space
+get_full_width
+key p
+key y
+key w
+key u
+key b
+space
+key i
+number 6
+key k
+key g
+punct (
+punct ,
+key z
+key w
+key a
+key n
+key g
+key t
+key u
+space
+get_candidates
+get_traditional
+get_candidate_hint 9
+key y
+enter
+key q
+key k
+key g
+key a
+space
+key i
+space
+punct \\
+get_candidates
+key g
+key x
+key r
+key t
+space
+key a
+punct [
+is_associating
+quote
+semicolon
+key g
+key i
+key j
+key g
+number 3
+break_auto_phrase
+init_pinyin data/wubi86.txt data/pinyin.txt
+get_buffer
+key z
+key b
+key u
+key y
+key u
+space
+quote
+key s
+key g
+key x
+key i
+next_page
+space
+list_custom_words
+get_candidates
+prev_page
+key t
+key p
+key x
+key g
+semicolon
+key u
+key u
+key j
+space
+load_user_dict @saved
+key y
+key n
+key t
+key j
+space
+key i
+key a
+key j
+key d
+next_page
+prev_page
+key z
+key g
+key k
+key t
+number 8
+key m
+key w
+key t
+key m
+space

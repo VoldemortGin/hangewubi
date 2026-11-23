@@ -1,0 +1,343 @@
+# 随机对拍脚本：profile=custom_words seed=110004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word 暴风骤雨
+add_custom_word 饷绅楢嘹
+add_custom_word 绱趟
+add_custom_word 淵飸隭淣
+add_custom_word 鄂鎢裬檏
+add_custom_word 婶酸歊蒢
+add_custom_word abc
+add_custom_word 面授机宜
+add_custom_word abc
+list_custom_words
+get_mode
+preview_word_code \-
+key z
+key c
+key h
+key i
+key c
+key a
+key o
+punct <
+key P
+key a
+key x
+key a
+key 1
+enter
+key o
+key v
+key y
+key w
+space
+enter
+key h
+key k
+key e
+key t
+key o
+key i
+key q
+key w
+key l
+space
+key n
+key o
+key i
+space
+punct ,
+key k
+key e
+key t
+key o
+key i
+key q
+key w
+key l
+key n
+key o
+key i
+space
+punct ,
+backspace
+key u
+toggle_mode
+semicolon
+space
+enter
+toggle_mode
+key g
+key d
+key e
+key g
+space
+key z
+key b
+key i
+key n
+key g
+key m
+key a
+space
+key m
+key n
+key t
+key e
+space
+key u
+key d
+key w
+key q
+quote
+break_auto_phrase
+enter
+take_beep
+list_custom_words
+key t
+key u
+key x
+space
+number 255
+key r
+key f
+key o
+key s
+space
+key o
+key f
+key n
+key h
+key l
+key f
+key t
+key j
+space
+key u
+key y
+key w
+key u
+escape
+key o
+key f
+key n
+key h
+key l
+key f
+key t
+key j
+space
+key u
+key y
+key w
+key u
+punct ,
+key d
+key q
+get_traditional
+get_buffer
+key b
+key e
+key f
+key e
+punct =
+key t
+key g
+key y
+key n
+space
+key p
+get_chinese_punct
+add_custom_word 孖閽
+key p
+key u
+key u
+key q
+key r
+key h
+key a
+key n
+space
+key j
+key q
+key r
+key p
+key p
+key u
+key u
+key q
+space
+key r
+key h
+key a
+key n
+space
+key j
+key q
+key r
+key p
+list_custom_words
+key z
+key h
+key z
+key z
+space
+is_associating
+punct ~
+get_candidates
+key f
+number 6
+key y
+key w
+key q
+key v
+space
+key o
+key p
+key a
+key k
+key b
+key r
+key p
+next_page
+number 2
+prev_page
+key j
+key u
+key t
+key f
+quote
+add_custom_word 匘修
+key h
+prev_page
+key a
+key w
+space
+number 10
+key H
+punct .
+preview_word_code 苺盔冽觔
+prev_page
+key k
+key g
+key k
+key w
+number 4
+preview_word_code 勂緎虾釿
+key q
+key p
+key d
+key g
+key n
+number 8
+key l
+key f
+key f
+space
+enter
+list_custom_words
+get_candidate_hint 1
+key u
+key n
+key f
+key i
+space
+key u
+key j
+key t
+key k
+next_page
+prev_page
+key n
+key q
+key d
+key c
+next_page
+number 2
+get_candidate_hint 9
+punct a
+key j
+key n
+key u
+key b
+space
+key f
+key r
+number 4
+punct ?
+key c
+key j
+semicolon
+key y
+key m
+key y
+key f
+space
+key x
+key t
+key f
+number 2
+key f
+semicolon
+key a
+key t
+key b
+key p
+space
+key w
+key v
+key n
+key f
+space
+punct ;
+is_associating
+key c
+key d
+key m
+key q
+number 6
+key y
+key p
+key o
+space
+key m
+save_user_dict -
+space
+quote
+key W
+key b
+key 9
+key x
+punct .
+key i
+key p
+next_page
+prev_page
+key p
+space
+key w
+key g
+key p
+key t
+space
+add_custom_word 菳璚哑韻阒
+prev_page
+break_auto_phrase
+key s
+key h
+key a
+key d
+space
+key w
+key c
+key o
+key y
+space
+key d
+key q
+key d
+key d
+number 1
+key v

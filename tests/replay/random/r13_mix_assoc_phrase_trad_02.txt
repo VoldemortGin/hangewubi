@@ -1,0 +1,373 @@
+# 随机对拍脚本：profile=mix_assoc_phrase_trad seed=140002
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+set_auto_phrase 1
+set_traditional 1
+set_common_chars_only 1
+get_full_width
+key h
+key v
+key f
+key p
+key k
+key p
+key d
+key k
+key q
+key b
+key g
+space
+key v
+key n
+key n
+key n
+key h
+key v
+key f
+key p
+key k
+key p
+key d
+key k
+space
+key q
+key b
+key g
+space
+key v
+key n
+key n
+key n
+key k
+key a
+key j
+key d
+key c
+key j
+key g
+key k
+key n
+key a
+key j
+key d
+key c
+key j
+key g
+key k
+key n
+break_auto_phrase
+key l
+key g
+key y
+key n
+quote
+key f
+key d
+key i
+key h
+next_page
+prev_page
+key d
+key u
+key s
+key l
+key w
+space
+key j
+key r
+key w
+key w
+space
+add_custom_word 掊疂蛍
+key j
+key a
+key l
+semicolon
+key r
+key e
+next_page
+space
+key y
+key x
+key i
+key u
+space
+key p
+key g
+key h
+key u
+space
+key q
+key w
+key w
+key f
+key p
+key g
+key h
+key u
+key q
+key w
+key w
+key f
+number 0
+key m
+key f
+key o
+key p
+quote
+key x
+get_mode
+key f
+key k
+key l
+key t
+key p
+space
+key d
+key w
+key t
+key u
+number 7
+prev_page
+key d
+key d
+key m
+semicolon
+key d
+key h
+key x
+key p
+space
+take_beep
+next_page
+key e
+key p
+key v
+key g
+space
+key r
+key w
+key v
+key n
+space
+key v
+key n
+key h
+key c
+key e
+key p
+key v
+key g
+key r
+key w
+key v
+key n
+space
+key v
+key n
+key h
+key c
+break_auto_phrase
+key e
+key t
+key d
+key c
+space
+key i
+key h
+key a
+key g
+space
+key n
+key n
+key x
+key x
+semicolon
+key b
+key b
+space
+semicolon
+backspace
+backspace
+take_beep
+key p
+key u
+key w
+has_pinyin
+get_traditional
+set_auto_phrase 1
+key u
+key i
+key w
+space
+key i
+key s
+key g
+key f
+key j
+punct +
+take_beep
+punct )
+key n
+key f
+key t
+key m
+punct !
+prev_page
+key c
+key h
+key i
+key z
+key a
+key o
+next_page
+number 2
+key b
+key x
+space
+semicolon
+prev_page
+key p
+space
+key y
+key l
+key z
+key z
+space
+key h
+semicolon
+key v
+key n
+key u
+key d
+punct ^
+key s
+key u
+key h
+key k
+space
+add_user_word eb 軽裱璡闏
+key v
+key q
+key y
+key g
+key g
+key k
+key f
+key a
+key m
+space
+key q
+key k
+key q
+key w
+key q
+key y
+key g
+key g
+key k
+key f
+key a
+key m
+key q
+key k
+key q
+key w
+key i
+preview_word_code 錤紳环臸
+key k
+key h
+key v
+key k
+next_page
+number 2
+key g
+key w
+key m
+key j
+key n
+key s
+key f
+key i
+space
+key q
+key y
+key i
+space
+key g
+key w
+key m
+key j
+space
+key n
+key s
+key f
+key i
+space
+key q
+key y
+key i
+space
+key r
+key u
+key b
+key e
+quote
+key d
+space
+key e
+space
+key r
+key s
+key x
+key x
+key r
+key r
+key g
+key y
+punct '
+escape
+is_associating
+backspace
+key y
+key c
+space
+key w
+key z
+key z
+key l
+key t
+space
+key t
+key m
+key w
+key h
+key t
+key g
+key q
+key k
+key m
+key y
+key v
+key c
+key c
+key m
+key w
+key h
+key t
+key g
+key q
+key k
+key m
+key y
+key v
+key c
+key c
+space
+key u
+key x
+key b
+key c
+punct %

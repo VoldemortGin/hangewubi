@@ -1,0 +1,322 @@
+# 随机对拍脚本：profile=default seed=10008
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+get_mode
+key t
+key g
+space
+next_page
+key n
+key j
+key k
+number 3
+key l
+key h
+key x
+key k
+number 2
+key Y
+key z
+key c
+backspace
+key z
+key z
+key z
+key y
+punct '
+key a
+key g
+key u
+key y
+space
+key w
+space
+take_beep
+is_associating
+get_mode
+init_pinyin data/wubi86.txt data/pinyin.txt
+key g
+space
+key f
+key f
+key l
+key k
+key x
+key a
+semicolon
+punct }
+key r
+key n
+key j
+key r
+space
+key i
+key v
+space
+key y
+key a
+key a
+key a
+quote
+key c
+key q
+key e
+key e
+key d
+semicolon
+punct $
+has_pinyin
+number 255
+get_full_width
+toggle_chinese_punct
+key a
+key m
+key f
+key g
+space
+backspace
+is_associating
+get_candidate_hint 10
+key r
+key d
+key b
+backspace
+key a
+key i
+key d
+key n
+space
+key f
+key k
+key t
+key j
+number 7
+take_beep
+punct 1
+key z
+key i
+key i
+key t
+space
+key q
+key n
+key d
+key p
+space
+key d
+key t
+key a
+key m
+space
+preview_word_code 肫刊
+backspace
+key A
+escape
+key r
+key r
+key c
+key d
+key y
+number 1
+key m
+key k
+key k
+key k
+space
+escape
+enter
+punct @
+key f
+key u
+key y
+key e
+semicolon
+load_user_dict @saved
+number 3
+punct =
+key w
+get_full_width
+key x
+key h
+key l
+key f
+key w
+key h
+space
+space
+punct /
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+get_full_width
+key z
+key d
+key a
+key q
+key u
+key a
+key n
+number 4
+key s
+key j
+space
+key w
+key t
+key u
+key d
+space
+number 255
+key s
+key g
+key v
+key c
+space
+punct ?
+key g
+key a
+key d
+number 7
+key b
+key d
+key w
+key p
+space
+key y
+key a
+key a
+key k
+punct ~
+key g
+key s
+key g
+key p
+toggle_mode
+enter
+key Q
+semicolon
+toggle_mode
+quote
+key j
+key f
+key a
+key d
+key v
+key z
+key h
+key e
+key c
+key h
+key u
+space
+prev_page
+key c
+key k
+key f
+key b
+number 5
+key e
+enter
+key f
+key b
+key t
+key u
+space
+key i
+key a
+key i
+space
+number 2
+key s
+number 1
+key o
+key w
+key f
+next_page
+prev_page
+get_candidates
+add_custom_word 閂厤
+punct ]
+toggle_mode
+key Q
+toggle_mode
+set_traditional 1
+remove_custom_word 閂厤 ugdt
+key e
+key a
+space
+enter
+punct >
+punct :
+key f
+number 9
+key e
+key i
+key p
+key h
+number 1
+add_user_word cc 胳幝
+key z
+key h
+key l
+key u
+space
+toggle_mode
+toggle_mode
+key v
+key k
+key x
+space
+escape
+number 1
+key v
+get_buffer
+enter
+next_page
+space
+key y
+key t
+key r
+key u
+key b
+next_page
+number 2
+key w
+key y
+key c
+key m
+number 6
+key z
+key n
+key o
+key n
+key g
+key d
+key a
+number 8
+get_traditional
+key f
+key w
+key f
+key g
+space
+key q
+key h
+key y
+key m
+semicolon
+escape
+key z
+key d
+key a
+key i
+key t
+key o
+key u
+space
+is_associating
+key a
+key q
+key t
+space
+key p
+key u
+key j
+space

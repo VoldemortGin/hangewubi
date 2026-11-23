@@ -1,0 +1,385 @@
+# 随机对拍脚本：profile=no_pinyin seed=120004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+key s
+key q
+key a
+key l
+number 7
+key u
+key q
+key a
+key y
+space
+key c
+key b
+number 2
+escape
+punct \\
+key f
+key z
+key q
+key y
+space
+get_traditional
+toggle_mode
+key Q
+semicolon
+toggle_mode
+key k
+key d
+key k
+key a
+space
+backspace
+add_custom_word 根甬箦
+prev_page
+punct .
+key h
+add_user_word iqmp 塥粒
+escape
+key k
+key h
+key a
+key f
+space
+number 0
+key y
+key t
+space
+semicolon
+key w
+key n
+key i
+key i
+punct ;
+set_association 1
+key z
+key q
+key z
+key z
+quote
+semicolon
+number 4
+key f
+key v
+key e
+space
+key t
+key y
+key s
+key l
+key d
+space
+key q
+punct \x80
+key p
+get_chinese_punct
+backspace
+key g
+enter
+key t
+key o
+space
+next_page
+init data/wubi86.txt
+escape
+key m
+key e
+key u
+key k
+number 8
+key r
+key w
+key t
+key j
+punct #
+backspace
+key w
+key r
+key s
+key t
+number 1
+key n
+key n
+key a
+key i
+space
+toggle_mode
+toggle_mode
+has_pinyin
+key d
+key o
+key u
+key c
+key h
+key i
+key h
+key o
+key u
+key y
+key i
+key n
+space
+break_auto_phrase
+quote
+key b
+key t
+space
+key u
+key z
+key a
+key e
+space
+take_beep
+semicolon
+toggle_traditional
+key j
+key r
+key i
+semicolon
+key w
+key v
+key j
+key y
+quote
+take_beep
+take_beep
+key i
+key u
+enter
+key u
+key w
+key a
+key i
+key y
+key a
+key n
+space
+next_page
+key x
+key u
+key r
+key t
+space
+key t
+key z
+key z
+space
+key b
+key v
+space
+key k
+key e
+key g
+key z
+space
+key s
+key g
+key f
+key f
+number 2
+key r
+key c
+key h
+key v
+space
+space
+key j
+key i
+key u
+key z
+key u
+key o
+key x
+key u
+key x
+key i
+key a
+semicolon
+enter
+punct -
+get_traditional
+next_page
+key i
+key g
+key k
+key i
+space
+key z
+key f
+key z
+key j
+space
+key c
+key d
+key t
+key g
+number 9
+key f
+quote
+get_chinese_punct
+key q
+key g
+key h
+space
+get_traditional
+key z
+key y
+key w
+key w
+space
+key m
+key a
+key g
+key a
+semicolon
+key A
+punct .
+quote
+enter
+key z
+key g
+key x
+key e
+space
+backspace
+key b
+backspace
+key x
+key v
+space
+key z
+key z
+key i
+key p
+quote
+set_auto_phrase 1
+punct :
+key s
+key h
+key i
+key d
+key a
+key i
+space
+toggle_mode
+toggle_mode
+semicolon
+punct !
+key q
+key v
+punct $
+add_custom_word 焛窆崯婋
+key k
+number 7
+key S
+key z
+space
+take_beep
+key r
+key x
+key g
+key k
+space
+key y
+key k
+key h
+key u
+key b
+space
+key z
+key h
+key z
+space
+key d
+key i
+key w
+key u
+key c
+key i
+semicolon
+key r
+key c
+key z
+key t
+space
+key n
+key k
+key a
+key z
+space
+key r
+key u
+key f
+key c
+number 8
+semicolon
+key f
+key d
+space
+key y
+key x
+key r
+key y
+space
+set_common_chars_only 0
+key j
+key f
+key t
+key q
+number 5
+key c
+key y
+key b
+key b
+number 4
+key b
+key m
+key p
+key y
+punct _
+space
+get_traditional
+quote
+key Y
+key 1
+key y
+key b
+enter
+key b
+remove_custom_word 根甬箦 sctg
+key t
+punct =
+key r
+key p
+key a
+key n
+space
+key w
+key p
+space
+key j
+key a
+key t
+number 1
+is_associating
+key z
+key f
+key z
+key a
+space
+number 8
+key v
+key u
+key n
+key t
+key y
+number 4
+backspace
+key n
+key u
+key t
+key w
+space
+save_user_dict

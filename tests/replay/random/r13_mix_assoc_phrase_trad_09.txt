@@ -1,0 +1,318 @@
+# 随机对拍脚本：profile=mix_assoc_phrase_trad seed=140009
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+set_auto_phrase 1
+set_traditional 1
+set_common_chars_only 1
+key w
+key v
+space
+key a
+key g
+key g
+key w
+space
+key d
+key m
+key j
+key q
+key i
+key u
+key p
+key y
+space
+key a
+key j
+key m
+key j
+key d
+key m
+key j
+key q
+key i
+key u
+key p
+key y
+space
+key a
+key j
+key m
+key j
+key x
+key g
+key e
+space
+key g
+space
+key e
+key t
+key d
+key t
+key r
+punct =
+key j
+key g
+key a
+key h
+key f
+key k
+key u
+key o
+space
+key j
+key g
+key a
+key h
+key f
+key k
+key u
+key o
+key n
+key a
+key x
+key e
+punct "
+key y
+key e
+key d
+key h
+number 4
+punct &
+toggle_mode
+toggle_mode
+next_page
+backspace
+enter
+get_traditional
+key k
+key z
+key y
+key a
+space
+backspace
+key q
+key w
+key v
+key u
+key i
+number 1
+enter
+key d
+key k
+key m
+key m
+space
+key g
+key m
+key a
+key g
+key b
+number 6
+next_page
+key t
+escape
+key c
+key h
+key p
+key n
+space
+key h
+key w
+key g
+key n
+key p
+key w
+key t
+key n
+key h
+key w
+key g
+key n
+key p
+key w
+key t
+key n
+key s
+key z
+key g
+key a
+space
+get_mode
+key u
+key x
+key x
+space
+quote
+number 3
+key a
+key j
+key c
+key a
+space
+enter
+key j
+key b
+key p
+key u
+number 4
+key k
+key k
+key d
+key n
+space
+prev_page
+punct ]
+key d
+key a
+key f
+key e
+key n
+key g
+space
+number 3
+has_pinyin
+punct }
+has_pinyin
+key V
+key z
+key a
+key b
+enter
+key p
+key y
+key n
+number 6
+key f
+key e
+key n
+key d
+key a
+key n
+next_page
+space
+key u
+key d
+key p
+key u
+punct )
+punct /
+key v
+key t
+key x
+key u
+number 4
+key d
+key d
+key f
+key t
+space
+backspace
+key h
+key d
+key y
+key n
+space
+key s
+key h
+key a
+key n
+backspace
+key b
+key h
+key f
+key g
+key s
+key k
+space
+key d
+key n
+key w
+key u
+number 3
+enter
+key n
+key t
+key j
+key e
+key t
+number 4
+key o
+key v
+key d
+key j
+number 8
+get_buffer
+get_candidate_hint 5
+key p
+key u
+key t
+key t
+key s
+key g
+key g
+key y
+key o
+key l
+key e
+key g
+key p
+key u
+key t
+key t
+key s
+key g
+key g
+key y
+key o
+key l
+key e
+key g
+space
+key d
+key n
+key q
+key b
+key w
+key w
+key b
+key n
+key d
+key n
+key q
+key b
+key w
+key w
+key b
+key n
+key i
+key v
+key g
+space
+key w
+key v
+key p
+key c
+punct ,
+key i
+key v
+key g
+space
+key w
+key v
+key p
+key c
+number 8
+key x
+key w
+space
+backspace
+punct ,
+key v
+key t
+space
+backspace
+next_page
+escape
+save_user_dict

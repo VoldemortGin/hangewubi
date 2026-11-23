@@ -1,0 +1,411 @@
+# 随机对拍脚本：profile=common_chars seed=40004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_common_chars_only 1
+key i
+toggle_mode
+number 3
+semicolon
+punct ,
+toggle_mode
+key g
+key u
+key g
+key e
+quote
+punct -
+key k
+key z
+key t
+key e
+key s
+key h
+key e
+space
+key z
+key y
+key o
+key u
+key l
+key u
+punct ~
+key t
+key u
+key x
+key q
+space
+key i
+key t
+key w
+key i
+key f
+number 9
+number 0
+key y
+key l
+key r
+key q
+number 2
+get_chinese_punct
+number 10
+punct %
+key g
+key u
+key q
+key i
+key n
+key g
+key u
+key m
+key u
+number 8
+key t
+key r
+key t
+key r
+space
+punct <
+key r
+key t
+key h
+key i
+space
+punct $
+get_full_width
+punct ^
+key F
+key c
+key x
+key 1
+escape
+key z
+key h
+key u
+key a
+key l
+key e
+key i
+key p
+key s
+key c
+key h
+key w
+number 1
+key z
+key z
+key n
+key w
+key z
+key y
+key i
+key z
+key o
+key n
+key g
+space
+key i
+key h
+key t
+space
+key z
+key s
+key h
+key i
+key p
+key o
+space
+key c
+punct .
+escape
+get_candidates
+key z
+key x
+key i
+key x
+key i
+key n
+key g
+space
+key u
+key y
+key a
+key k
+number 7
+key z
+key p
+key a
+key i
+key l
+key a
+key i
+number 8
+key i
+key v
+key v
+key q
+key k
+key g
+key w
+key k
+key u
+key j
+space
+key E
+key z
+key b
+key c
+key 0
+space
+key z
+key k
+key z
+key h
+quote
+key k
+key m
+key c
+key a
+space
+key e
+key x
+key e
+key u
+key k
+space
+key j
+key e
+key y
+key y
+next_page
+space
+punct _
+key g
+key b
+key b
+key p
+space
+key n
+key m
+key g
+key v
+key g
+key j
+key y
+key y
+break_auto_phrase
+key n
+key m
+key g
+key v
+key g
+key j
+key y
+key y
+punct @
+enter
+semicolon
+key w
+key n
+key s
+key j
+next_page
+number 2
+key p
+has_pinyin
+key c
+key f
+key z
+key w
+key a
+key i
+key s
+key h
+key e
+space
+key m
+key a
+key d
+number 5
+key z
+key g
+key u
+key i
+key z
+key u
+space
+key Z
+key x
+key x
+key 9
+key x
+escape
+break_auto_phrase
+get_chinese_punct
+key d
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+get_full_width
+list_custom_words
+key k
+key r
+key u
+punct &
+key x
+key f
+key x
+key q
+space
+key m
+key g
+key k
+quote
+key t
+key a
+key f
+key l
+space
+key q
+key a
+key l
+key d
+key y
+key h
+key e
+key i
+key u
+number 1
+has_pinyin
+key X
+key b
+key z
+escape
+load_user_dict @missing
+key m
+key p
+key h
+key n
+key n
+space
+take_beep
+take_beep
+key p
+key y
+key u
+key q
+punct ,
+key t
+key w
+key n
+key d
+number 5
+key s
+key v
+key s
+quote
+key s
+key h
+key u
+key x
+key i
+key a
+space
+punct {
+key y
+key t
+key g
+key k
+space
+next_page
+key r
+key r
+key w
+key w
+next_page
+number 2
+key d
+key c
+key e
+key p
+number 4
+key j
+key b
+space
+key z
+key z
+key h
+key u
+key m
+key u
+quote
+key t
+key t
+key h
+key p
+space
+backspace
+key e
+key T
+key c
+key 1
+key b
+enter
+key s
+key g
+key o
+key g
+next_page
+space
+key c
+key u
+key y
+space
+key u
+key m
+key i
+key t
+space
+key k
+key b
+key h
+key p
+space
+key c
+key o
+semicolon
+get_traditional
+number 5
+key y
+key y
+key t
+space
+take_beep
+key g
+key e
+key i
+space
+key m
+key q
+key k
+key k
+number 3
+take_beep
+key k
+key u
+key h
+key g
+key u
+space
+backspace
+next_page
+has_pinyin
+key e
+key c
+next_page
+space
+is_associating
+key n
+key y
+key w
+key w
+key n
+space

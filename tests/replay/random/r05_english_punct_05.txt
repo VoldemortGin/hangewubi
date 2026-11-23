@@ -1,0 +1,326 @@
+# 随机对拍脚本：profile=english_punct seed=60005
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_chinese_punct 0
+key j
+key f
+key f
+key g
+space
+key y
+key a
+key g
+key a
+key o
+key f
+key a
+key n
+key w
+key e
+key i
+number 5
+key s
+key t
+key a
+key y
+semicolon
+punct [
+key z
+key h
+key u
+key z
+key a
+key i
+key a
+space
+get_chinese_punct
+prev_page
+key n
+key v
+key y
+key k
+semicolon
+key i
+key j
+key u
+key j
+number 8
+key p
+key t
+key q
+key n
+number 7
+key l
+key f
+space
+key z
+key a
+key w
+key e
+key n
+semicolon
+key w
+key a
+punct *
+key t
+key o
+key f
+key t
+space
+key i
+key w
+key f
+key h
+semicolon
+punct ?
+key d
+key h
+key w
+key x
+space
+space
+punct +
+quote
+enter
+punct !
+backspace
+toggle_mode
+toggle_mode
+key z
+key b
+key u
+key s
+key u
+number 7
+list_custom_words
+punct &
+punct .
+key r
+key t
+quote
+number 255
+preview_word_code 霈峠谥
+prev_page
+get_buffer
+punct #
+get_candidates
+punct [
+key h
+key h
+key s
+key f
+number 4
+quote
+key d
+punct |
+space
+key h
+key t
+key p
+key n
+key u
+key b
+key e
+key q
+space
+has_pinyin
+key r
+key g
+space
+number 1
+key m
+key u
+key v
+key h
+space
+key c
+key t
+key q
+key p
+key w
+next_page
+space
+has_pinyin
+get_candidate_hint 10
+punct /
+key g
+key j
+next_page
+prev_page
+enter
+key t
+key z
+key g
+key u
+key z
+key a
+key i
+punct (
+punct (
+get_chinese_punct
+next_page
+punct \x80
+punct @
+key q
+key w
+key i
+key g
+key m
+key s
+number 2
+key l
+key y
+key d
+space
+key i
+key n
+key t
+key d
+space
+key i
+key n
+key y
+key y
+key u
+key v
+key f
+space
+key l
+key y
+key d
+space
+key i
+key n
+key t
+key d
+space
+key i
+key n
+key y
+key y
+key u
+key v
+key f
+space
+key h
+key g
+key e
+key v
+key d
+space
+punct ,
+backspace
+key k
+key t
+space
+punct >
+punct <
+semicolon
+get_mode
+key g
+key u
+key w
+key b
+number 8
+preview_word_code 羫婣
+key i
+key q
+key e
+space
+key q
+key m
+key j
+space
+number 1
+key v
+key t
+key p
+key y
+number 1
+key s
+key v
+key a
+space
+punct {
+key y
+key h
+key p
+key x
+key z
+key r
+key e
+key q
+key i
+space
+key i
+key f
+key a
+space
+key s
+key j
+key f
+number 7
+key f
+key c
+key m
+key t
+quote
+key u
+key k
+quote
+key i
+key h
+key v
+key g
+number 1
+key h
+key a
+key n
+key y
+next_page
+number 2
+space
+get_traditional
+number 1
+key t
+key x
+key e
+semicolon
+punct {
+key m
+key s
+key g
+key y
+key i
+key d
+key t
+key m
+key d
+space
+key s
+key g
+key y
+key i
+key d
+key t
+key m
+key d
+punct ,
+key f
+semicolon
+escape
+punct {
+key i
+key g
+key i
+key d
+semicolon
+key m
+space
+punct 1
+key h
+key z
+key z
+key h
+number 1

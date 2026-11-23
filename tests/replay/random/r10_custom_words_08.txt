@@ -1,0 +1,389 @@
+# 随机对拍脚本：profile=custom_words seed=110008
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word 縿旸釥愖
+add_custom_word 磮谻
+add_custom_word 二道贩子
+add_custom_word 啴樽绥
+add_custom_word 迷堇鑷
+add_custom_word 鍪錾
+add_custom_word 譨缭
+add_custom_word 邲蹾鬓逊
+add_custom_word 峒淿竳乤稹
+list_custom_words
+space
+key a
+key g
+key c
+key a
+space
+key y
+key t
+key b
+key b
+space
+escape
+remove_custom_word 迷堇鑷 oaqb
+list_custom_words
+escape
+save_user_dict
+punct +
+escape
+key i
+remove_custom_word 峒淿竳乤稹 miut
+key g
+key e
+key v
+key l
+number 9
+break_auto_phrase
+key p
+key u
+key b
+key i
+key a
+key n
+space
+number 1
+key v
+key v
+key w
+key w
+space
+number 0
+get_candidates
+key k
+key h
+key i
+space
+key m
+key w
+key v
+space
+key t
+key a
+key f
+key d
+number 7
+key l
+key l
+key g
+number 7
+key x
+key d
+key l
+space
+key h
+key o
+key w
+key y
+key n
+space
+get_traditional
+get_chinese_punct
+key d
+key z
+key n
+key u
+key y
+key i
+number 7
+key t
+key s
+key g
+key a
+key n
+space
+prev_page
+key b
+remove_custom_word 鍪錾 aaaa
+take_beep
+key w
+backspace
+key r
+key w
+key t
+key l
+space
+key d
+add_custom_word 晗x
+key i
+key b
+key h
+key h
+number 7
+key e
+key d
+key x
+key n
+number 1
+get_full_width
+enter
+key f
+key u
+key q
+key g
+key w
+punct !
+key x
+key k
+punct "
+key b
+key z
+key h
+key q
+number 7
+backspace
+key m
+key q
+key o
+key y
+key m
+key p
+key g
+key m
+key a
+key y
+key l
+key a
+key w
+key q
+key o
+key y
+key m
+key p
+key g
+key m
+key a
+key y
+key l
+key a
+key w
+space
+escape
+key n
+key f
+key w
+key o
+quote
+key a
+key h
+key a
+key a
+key r
+key s
+key r
+key s
+number 8
+key v
+space
+key l
+key k
+key y
+key x
+key y
+key n
+key u
+key j
+key f
+key c
+key n
+key u
+key h
+space
+key i
+key n
+key k
+key h
+space
+break_auto_phrase
+key k
+key y
+key x
+key y
+key n
+key u
+key j
+key f
+key c
+key n
+key u
+key h
+key i
+key n
+key k
+key h
+break_auto_phrase
+backspace
+key d
+quote
+add_custom_word 昑赦
+quote
+get_traditional
+key j
+key m
+key b
+key w
+quote
+key s
+key i
+key t
+key w
+number 2
+punct =
+key p
+key f
+key d
+key g
+punct _
+has_pinyin
+key g
+key n
+key y
+number 5
+get_traditional
+get_traditional
+space
+punct \\
+key w
+key u
+number 3
+key b
+key e
+key c
+key b
+space
+key c
+key r
+key h
+space
+toggle_traditional
+key n
+key i
+key n
+key a
+key n
+next_page
+space
+next_page
+key i
+key j
+key i
+key q
+number 4
+key k
+key x
+quote
+key f
+key p
+key x
+key e
+punct *
+backspace
+get_chinese_punct
+key i
+space
+get_full_width
+number 255
+key t
+key i
+key a
+key n
+key s
+key e
+space
+key t
+key e
+key f
+number 4
+key f
+key p
+key y
+key w
+key i
+key g
+key i
+key o
+number 8
+key j
+key i
+key j
+key u
+key t
+key i
+key s
+key u
+space
+add_custom_word 防灾
+key p
+key m
+key a
+key d
+space
+key z
+key g
+key m
+key u
+space
+preview_word_code 哗退吜泋
+preview_word_code 弮毃
+key g
+key g
+key t
+number 4
+backspace
+get_candidate_hint 10
+key p
+key u
+key w
+key k
+key f
+key c
+key f
+key y
+key b
+key t
+space
+key b
+key d
+key c
+key y
+space
+enter
+punct ]
+key z
+key t
+key i
+key a
+key n
+key y
+key u
+space
+key q
+key f
+key p
+key t
+key c
+next_page
+space
+punct a
+key k
+key h
+key w
+number 1
+prev_page
+key s
+key s
+key d
+key t
+get_candidate_hint 50
+get_mode
+punct \x00
+next_page
+backspace
+key h
+key k
+key h
+key m
+save_user_dict

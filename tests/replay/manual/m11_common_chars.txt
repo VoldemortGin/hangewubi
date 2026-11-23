@@ -1,0 +1,35 @@
+# 仅常用字：过滤 GB2312 外汉字；全被过滤不算空码；临时拼音同样过滤
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+key a
+next_page
+next_page
+escape
+set_common_chars_only 1
+key a
+next_page
+next_page
+escape
+key k
+key k
+key k
+key k
+escape
+key z
+key y
+key i
+next_page
+next_page
+escape
+set_common_chars_only 0
+key z
+key y
+key i
+next_page
+next_page
+escape
+set_common_chars_only 1
+set_traditional 1
+key w
+key w
+space

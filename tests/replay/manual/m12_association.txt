@@ -1,0 +1,88 @@
+# 词语联想：上屏后进入联想态；数字选联想、连续联想、翻页、越页数字、ESC 只取消
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+is_associating
+set_association 1
+key k
+key h
+space
+is_associating
+get_candidate_hint 0
+next_page
+next_page
+prev_page
+number 1
+is_associating
+number 2
+escape
+is_associating
+escape
+key k
+key h
+space
+number 9
+key k
+key h
+space
+key a
+escape
+key k
+key h
+space
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+next_page
+key g
+key g
+key g
+key g
+backspace
+key k
+key h
+space
+prev_page
+key k
+key h
+space
+backspace
+key k
+key h
+space
+enter
+key k
+key h
+space
+semicolon
+key k
+key h
+space
+quote
+key k
+key h
+space
+punct ,
+key k
+key h
+space
+toggle_mode
+toggle_mode
+key k
+key h
+space
+set_association 0
+is_associating
+set_association 1
+add_custom_word 中华国
+key k
+key h
+space
+next_page
+next_page

@@ -1,0 +1,352 @@
+# 随机对拍脚本：profile=custom_words seed=110006
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word \-
+add_custom_word 隹勩丐找
+add_custom_word 佒娻笪
+add_custom_word 寄宿
+add_custom_word 舨淜
+add_custom_word 韇網
+add_custom_word 晢螒
+add_custom_word 嚅庄櫝譽組
+add_custom_word 悻巀栉
+add_custom_word 畟駆
+list_custom_words
+quote
+break_auto_phrase
+key r
+key u
+key a
+key h
+key u
+key o
+key b
+key a
+space
+space
+key i
+key r
+key w
+key y
+key m
+space
+get_buffer
+key s
+key h
+key e
+key q
+key u
+key n
+space
+key d
+key f
+key u
+key j
+space
+key x
+space
+key k
+key d
+space
+key g
+key a
+key r
+key m
+get_candidate_hint 9
+key z
+key m
+key u
+key d
+key u
+space
+quote
+key Y
+enter
+punct .
+add_custom_word abc
+key p
+key g
+key k
+quote
+is_associating
+backspace
+key c
+punct \s
+toggle_mode
+quote
+key Q
+toggle_mode
+key a
+preview_word_code 成塐孶崤
+key d
+key d
+key f
+number 5
+key i
+key f
+key p
+key v
+semicolon
+key l
+key k
+key n
+key g
+punct %
+key k
+key t
+number 5
+key s
+key s
+space
+backspace
+number 3
+key n
+punct !
+take_beep
+take_beep
+key R
+space
+quote
+key n
+key g
+set_association 0
+quote
+key z
+key h
+key a
+key o
+key d
+key a
+key i
+space
+add_custom_word 耈熞鼈
+list_custom_words
+key z
+key m
+key a
+key o
+key l
+key i
+space
+number 0
+add_custom_word 晗\s戈
+key n
+key t
+key m
+key m
+key w
+space
+key z
+key w
+key u
+key y
+key u
+key a
+key n
+number 6
+escape
+key b
+key i
+key g
+key a
+space
+set_config 0 0 0 0 7 1
+key B
+backspace
+key w
+key y
+key e
+key b
+space
+key i
+key q
+key f
+key w
+space
+get_full_width
+preview_word_code 辌靤斌瀾
+escape
+key g
+key b
+space
+semicolon
+number 2
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key w
+get_traditional
+key q
+key b
+key h
+space
+preview_word_code 亞艎
+key c
+key n
+key n
+punct '
+key l
+key i
+key n
+key r
+key t
+space
+key a
+key j
+toggle_mode
+key Q
+toggle_mode
+space
+key s
+key f
+key k
+key k
+space
+key f
+get_candidates
+key x
+key l
+quote
+prev_page
+key w
+key x
+backspace
+key h
+key h
+key w
+next_page
+prev_page
+key h
+key h
+key i
+key u
+number 5
+key y
+semicolon
+key t
+punct "
+key o
+set_config 0 0 2 0 7 0
+punct _
+key w
+key y
+key h
+key i
+punct (
+number 10
+list_custom_words
+get_traditional
+key Q
+key x
+key 0
+key c
+key 1
+space
+get_full_width
+key q
+key g
+key k
+key i
+space
+punct \\
+punct "
+key o
+get_candidate_hint 4
+key T
+key 0
+key b
+key 9
+key 0
+space
+key w
+key u
+key y
+key i
+space
+key k
+key j
+next_page
+number 2
+key p
+key r
+next_page
+space
+key d
+key g
+key p
+key v
+number 7
+key t
+key a
+key i
+key z
+key h
+key e
+space
+key f
+key s
+key f
+key a
+space
+key w
+key v
+key t
+key y
+key d
+remove_custom_word 韇網 afxm
+key w
+get_buffer
+number 255
+number 0
+key q
+key a
+key i
+key p
+number 7
+key w
+key g
+key z
+key u
+space
+key y
+key y
+key l
+key l
+space
+key i
+key l
+key u
+key h
+space
+backspace
+key m
+key h
+space
+backspace
+key f
+key n
+key n
+key u
+key g
+space
+key r
+key k
+number 9
+key z
+key s
+key h
+key i
+key y
+key a
+space
+key r
+next_page
+number 2
+backspace
+backspace
+break_auto_phrase
+key d
+key X
+key y
+key y
+key z
+backspace

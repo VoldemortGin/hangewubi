@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "a": [
+      { "code": "a", "text": "戈", "weight": 300, "use_count": 30 },
+      { "code": "a", "text": "工", "weight": 120, "use_count": 12 }
+    ],
+    "jwag": [
+      { "code": "jwag", "text": "晗戈", "weight": 500, "use_count": 0, "custom": true }
+    ],
+    "xy": [
+      { "code": "xy", "text": "自造", "weight": 500, "use_count": 2 }
+    ],
+    "khlg": [
+      { "code": "khlg", "text": "中华国", "weight": 500, "use_count": 0, "custom": true }
+    ]
+  }
+}

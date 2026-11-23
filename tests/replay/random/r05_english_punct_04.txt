@@ -1,0 +1,306 @@
+# 随机对拍脚本：profile=english_punct seed=60004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_chinese_punct 0
+punct *
+key a
+key d
+key o
+key g
+space
+next_page
+key f
+semicolon
+get_candidates
+key w
+key p
+key h
+key t
+space
+key e
+punct &
+take_beep
+key b
+key m
+key h
+key x
+key q
+key w
+key y
+key x
+key q
+key k
+key q
+punct ,
+key x
+key q
+key w
+key y
+space
+key x
+key q
+key k
+key q
+punct }
+key u
+key f
+key v
+key i
+key q
+key s
+space
+quote
+key a
+key d
+key z
+space
+key a
+key j
+key n
+number 7
+key l
+next_page
+prev_page
+prev_page
+punct *
+key u
+key c
+key t
+quote
+punct 1
+init_pinyin data/wubi86.txt data/pinyin.txt
+key k
+key v
+space
+key j
+punct =
+punct \x80
+has_pinyin
+key p
+key l
+key q
+key n
+number 1
+key s
+key i
+key j
+key x
+space
+key u
+semicolon
+key o
+key r
+space
+key y
+key r
+key y
+key y
+punct ]
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+set_config 1 0 0 2 1 0
+toggle_mode
+semicolon
+toggle_mode
+enter
+key x
+key k
+key a
+key t
+space
+key l
+key l
+key g
+key g
+space
+key l
+key q
+key p
+key w
+punct \x00
+key q
+semicolon
+backspace
+prev_page
+punct ^
+backspace
+punct ?
+key x
+key f
+key r
+key r
+key t
+key r
+next_page
+space
+key f
+space
+number 2
+number 7
+key d
+key y
+key v
+key m
+space
+key i
+key f
+key k
+key f
+space
+punct #
+key j
+key y
+key t
+key b
+key w
+key k
+key q
+key n
+semicolon
+get_candidates
+key z
+key h
+key u
+key a
+key n
+key f
+key a
+semicolon
+key z
+key s
+key h
+key u
+key i
+key y
+key a
+next_page
+prev_page
+punct `
+has_pinyin
+punct #
+get_buffer
+key e
+key k
+key h
+number 1
+key q
+key y
+key c
+key q
+space
+quote
+key g
+key n
+key t
+key y
+space
+key n
+punct *
+punct ^
+key b
+key e
+key i
+key j
+key i
+key t
+space
+key u
+key j
+key d
+key m
+semicolon
+key k
+punct %
+key q
+key i
+key u
+key n
+key i
+semicolon
+key h
+key e
+key n
+key w
+key o
+key c
+key h
+key u
+key g
+key u
+key o
+semicolon
+key p
+key n
+key a
+key s
+space
+key z
+key h
+key u
+key s
+key h
+key i
+number 6
+key n
+key q
+key u
+space
+number 255
+key V
+key a
+key x
+enter
+key f
+key j
+key d
+semicolon
+add_user_word btb 伆堕
+key z
+key z
+key h
+key e
+key i
+space
+key l
+key y
+key k
+number 6
+key i
+key h
+key r
+key r
+number 9
+key p
+key y
+key n
+space
+punct _
+key q
+semicolon
+key k
+key h
+key p
+key n
+semicolon
+key i
+key g
+key x
+key n
+space
+key c
+key f
+key b
+key n
+space
+key i
+key a
+key r
+key b
+space
+key r
+space
+key c
+key r
+key d
+key g
+punct !

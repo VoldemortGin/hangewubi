@@ -1,0 +1,369 @@
+# 随机对拍脚本：profile=full_width seed=70000
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+toggle_full_width
+take_beep
+quote
+key d
+key g
+key r
+key u
+number 4
+get_traditional
+key m
+key p
+key f
+space
+key y
+key e
+key l
+key d
+space
+key d
+key h
+key d
+key l
+key x
+key p
+key g
+key g
+space
+key i
+key v
+key k
+key g
+key d
+key h
+key d
+key l
+space
+key x
+key p
+key g
+key g
+space
+key i
+key v
+key k
+key g
+key x
+key f
+key n
+key a
+key c
+space
+key u
+key u
+key r
+space
+punct >
+key b
+key e
+key i
+key h
+key e
+key i
+key b
+key u
+key c
+key h
+key a
+space
+punct ;
+punct [
+quote
+punct )
+key g
+key y
+key t
+space
+has_pinyin
+key z
+key n
+key v
+key z
+key u
+number 8
+key u
+key u
+key d
+semicolon
+punct a
+get_candidate_hint 2
+has_pinyin
+space
+key c
+key m
+key p
+key f
+number 9
+key z
+key x
+key u
+key a
+key n
+key y
+key a
+space
+key a
+key b
+key c
+key o
+take_beep
+space
+toggle_mode
+semicolon
+punct ,
+toggle_mode
+key I
+key c
+key a
+key z
+key c
+punct .
+key l
+init_pinyin data/wubi86.txt data/pinyin.txt
+key b
+key h
+space
+key h
+key v
+key y
+key j
+key i
+key c
+key h
+key i
+number 1
+key c
+key v
+key h
+key c
+semicolon
+key p
+key r
+key h
+space
+key y
+key u
+key e
+number 5
+key k
+key w
+key k
+key r
+number 7
+get_chinese_punct
+enter
+key r
+key p
+key n
+key y
+key y
+key l
+key k
+key g
+key a
+number 8
+punct |
+key l
+key n
+number 9
+key j
+key v
+key e
+key t
+key z
+key j
+key i
+key u
+key l
+key e
+key i
+space
+punct ;
+key u
+key s
+key g
+key g
+number 7
+escape
+backspace
+key t
+key r
+key v
+space
+key i
+space
+key s
+key g
+key l
+key l
+space
+key X
+key b
+key z
+backspace
+key f
+key e
+key e
+key f
+semicolon
+number 255
+key w
+key v
+key r
+key k
+key g
+next_page
+space
+key v
+key c
+key v
+number 1
+key E
+key y
+enter
+punct "
+key b
+punct (
+punct \s
+key z
+key b
+key u
+key h
+key u
+key a
+key i
+next_page
+number 2
+add_user_word ptd 讔貃
+punct \x80
+enter
+key g
+key f
+key n
+key y
+key i
+number 5
+preview_word_code 恖晋
+key t
+key h
+key f
+key n
+key m
+key e
+key e
+key f
+space
+punct ,
+key t
+key h
+key f
+key n
+space
+key m
+key e
+key e
+key f
+key u
+key k
+quote
+punct ~
+backspace
+take_beep
+get_mode
+key y
+key m
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key r
+key j
+key t
+key f
+punct {
+get_chinese_punct
+key u
+key q
+key h
+key x
+next_page
+space
+break_auto_phrase
+key o
+key x
+key u
+key w
+key b
+next_page
+prev_page
+key q
+key y
+key n
+key g
+space
+get_candidate_hint 4
+key y
+key u
+key e
+space
+toggle_mode
+number 3
+quote
+toggle_mode
+semicolon
+key o
+punct ?
+key m
+next_page
+number 2
+punct a
+key q
+key y
+key n
+key u
+punct ,
+backspace
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key c
+space
+toggle_mode
+toggle_mode
+key t
+key m
+key j
+key g
+number 4
+backspace
+key j
+next_page
+prev_page
+key g
+key d
+key a
+key w
+next_page
+prev_page
+key k
+key h
+key n
+key k
+space
+get_full_width
+key u
+key m
+key w
+key w
+space
+key t
+key g
+key i
+key c
+space
+key w
+backspace
+key t
+key p
+key w
+key y
+space

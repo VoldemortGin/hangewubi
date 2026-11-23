@@ -1,0 +1,307 @@
+# 随机对拍脚本：profile=full_width seed=70007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+toggle_full_width
+punct }
+key e
+key s
+space
+key i
+number 5
+key M
+key a
+key y
+key 9
+key 1
+escape
+punct /
+get_chinese_punct
+key w
+key p
+key s
+key y
+key g
+key x
+key e
+key y
+key w
+key p
+key s
+key y
+key g
+key x
+key e
+key y
+space
+break_auto_phrase
+punct #
+next_page
+key s
+key v
+key a
+key p
+space
+punct ?
+key e
+key o
+key q
+next_page
+space
+enter
+key t
+key y
+key q
+key k
+backspace
+key Q
+punct .
+key z
+key x
+key i
+key a
+key f
+key a
+key n
+next_page
+prev_page
+key n
+key k
+key h
+key a
+number 9
+key q
+key g
+key e
+quote
+key b
+key f
+key m
+key i
+semicolon
+space
+punct /
+get_chinese_punct
+key c
+key h
+key e
+key d
+key u
+key i
+key s
+key h
+key u
+key a
+key i
+number 0
+backspace
+add_user_word rra 賳懑尖
+key i
+key m
+key o
+key j
+space
+key v
+key e
+key b
+key g
+number 9
+punct \\
+backspace
+quote
+key c
+key f
+key k
+key j
+next_page
+space
+semicolon
+key l
+key d
+key z
+key z
+space
+key j
+key y
+space
+load_user_dict @missing
+get_candidates
+semicolon
+key n
+key y
+key u
+key e
+key l
+key a
+key n
+key r
+key o
+key u
+key t
+key i
+number 9
+key j
+key j
+space
+number 2
+key n
+key r
+key e
+key n
+space
+key t
+key d
+key n
+key n
+key m
+key w
+key n
+key u
+space
+key d
+key g
+key e
+key f
+key r
+key e
+key n
+space
+key t
+key d
+key n
+key n
+key m
+key w
+key n
+key u
+key d
+key g
+key e
+key f
+key l
+key z
+key f
+key a
+key d
+key a
+key o
+semicolon
+load_user_dict @missing
+number 4
+key t
+punct '
+key r
+key r
+key o
+key n
+space
+key s
+key f
+key o
+key u
+semicolon
+key h
+key t
+key f
+key j
+key g
+key t
+key o
+key h
+key c
+quote
+prev_page
+key t
+key y
+key k
+key e
+number 6
+key f
+key y
+key n
+key y
+key y
+semicolon
+backspace
+prev_page
+key a
+key u
+key e
+number 8
+key m
+key e
+key g
+key q
+number 5
+backspace
+key i
+key t
+key t
+space
+semicolon
+key f
+key b
+key j
+key A
+key y
+punct .
+key v
+punct `
+key I
+key c
+key z
+escape
+key o
+toggle_mode
+number 3
+number 3
+enter
+toggle_mode
+escape
+key u
+key s
+key m
+key h
+space
+enter
+key z
+key a
+key n
+key g
+key g
+key u
+key i
+key z
+key z
+key z
+key h
+space
+key m
+key h
+key a
+key v
+space
+key k
+key h
+key w
+key n
+space
+backspace
+key t
+key e
+key y
+key p
+space
+key k
+key j
+toggle_mode
+toggle_mode
+toggle_mode
+semicolon
+toggle_mode
+key i
+key t
+toggle_mode
+number 3
+enter
+toggle_mode

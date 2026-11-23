@@ -1,0 +1,386 @@
+# 随机对拍脚本：profile=english_punct seed=60011
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_chinese_punct 0
+key C
+key 9
+key c
+key 1
+punct .
+add_custom_word 脃熩薠鹢
+backspace
+punct .
+key z
+key q
+key i
+key a
+key n
+key b
+key i
+next_page
+space
+key z
+key r
+key i
+number 5
+next_page
+punct \x00
+has_pinyin
+get_chinese_punct
+set_common_chars_only 1
+get_mode
+number 10
+semicolon
+prev_page
+key w
+key j
+key n
+key g
+space
+key j
+key i
+key n
+key d
+key a
+key i
+key b
+next_page
+punct *
+key z
+key z
+key h
+key e
+key m
+key e
+key n
+space
+punct ~
+punct ^
+key j
+key z
+key w
+key a
+key i
+key z
+key i
+semicolon
+get_buffer
+key g
+key d
+key g
+space
+key i
+key g
+key o
+key y
+space
+take_beep
+punct &
+punct ]
+key y
+key o
+key b
+key m
+space
+key g
+key a
+key f
+key n
+space
+key d
+key h
+key v
+key i
+space
+key g
+key j
+key c
+key w
+space
+key d
+key p
+key q
+key b
+space
+get_candidate_hint 5
+key p
+key q
+key g
+key q
+space
+key i
+key l
+key i
+key a
+number 6
+semicolon
+key C
+key x
+space
+key h
+key p
+key b
+key b
+number 8
+number 0
+number 6
+key p
+key d
+key g
+semicolon
+space
+punct %
+punct *
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key m
+key m
+key g
+key k
+number 5
+backspace
+key i
+get_candidate_hint 10
+key q
+key s
+key d
+next_page
+prev_page
+key a
+key r
+key j
+space
+key u
+key x
+key h
+key g
+space
+key h
+key g
+key h
+key g
+space
+key y
+key v
+key k
+key g
+punct ,
+key a
+key r
+key j
+space
+key u
+key x
+key h
+key g
+key h
+key g
+key h
+key g
+key y
+key v
+key k
+key g
+key k
+key k
+key d
+key h
+next_page
+space
+key p
+key e
+key w
+key m
+key d
+key y
+space
+key t
+key r
+key k
+key k
+quote
+number 2
+prev_page
+key a
+key k
+number 5
+number 0
+key v
+key f
+key f
+key w
+space
+key j
+key m
+key d
+key x
+quote
+punct !
+key T
+key 0
+key y
+enter
+prev_page
+key g
+punct )
+key z
+key s
+key a
+key n
+key j
+key i
+key e
+punct #
+punct 1
+key i
+key c
+key i
+punct *
+punct .
+key z
+key g
+key u
+key h
+key u
+key a
+number 6
+key c
+key j
+key g
+space
+toggle_mode
+quote
+punct ,
+quote
+toggle_mode
+punct \\
+enter
+punct .
+number 10
+key n
+key c
+key q
+key b
+space
+key l
+key v
+space
+key z
+key b
+key a
+key i
+key y
+key u
+semicolon
+init_pinyin data/wubi86.txt data/pinyin.txt
+key u
+key r
+key i
+key i
+number 7
+key l
+key e
+key n
+key g
+key q
+key i
+space
+semicolon
+key p
+key u
+key q
+key v
+number 4
+key j
+key v
+key v
+key j
+space
+key h
+key b
+key g
+number 4
+key k
+is_associating
+key a
+key e
+space
+key r
+key u
+key n
+key o
+space
+take_beep
+backspace
+key z
+key c
+key h
+key e
+key p
+key i
+space
+punct <
+punct !
+key c
+key u
+key l
+key f
+space
+key r
+key c
+key i
+key w
+space
+key k
+key d
+key t
+key h
+space
+enter
+key i
+key t
+key g
+key y
+key f
+space
+key z
+key t
+key i
+key a
+key n
+key d
+key i
+number 5
+key x
+toggle_mode
+key a
+toggle_mode
+get_chinese_punct
+semicolon
+key f
+key d
+key f
+key i
+semicolon
+key r
+semicolon
+escape
+enter
+number 255
+key r
+key n
+key l
+key p
+space
+number 7
+number 0
+key z
+key b
+key w
+key z
+punct :
+key i
+key h
+key i
+key y
+number 3

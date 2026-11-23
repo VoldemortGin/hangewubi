@@ -1,0 +1,397 @@
+# 随机对拍脚本：profile=custom_words seed=110000
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word 儷鱊公
+add_custom_word 脆掊泸
+add_custom_word 蠣繉
+add_custom_word 停殺偷鴖俸
+add_custom_word 灵欷銭
+add_custom_word 茻鴻蝋盁添
+add_custom_word 晗\s戈
+add_custom_word 戙璵裬蓀
+list_custom_words
+key o
+key u
+key i
+key s
+next_page
+space
+punct ;
+key c
+key f
+key h
+key u
+key g
+space
+key b
+key q
+key q
+key y
+key a
+key i
+key i
+space
+key c
+key b
+key t
+key o
+key f
+key h
+key u
+key g
+key b
+key q
+key q
+key y
+space
+key a
+key i
+key i
+space
+key c
+key b
+key t
+key o
+space
+quote
+semicolon
+key q
+key z
+key t
+key h
+number 4
+quote
+key z
+key k
+key a
+key i
+key l
+key a
+key i
+quote
+next_page
+escape
+key r
+get_buffer
+key U
+key a
+key c
+key x
+escape
+key b
+key q
+key w
+key y
+quote
+quote
+key s
+key g
+key i
+key k
+space
+preview_word_code 駹冎靆满
+key s
+key b
+key f
+number 0
+get_mode
+prev_page
+key s
+key g
+key t
+key m
+number 6
+key z
+key y
+key u
+key c
+key i
+quote
+key r
+key l
+punct ,
+space
+punct *
+key q
+key R
+enter
+punct +
+get_mode
+load_user_dict @saved
+key q
+key r
+key i
+key i
+punct [
+punct a
+has_pinyin
+get_buffer
+key y
+key i
+key i
+key v
+get_buffer
+key j
+key h
+key u
+key h
+space
+key d
+key q
+key w
+key y
+key p
+key u
+key i
+key l
+key j
+key f
+key t
+key j
+space
+key q
+key i
+key t
+key t
+break_auto_phrase
+key d
+key q
+key w
+key y
+space
+key p
+key u
+key i
+key l
+key j
+key f
+key t
+key j
+key q
+key i
+key t
+key t
+key t
+key t
+key t
+key t
+semicolon
+list_custom_words
+key y
+key o
+number 3
+key c
+key o
+key d
+key s
+semicolon
+key u
+break_auto_phrase
+key n
+space
+key e
+key l
+key l
+key l
+space
+key i
+number 3
+key h
+key h
+key c
+key e
+number 4
+key v
+key f
+key d
+quote
+get_candidate_hint 2
+key g
+key o
+key g
+key e
+key s
+number 5
+number 1
+key q
+key n
+key a
+key e
+number 2
+preview_word_code 腋牂庾笹
+enter
+key b
+key e
+key r
+key i
+number 5
+key p
+number 2
+key w
+punct #
+number 0
+key A
+key x
+key 0
+key 0
+backspace
+take_beep
+backspace
+key z
+key g
+key u
+key a
+key h
+key a
+key o
+semicolon
+key p
+key r
+space
+number 1
+prev_page
+prev_page
+add_user_word on -
+key z
+key y
+key u
+key a
+key n
+key g
+key u
+punct +
+key q
+key d
+key b
+key w
+space
+key g
+key y
+key p
+punct #
+set_config 1 1 2 0 5 1
+number 0
+key w
+key x
+key q
+key a
+key e
+punct ,
+key c
+semicolon
+key d
+take_beep
+punct \\
+punct ?
+add_custom_word 凊盵
+punct {
+backspace
+key r
+key x
+key j
+key g
+space
+key s
+key h
+key g
+quote
+backspace
+key z
+key j
+key z
+key i
+space
+escape
+key n
+key a
+key y
+key n
+space
+list_custom_words
+key b
+key g
+key l
+key g
+semicolon
+key l
+key k
+key x
+key n
+number 1
+is_associating
+key i
+key t
+key y
+key n
+space
+key s
+escape
+key z
+key x
+key i
+key e
+key z
+key u
+key o
+semicolon
+get_traditional
+key t
+key q
+key i
+key y
+space
+backspace
+get_mode
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key t
+key u
+key t
+key i
+key h
+key w
+key d
+key e
+space
+key t
+key V
+key x
+key z
+key 1
+key x
+space
+number 6
+number 9
+key n
+key l
+key s
+key w
+key u
+space
+number 0
+key d
+key y
+key p
+key s
+key c
+key q
+key y
+key l
+quote
+key n
+key f
+key w
+key n
+space
+is_associating
+key e
+key e
+key h
+space
+key y
+space
+key k
+key k
+key u
+key j
+number 7

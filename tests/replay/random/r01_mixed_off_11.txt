@@ -1,0 +1,308 @@
+# 随机对拍脚本：profile=mixed_off seed=20011
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+key u
+key t
+key d
+key i
+next_page
+prev_page
+key q
+key j
+key h
+number 2
+key z
+key e
+key n
+key e
+key n
+key v
+key j
+key g
+key t
+key z
+key s
+key i
+key j
+key i
+key e
+punct $
+key r
+key v
+break_auto_phrase
+key F
+punct .
+break_auto_phrase
+key a
+key w
+quote
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+key t
+toggle_traditional
+key q
+key g
+key x
+key w
+number 3
+space
+key o
+key y
+get_full_width
+key s
+key y
+key r
+key x
+key t
+key v
+key f
+key p
+key y
+key b
+key n
+space
+key o
+key w
+key g
+key j
+key j
+key f
+key t
+key j
+key t
+key v
+key f
+key p
+key y
+key b
+key n
+space
+key o
+key w
+key g
+key j
+key j
+key f
+key t
+key j
+key p
+key d
+key n
+key a
+space
+key n
+key d
+key l
+key x
+space
+punct _
+key r
+key x
+key u
+key u
+space
+key f
+key f
+key k
+key c
+punct )
+key r
+key y
+space
+space
+escape
+init_pinyin data/wubi86.txt data/pinyin.txt
+key q
+key g
+quote
+key w
+key y
+key y
+key t
+space
+key z
+key g
+key u
+key s
+key h
+key i
+number 7
+key n
+key n
+key g
+key p
+quote
+take_beep
+set_code_hint 0
+space
+key k
+next_page
+next_page
+number 10
+list_custom_words
+semicolon
+key w
+key g
+key y
+key y
+key g
+key a
+key v
+key n
+space
+key v
+key e
+space
+number 2
+number 2
+key b
+get_mode
+get_candidates
+key b
+key w
+key g
+key d
+number 7
+number 1
+key n
+semicolon
+escape
+prev_page
+key i
+key v
+space
+key t
+key f
+key c
+key k
+number 5
+has_pinyin
+key v
+key b
+key w
+key q
+space
+punct .
+key t
+key m
+key t
+key a
+space
+key r
+is_associating
+quote
+get_chinese_punct
+key j
+escape
+get_candidates
+key b
+key f
+space
+space
+number 2
+key m
+key h
+key r
+key p
+number 3
+punct &
+key i
+key j
+key y
+key q
+key g
+number 9
+key r
+key q
+key h
+key y
+quote
+enter
+toggle_traditional
+get_candidate_hint 0
+key y
+punct '
+key n
+punct :
+key b
+key v
+key r
+key i
+space
+number 8
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+punct {
+get_candidate_hint 4
+key b
+key z
+key z
+key z
+space
+key a
+get_candidate_hint 5
+key i
+key i
+key z
+key y
+number 4
+key p
+quote
+is_associating
+punct /
+take_beep
+key s
+key h
+key r
+key u
+space
+get_candidate_hint 9
+add_custom_word 缇樉鮏罍鐅
+key s
+key t
+key m
+key w
+number 4
+key m
+prev_page
+key x
+key q
+key s
+key f
+space
+key e
+key q
+space
+key g
+key h
+key y
+key t
+quote
+quote
+get_buffer
+key t
+key k
+quote
+key h
+add_custom_word 禯葑讙鈞
+key l
+key n
+space
+next_page
+prev_page
+backspace
+punct }
+backspace
+escape
+key e
+key u
+space
+get_chinese_punct
+number 0
+key V
+key 9
+escape
+key c
+key o
+key p
+key z
+space

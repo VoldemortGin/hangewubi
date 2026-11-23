@@ -1,0 +1,72 @@
+# 用户词典：手工词、学习、保存/加载私有文件、缺失文件、坏路径、NULL、fixture、旧格式、损坏文件、非法 UTF-8 词
+init data/wubi86.txt
+save_user_dict
+add_user_word xy 自造
+add_user_word xy 自造
+add_user_word xy 另一
+add_user_word - 空
+add_user_word xx -
+add_user_word \e 空码
+add_user_word ab \e
+add_user_word aq 引"号\\斜
+add_user_word ar 制\t表\n换
+add_user_word as \xe4\xbd\x41
+add_user_word at 截\x00断
+add_user_word au \xff\xfe\xc0\x80B\xe4\xbd
+key x
+key y
+number 2
+key x
+key y
+space
+key x
+key y
+key a
+key s
+get_candidates
+escape
+key a
+key t
+escape
+key a
+space
+key a
+space
+save_user_dict
+save_user_dict @saved
+save_user_dict @bad
+save_user_dict -
+load_user_dict @missing
+save_user_dict
+key x
+key y
+load_user_dict @saved
+key x
+key y
+load_user_dict -
+load_user_dict @bad
+save_user_dict
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key a
+key j
+key w
+key a
+key g
+escape
+key k
+key h
+key l
+key g
+escape
+list_custom_words
+save_user_dict
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+key a
+list_custom_words
+save_user_dict
+load_user_dict tests/replay/fixtures/user_dict_malformed.json
+save_user_dict
+load_user_dict tests/replay/fixtures/no_such_file.json
+save_user_dict
+load_user_dict @saved
+save_user_dict

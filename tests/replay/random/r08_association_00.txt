@@ -1,0 +1,339 @@
+# 随机对拍脚本：profile=association seed=90000
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+key a
+key d
+space
+prev_page
+number 1
+semicolon
+get_mode
+number 5
+key y
+key e
+key s
+key h
+key i
+key m
+key u
+key d
+key u
+punct $
+backspace
+key f
+key u
+space
+key i
+key v
+number 0
+key r
+key y
+key n
+key a
+space
+key y
+key f
+key k
+key q
+number 6
+key s
+punct $
+key m
+key r
+key a
+key m
+quote
+key l
+key y
+key k
+key t
+key i
+next_page
+number 2
+key y
+key v
+key k
+key h
+number 9
+key r
+space
+key t
+key i
+key a
+key n
+key r
+key e
+key w
+key u
+key t
+key o
+key u
+punct +
+key b
+key t
+key a
+key f
+quote
+punct [
+enter
+key r
+key e
+space
+key m
+key n
+space
+quote
+number 1
+space
+key p
+key g
+space
+quote
+get_traditional
+number 0
+get_mode
+take_beep
+number 0
+key j
+key a
+key m
+key w
+number 3
+key u
+key v
+space
+key y
+key f
+key j
+key h
+key j
+key q
+key h
+key h
+number 6
+key g
+key f
+space
+punct ,
+escape
+quote
+quote
+key t
+key u
+key i
+key k
+key a
+key i
+space
+key t
+key s
+space
+key f
+key o
+key j
+key j
+space
+key w
+key t
+key a
+key n
+space
+key z
+key y
+key a
+key o
+key k
+key a
+key o
+number 6
+key i
+key s
+space
+semicolon
+number 7
+punct /
+get_candidates
+key l
+key j
+space
+semicolon
+escape
+key l
+key g
+key t
+key h
+quote
+key j
+key j
+key c
+semicolon
+key u
+key d
+key p
+punct "
+key b
+key a
+key e
+key t
+punct =
+key p
+key q
+key b
+space
+key k
+key h
+key g
+key f
+number 6
+key j
+key d
+space
+semicolon
+prev_page
+key h
+key h
+key t
+key f
+number 2
+key s
+key h
+key w
+semicolon
+key p
+key n
+space
+number 3
+semicolon
+key p
+key u
+space
+punct '
+key q
+key n
+key e
+key a
+space
+key l
+key v
+space
+semicolon
+key M
+key a
+key x
+escape
+key b
+get_candidates
+get_full_width
+key r
+key q
+number 9
+key M
+key c
+key z
+key c
+key b
+space
+quote
+number 5
+key x
+key d
+key s
+key s
+number 7
+key k
+backspace
+list_custom_words
+key k
+key h
+key g
+key l
+space
+key d
+key p
+key k
+key k
+space
+key u
+key d
+key f
+key b
+space
+key n
+key f
+key i
+key y
+space
+key z
+key c
+key h
+key o
+key u
+key q
+key i
+semicolon
+enter
+key g
+key m
+number 6
+key d
+key u
+key r
+space
+semicolon
+escape
+key m
+key o
+space
+number 7
+key i
+key i
+space
+number 1
+next_page
+key c
+key q
+key y
+key g
+key t
+key a
+key o
+key l
+key u
+key r
+key u
+key h
+key u
+key a
+space
+key y
+key g
+key e
+key g
+space
+key j
+key y
+key g
+key e
+space
+punct |
+get_mode
+get_chinese_punct
+get_mode
+quote
+key q
+key k
+key y
+key n
+key i
+key r
+key o
+key o
+key k
+space
+key j
+key g
+space
+number 7
+save_user_dict

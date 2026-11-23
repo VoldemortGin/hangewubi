@@ -1,0 +1,395 @@
+# 随机对拍脚本：profile=code_hint_off seed=30006
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_code_hint 0
+punct "
+key p
+key d
+key n
+key g
+space
+key v
+key g
+punct ;
+number 255
+escape
+key g
+key k
+key y
+number 3
+key g
+space
+key w
+key g
+key k
+key l
+number 2
+key e
+punct ?
+key d
+key j
+key n
+number 8
+take_beep
+key r
+key x
+key r
+next_page
+space
+backspace
+key y
+key t
+number 9
+key n
+take_beep
+next_page
+key c
+key o
+key f
+space
+number 3
+enter
+key f
+key q
+key h
+key m
+key q
+space
+key j
+key i
+key a
+key c
+key u
+key q
+key i
+key p
+key o
+key z
+key d
+key a
+key d
+key i
+key a
+key n
+punct $
+punct ^
+has_pinyin
+key t
+key u
+key e
+key y
+key w
+number 6
+take_beep
+key z
+key w
+key w
+key z
+space
+key j
+key u
+key l
+key m
+number 6
+key u
+key t
+key e
+number 3
+save_user_dict
+list_custom_words
+take_beep
+key j
+key y
+key t
+key h
+key p
+space
+key i
+number 6
+key z
+key z
+key z
+key z
+space
+add_custom_word 夕莗
+key z
+key g
+key u
+key o
+key d
+key e
+space
+key c
+key n
+key h
+key i
+space
+punct #
+get_candidates
+key z
+key z
+key h
+key e
+key h
+key u
+key a
+space
+key u
+punct ^
+key u
+key r
+key l
+key g
+space
+key k
+key h
+key u
+space
+escape
+punct \x00
+number 0
+backspace
+key l
+key s
+key u
+key l
+semicolon
+key i
+punct \x80
+key u
+key j
+key t
+key n
+key r
+key k
+key o
+key k
+key l
+quote
+key t
+key i
+key t
+key a
+key h
+key u
+key j
+key u
+key n
+space
+key a
+key i
+key u
+key g
+key f
+key g
+key r
+key p
+space
+prev_page
+set_auto_phrase 1
+backspace
+key q
+punct ^
+key w
+key t
+key v
+key t
+space
+space
+key j
+space
+key u
+key f
+key u
+space
+key x
+key k
+key j
+key s
+key g
+take_beep
+key n
+key u
+key j
+get_chinese_punct
+key w
+key y
+space
+key v
+key k
+key a
+key q
+number 7
+key m
+punct .
+punct \x00
+key q
+key j
+key b
+key v
+space
+key a
+key k
+space
+get_full_width
+key r
+key t
+key z
+key z
+key z
+key i
+list_custom_words
+key i
+key z
+key z
+key g
+quote
+semicolon
+get_buffer
+key u
+key j
+key q
+key q
+space
+key k
+key a
+key q
+key d
+space
+punct +
+key a
+backspace
+key b
+key m
+key w
+key w
+space
+key v
+get_full_width
+key r
+key x
+key f
+key t
+key w
+quote
+key b
+key p
+key f
+key j
+next_page
+number 2
+key w
+key k
+key g
+key i
+space
+key u
+key g
+key k
+key u
+quote
+punct <
+key f
+key u
+key m
+key b
+semicolon
+key p
+key a
+key i
+key m
+key a
+key i
+key k
+key u
+key a
+key n
+key g
+space
+punct @
+key u
+key d
+key b
+key h
+key a
+space
+key c
+key t
+key m
+key q
+key t
+number 8
+key i
+key j
+key l
+space
+toggle_mode
+key Q
+toggle_mode
+get_full_width
+escape
+enter
+get_chinese_punct
+take_beep
+key e
+toggle_mode
+key Q
+toggle_mode
+save_user_dict -
+key k
+key s
+space
+prev_page
+key C
+key y
+key 9
+key 9
+enter
+number 0
+key n
+key l
+key n
+key r
+quote
+key s
+key m
+key t
+key j
+key l
+space
+get_candidate_hint 10
+key v
+key t
+key p
+key l
+space
+escape
+key f
+key j
+space
+prev_page
+punct ,
+add_custom_word 潡珔
+key s
+key u
+key o
+key s
+key h
+key u
+punct ^
+key n
+key q
+key e
+key h
+space
+key t
+space
+get_traditional
+key z
+key j
+key i
+key a
+key m
+key i
+space

@@ -1,0 +1,321 @@
+# 随机对拍脚本：profile=auto_phrase seed=100000
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_auto_phrase 1
+key w
+key a
+key n
+key b
+key a
+key n
+space
+number 10
+key o
+key g
+key u
+key y
+key s
+key u
+key t
+key k
+key a
+key x
+key f
+key m
+space
+break_auto_phrase
+key o
+key g
+key u
+key y
+key s
+key u
+key t
+key k
+key a
+key x
+key f
+key m
+prev_page
+get_candidate_hint 5
+get_mode
+number 0
+key T
+key 1
+key x
+key z
+key b
+escape
+number 255
+number 7
+get_chinese_punct
+key z
+key d
+key a
+key o
+key l
+key i
+key u
+next_page
+prev_page
+toggle_mode
+toggle_mode
+key b
+key q
+key t
+key p
+space
+toggle_mode
+quote
+toggle_mode
+key g
+next_page
+space
+get_traditional
+key o
+key w
+key v
+key n
+space
+key t
+key g
+key g
+key b
+space
+key a
+init_pinyin data/wubi86.txt data/pinyin.txt
+add_custom_word 睴墇埉
+key z
+key j
+key i
+key a
+key n
+quote
+key y
+key e
+key x
+key d
+key u
+key l
+key j
+key f
+key k
+key k
+key y
+key h
+space
+key y
+key e
+key x
+key d
+space
+key u
+key l
+key j
+key f
+key k
+key k
+key y
+key h
+punct \x80
+key t
+key c
+key c
+key e
+key a
+key f
+key w
+key c
+key a
+key e
+key j
+space
+break_auto_phrase
+key t
+key c
+key c
+key e
+space
+key a
+key f
+key w
+key c
+key a
+key e
+key j
+space
+punct +
+prev_page
+get_full_width
+key q
+key d
+key c
+key f
+space
+get_full_width
+key w
+key y
+key b
+key t
+key o
+space
+key z
+key k
+key u
+key z
+key h
+key a
+key n
+add_user_word f 品垔緍軏暇
+key w
+key s
+key y
+key y
+key j
+key n
+key y
+key w
+key w
+key x
+number 6
+key f
+key c
+key d
+key p
+quote
+key z
+key y
+key i
+key t
+key i
+punct ;
+enter
+number 10
+key x
+key t
+key i
+space
+key r
+space
+key a
+key b
+backspace
+key q
+key g
+quote
+key u
+number 10
+key w
+key f
+key a
+key m
+key m
+key a
+key h
+key t
+key j
+key o
+key v
+key g
+space
+key y
+key t
+key n
+key h
+key w
+key f
+key a
+key m
+key m
+key a
+key h
+key t
+key j
+key o
+key v
+key g
+key y
+key t
+key n
+key h
+space
+key w
+key w
+key p
+key w
+space
+key q
+key a
+key n
+key t
+space
+key r
+key m
+key d
+key y
+key b
+key t
+key l
+key n
+key q
+key a
+key n
+key t
+key r
+key m
+key d
+key y
+key b
+key t
+key l
+key n
+space
+set_auto_phrase 1
+key w
+key g
+key u
+space
+backspace
+key t
+key e
+key t
+key e
+quote
+save_user_dict @bad
+backspace
+is_associating
+key B
+key x
+key b
+punct .
+key q
+key v
+key r
+key f
+space
+key z
+key z
+key i
+key n
+key v
+number 4
+key o
+key e
+key p
+key t
+key r
+key q
+key c
+key j
+break_auto_phrase
+key o
+key e
+key p
+key t
+key r
+key q
+key c
+key j
+space
+escape

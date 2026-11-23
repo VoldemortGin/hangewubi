@@ -1,0 +1,316 @@
+# 随机对拍脚本：profile=full_width seed=70003
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+toggle_full_width
+key u
+key x
+key v
+key d
+key Q
+escape
+number 0
+get_traditional
+key f
+key c
+key r
+key i
+space
+key f
+key C
+key 1
+key x
+key y
+escape
+punct $
+next_page
+get_full_width
+key w
+key v
+key e
+key f
+key w
+space
+key v
+key f
+key a
+key l
+number 7
+key r
+key y
+key w
+key f
+punct .
+key t
+key n
+key q
+key g
+space
+key z
+key q
+key i
+key e
+key c
+key u
+key o
+semicolon
+key r
+key g
+key f
+number 8
+take_beep
+key w
+key d
+space
+prev_page
+key c
+key a
+key u
+number 5
+backspace
+get_candidates
+preview_word_code 輬樶箦
+space
+key o
+key p
+key h
+key w
+punct '
+punct <
+key o
+key y
+key i
+key m
+semicolon
+key b
+key z
+key z
+key z
+space
+number 10
+key w
+key s
+key y
+space
+get_full_width
+key f
+key c
+key p
+key n
+space
+number 9
+key s
+key p
+key e
+key r
+punct %
+key z
+key s
+key i
+key s
+key u
+key i
+space
+backspace
+punct =
+key n
+key y
+key v
+key i
+key a
+key t
+key u
+key f
+key v
+key h
+key g
+key m
+key n
+key y
+key v
+key i
+key a
+key t
+key u
+key f
+space
+key v
+key h
+key g
+key m
+number 3
+punct [
+key s
+space
+key q
+key r
+key e
+key f
+space
+punct ~
+escape
+key o
+key o
+key a
+key x
+key l
+key u
+key v
+space
+key z
+key s
+key i
+key s
+key h
+key e
+key u
+key x
+key f
+key q
+number 9
+get_mode
+key u
+take_beep
+next_page
+list_custom_words
+key l
+key a
+key n
+key c
+key h
+key e
+space
+get_full_width
+key p
+preview_word_code 搇泞顛握
+get_chinese_punct
+key z
+key m
+key i
+key l
+key a
+number 2
+punct *
+list_custom_words
+escape
+key g
+get_buffer
+get_full_width
+add_user_word pmo 町鑧亢芤苋
+has_pinyin
+get_traditional
+key t
+key a
+space
+key f
+key t
+key b
+space
+key y
+key o
+key n
+key a
+space
+key j
+key e
+punct :
+key n
+key n
+key y
+key d
+quote
+key l
+number 2
+toggle_mode
+space
+key Q
+semicolon
+toggle_mode
+key o
+key y
+key q
+key n
+space
+add_user_word d 稅堰偫找皀
+key v
+key f
+key s
+key c
+get_candidates
+number 10
+prev_page
+key v
+number 5
+key q
+key B
+key 1
+key 0
+escape
+punct {
+key t
+key f
+key t
+key j
+space
+key d
+key g
+key d
+key o
+key I
+key y
+key y
+escape
+key a
+number 9
+toggle_full_width
+punct :
+key y
+key y
+space
+toggle_mode
+key Q
+key a
+toggle_mode
+init_pinyin data/wubi86.txt data/pinyin.txt
+space
+key a
+key d
+key x
+key x
+quote
+key x
+key h
+key n
+key y
+number 2
+backspace
+get_candidate_hint 1
+key h
+key u
+key i
+key w
+key e
+key i
+space
+key b
+key u
+key m
+key s
+key w
+quote
+key r
+key y
+key v
+key u
+space
+key u
+key e
+key g
+key v
+space
+key y
+key a
+key i
+key p
+space
+save_user_dict

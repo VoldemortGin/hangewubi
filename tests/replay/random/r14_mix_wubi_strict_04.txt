@@ -1,0 +1,344 @@
+# 随机对拍脚本：profile=mix_wubi_strict seed=150004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 1 0 1 1 7 0
+set_code_hint 0
+toggle_full_width
+set_chinese_punct 0
+get_mode
+get_chinese_punct
+has_pinyin
+enter
+key g
+key e
+key w
+key o
+key c
+key a
+key g
+key f
+space
+key t
+key f
+key h
+key o
+space
+key g
+key e
+key w
+key o
+space
+key c
+key a
+key g
+key f
+space
+key t
+key f
+key h
+key o
+space
+key a
+key d
+key w
+key w
+semicolon
+key m
+is_associating
+key z
+key e
+key z
+key z
+space
+key h
+get_candidates
+has_pinyin
+key c
+space
+escape
+key g
+key n
+key z
+key g
+semicolon
+key t
+key l
+key u
+key f
+space
+key l
+key r
+key f
+space
+space
+key r
+space
+key s
+key i
+key q
+punct ~
+key f
+key p
+key q
+key e
+space
+key s
+key y
+key v
+key i
+space
+punct (
+key y
+punct %
+key q
+key t
+key w
+quote
+key k
+key f
+key u
+key f
+punct &
+key t
+punct #
+key x
+key j
+key n
+key t
+space
+key r
+key u
+key b
+key b
+space
+get_mode
+key w
+key k
+space
+quote
+get_candidate_hint 9
+prev_page
+punct (
+toggle_mode
+space
+semicolon
+toggle_mode
+semicolon
+key y
+key a
+key n
+key c
+key a
+key o
+quote
+key q
+key z
+key z
+key z
+number 1
+backspace
+get_mode
+key v
+key n
+key u
+quote
+next_page
+key y
+key b
+key i
+key t
+key z
+space
+key t
+key b
+space
+preview_word_code 蔉艩迍
+key c
+key f
+key q
+key a
+number 7
+key f
+key b
+key g
+key f
+number 1
+punct #
+key j
+space
+punct ^
+number 255
+key p
+key u
+key m
+key y
+space
+key x
+key n
+space
+preview_word_code 霏汨
+key v
+key p
+space
+prev_page
+quote
+key b
+key i
+key a
+key n
+key j
+key i
+next_page
+prev_page
+punct >
+semicolon
+get_mode
+is_associating
+key d
+key z
+key z
+key z
+punct .
+key m
+punct (
+prev_page
+punct ,
+key j
+number 10
+key v
+punct !
+key j
+key y
+key t
+key r
+space
+key k
+key c
+space
+backspace
+key Z
+key z
+punct .
+key y
+get_candidates
+punct :
+get_candidate_hint 0
+key e
+punct `
+key i
+key b
+key l
+key p
+space
+key r
+key t
+semicolon
+key v
+number 6
+key n
+key h
+key j
+space
+key m
+key r
+key p
+key i
+key h
+space
+punct _
+key h
+key u
+key d
+key q
+punct ~
+key t
+key k
+key g
+key v
+space
+number 3
+punct '
+key v
+key v
+punct ;
+semicolon
+punct #
+take_beep
+key h
+key w
+key u
+semicolon
+key g
+space
+key e
+space
+init data/wubi86.txt
+quote
+key w
+key m
+key u
+key p
+space
+key l
+key g
+key t
+key m
+semicolon
+key r
+key s
+key e
+key c
+number 9
+take_beep
+key c
+get_candidates
+key y
+key x
+key s
+key k
+space
+key t
+key m
+key d
+key f
+punct %
+punct !
+key h
+key j
+key g
+key y
+key f
+number 1
+next_page
+key w
+quote
+punct @
+key D
+punct .
+enter
+key r
+punct !
+key o
+key d
+key v
+key s
+space
+take_beep
+prev_page
+backspace
+load_user_dict @saved
+key j
+key l
+key y
+key l
+space
+take_beep
+key l
+key i
+key s
+key h
+key u
+key o
+semicolon
+get_full_width
+save_user_dict

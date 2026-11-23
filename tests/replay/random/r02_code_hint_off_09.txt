@@ -1,0 +1,383 @@
+# 随机对拍脚本：profile=code_hint_off seed=30009
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_code_hint 0
+key u
+key j
+key i
+punct ]
+get_candidate_hint 5
+key p
+key i
+key n
+key g
+key j
+key i
+space
+key u
+key d
+key o
+key o
+space
+key v
+key m
+key z
+key z
+key z
+space
+key g
+key f
+key l
+key r
+number 3
+key m
+key q
+key g
+key m
+key a
+space
+punct =
+get_candidates
+get_full_width
+list_custom_words
+key f
+backspace
+key e
+key c
+space
+number 2
+number 7
+punct @
+key u
+key n
+key u
+space
+key s
+key g
+key d
+key m
+space
+key f
+key h
+key j
+key c
+space
+key d
+key h
+key t
+key f
+space
+escape
+quote
+number 4
+key v
+semicolon
+punct ?
+take_beep
+key l
+key h
+space
+backspace
+key y
+key u
+key e
+key p
+key p
+key y
+key n
+key n
+key m
+key e
+key s
+key g
+key w
+key p
+key s
+key h
+punct ,
+key y
+key u
+key e
+key p
+key p
+key y
+key n
+key n
+key m
+key e
+key s
+key g
+key w
+key p
+key s
+key h
+punct ,
+take_beep
+set_auto_phrase 1
+key u
+key x
+key q
+key y
+key z
+key f
+key u
+key w
+key u
+space
+punct '
+punct }
+key z
+key z
+key h
+key u
+key y
+key i
+key n
+semicolon
+key e
+key g
+key f
+key p
+space
+get_candidate_hint 1
+key j
+key i
+key m
+key o
+space
+key y
+key u
+key x
+key w
+punct ]
+backspace
+key r
+key t
+key k
+key g
+number 4
+quote
+key r
+key i
+key u
+key a
+key t
+key u
+key v
+key o
+space
+key s
+key g
+key u
+key m
+space
+punct &
+key u
+key d
+key h
+key k
+space
+key t
+key s
+key a
+key u
+space
+backspace
+quote
+key h
+key h
+key d
+key m
+next_page
+prev_page
+punct =
+key q
+key g
+key h
+space
+key w
+key g
+key b
+key m
+number 5
+key i
+key c
+space
+key f
+key w
+key f
+key s
+number 3
+key p
+space
+key X
+key 1
+key y
+space
+key x
+key i
+key u
+key d
+key o
+key u
+number 5
+punct &
+punct ]
+number 3
+key r
+number 6
+get_candidates
+key k
+key l
+key w
+key x
+key v
+space
+key y
+key c
+key e
+punct ^
+punct `
+semicolon
+key b
+key i
+key p
+key w
+space
+key y
+key j
+space
+punct ?
+add_custom_word 鉜拯鸠虹鎃
+key n
+preview_word_code 兵家
+enter
+key e
+punct %
+semicolon
+key j
+key i
+key l
+key a
+key i
+key d
+key a
+key s
+key a
+key o
+number 4
+key x
+key x
+key y
+key x
+punct !
+key u
+key l
+semicolon
+key r
+key d
+key u
+key q
+key v
+key u
+key s
+key y
+key p
+key y
+key j
+key s
+key d
+key e
+key t
+key o
+key v
+key u
+key s
+key y
+space
+key p
+key y
+key j
+key s
+key d
+key e
+key t
+key o
+space
+punct ,
+key g
+get_candidates
+add_custom_word 禌擅
+key x
+key a
+key j
+key t
+space
+punct )
+semicolon
+punct ~
+save_user_dict
+space
+key m
+take_beep
+key g
+key r
+key g
+key m
+space
+key j
+key g
+key h
+key m
+space
+key r
+key z
+key r
+key o
+key u
+key z
+key h
+key e
+quote
+key o
+key f
+key t
+key f
+semicolon
+key f
+key r
+key p
+key p
+punct ^
+key m
+key s
+key h
+key u
+key z
+key u
+key i
+semicolon
+punct %
+key o
+key q
+key t
+key j
+space
+key g
+key t
+key u
+key x
+space
+toggle_mode
+quote
+toggle_mode
+key w
+key x
+key b
+key i
+key a
+key n
+key s
+quote
+save_user_dict

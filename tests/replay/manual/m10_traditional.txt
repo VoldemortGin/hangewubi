@@ -1,0 +1,40 @@
+# 繁体输出：候选显示与上屏简→繁，学习/缓冲仍为简体
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+toggle_traditional
+get_traditional
+key k
+key h
+key l
+key g
+key l
+key g
+key y
+space
+key x
+key c
+number 1
+key z
+key g
+key u
+key o
+space
+key i
+key y
+key j
+punct ,
+set_traditional 0
+get_traditional
+key l
+key g
+key y
+set_traditional 1
+get_candidates
+space
+save_user_dict
+set_association 1
+key k
+key h
+space
+number 1
+escape

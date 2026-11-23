@@ -1,0 +1,341 @@
+# 随机对拍脚本：profile=chaos seed=160004
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 0 0 1 0 5 0
+set_code_hint 1
+set_common_chars_only 0
+set_traditional 1
+set_chinese_punct 0
+set_association 0
+set_auto_phrase 0
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+key c
+key p
+key g
+key t
+key g
+quote
+key w
+key y
+get_buffer
+get_mode
+key r
+key n
+key j
+key h
+space
+key b
+key u
+key y
+key a
+key n
+break_auto_phrase
+key j
+key i
+key a
+key o
+key w
+key o
+key w
+key o
+key b
+key a
+key n
+key g
+next_page
+space
+key y
+key c
+key w
+key w
+space
+get_chinese_punct
+semicolon
+key k
+number 10
+key k
+key x
+key i
+key q
+key p
+quote
+punct @
+get_buffer
+key b
+key f
+space
+number 2
+space
+key g
+key q
+key x
+key k
+number 2
+key o
+toggle_mode
+key Q
+toggle_mode
+key w
+quote
+key W
+key a
+key z
+enter
+key r
+space
+toggle_mode
+space
+toggle_mode
+key d
+toggle_mode
+toggle_mode
+key z
+key m
+key i
+key y
+key u
+key e
+semicolon
+prev_page
+key H
+key 9
+key 0
+key 0
+backspace
+key q
+key k
+key g
+set_config 1 0 0 0 5 1
+set_association 0
+set_traditional 0
+quote
+key p
+key f
+key k
+space
+number 255
+get_candidates
+set_code_hint 1
+key z
+key d
+key u
+key r
+key u
+set_common_chars_only 0
+key e
+key q
+key y
+key l
+key f
+space
+key d
+key f
+key n
+key n
+space
+get_traditional
+toggle_traditional
+init data/wubi86.txt
+key s
+key o
+key n
+key g
+key g
+key e
+key t
+key e
+key j
+key i
+key n
+key g
+space
+key c
+key n
+key x
+quote
+key b
+key r
+key t
+key e
+punct $
+key p
+key u
+key j
+key g
+key d
+key w
+key y
+key t
+number 8
+set_association 0
+semicolon
+key g
+key k
+key h
+key s
+next_page
+space
+key C
+key 1
+punct .
+set_config 0 1 1 1 0 1
+key z
+key m
+key u
+key d
+key i
+key a
+key o
+number 2
+punct {
+key q
+key o
+space
+key s
+key f
+key y
+key n
+quote
+punct }
+semicolon
+key a
+key l
+space
+key p
+key g
+key g
+key u
+key a
+space
+set_common_chars_only 1
+has_pinyin
+key w
+key m
+key f
+space
+key j
+key u
+key y
+key e
+key q
+key u
+key q
+key i
+key a
+key n
+key e
+key r
+key b
+key e
+key i
+key s
+key f
+key i
+key n
+quote
+key m
+toggle_mode
+number 3
+quote
+number 3
+toggle_mode
+key q
+key u
+key y
+key q
+space
+key z
+key f
+key e
+key n
+key r
+key a
+key n
+number 5
+set_auto_phrase 1
+toggle_chinese_punct
+key y
+key n
+space
+punct @
+key n
+key k
+key h
+key m
+space
+key u
+key b
+key s
+key k
+space
+add_user_word an 刖兆噎淧滇
+set_common_chars_only 0
+semicolon
+key b
+key n
+key k
+key a
+space
+key z
+key s
+key h
+key o
+key u
+key t
+key i
+space
+break_auto_phrase
+key a
+key w
+key v
+key c
+space
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+take_beep
+enter
+set_auto_phrase 0
+break_auto_phrase
+backspace
+key i
+key m
+key x
+key q
+space
+toggle_full_width
+number 0
+semicolon
+key r
+key v
+key b
+key f
+punct ;
+add_user_word vtsh 剋饜珁
+add_custom_word 温控
+toggle_mode
+punct ,
+toggle_mode
+get_candidates
+key q
+key g
+key g
+key a
+number 8
+key w
+space
+break_auto_phrase
+key b
+key u
+key k
+key g
+space
+get_traditional
+quote
+key I
+key a
+key 1
+key a
+enter
+set_auto_phrase 0
+toggle_traditional
+key r
+save_user_dict

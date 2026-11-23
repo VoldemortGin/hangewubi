@@ -1,0 +1,55 @@
+# init 幂等：相同参数复用引擎（保留用户词/开关/组合态），参数不同则重建；失败不影响现有引擎；NULL 路径用默认码表
+init data/wubi86.txt
+add_user_word xy 自造
+toggle_full_width
+set_traditional 1
+key a
+init data/wubi86.txt
+get_buffer
+key x
+key y
+escape
+init -
+key x
+key y
+escape
+init ./data/wubi86.txt
+key x
+key y
+escape
+init_pinyin data/wubi86.txt data/pinyin.txt
+has_pinyin
+add_user_word xy 自造
+init_pinyin data/wubi86.txt data/pinyin.txt
+key x
+key y
+escape
+init tests/replay/fixtures/no_such_dict.txt
+has_pinyin
+key x
+key y
+escape
+init_pinyin data/wubi86.txt tests/replay/fixtures/no_such_pinyin.txt
+has_pinyin
+key z
+key h
+escape
+init_pinyin data/wubi86.txt -
+has_pinyin
+init_pinyin - data/pinyin.txt
+has_pinyin
+key n
+key i
+escape
+init_pinyin - -
+has_pinyin
+init data/wubi86.txt
+has_pinyin
+init_pinyin data/pinyin.txt data/wubi86.txt
+has_pinyin
+key z
+key a
+key a
+escape
+init \e
+has_pinyin

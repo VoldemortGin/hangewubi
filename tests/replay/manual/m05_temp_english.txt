@@ -1,0 +1,43 @@
+# 临时英文：分号引导、大写引导、数字/标点追加、空格/回车上屏、退格/ESC
+init_pinyin data/wubi86.txt data/pinyin.txt
+semicolon
+key h
+key e
+key l
+number 1
+punct .
+quote
+space
+key H
+key i
+enter
+key a
+key B
+backspace
+backspace
+backspace
+semicolon
+backspace
+semicolon
+escape
+semicolon
+space
+semicolon
+enter
+toggle_full_width
+semicolon
+key o
+key k
+space
+key Q
+enter
+toggle_full_width
+toggle_mode
+key a
+key Z
+semicolon
+quote
+space
+number 5
+punct ,
+toggle_mode

@@ -1,0 +1,56 @@
+# 未初始化时调用全部入口：均返回安全默认值；init 失败后仍未初始化
+has_pinyin
+key a
+key A
+space
+number 1
+backspace
+escape
+enter
+punct ,
+semicolon
+quote
+next_page
+prev_page
+toggle_mode
+toggle_chinese_punct
+get_chinese_punct
+set_chinese_punct 0
+toggle_full_width
+get_full_width
+toggle_traditional
+set_traditional 1
+get_traditional
+take_beep
+get_mode
+get_buffer
+get_candidates
+get_candidate_hint 0
+set_code_hint 0
+set_common_chars_only 1
+set_auto_phrase 1
+set_association 1
+is_associating
+break_auto_phrase
+preview_word_code 晗戈
+preview_word_code -
+add_custom_word 晗戈
+add_custom_word -
+remove_custom_word 晗戈 jwag
+list_custom_words
+set_config 0 0 2 2 3 1
+add_user_word xy 自造
+save_user_dict
+save_user_dict -
+load_user_dict @saved
+load_user_dict -
+init tests/replay/fixtures/no_such_dict.txt
+init_pinyin tests/replay/fixtures/no_such_dict.txt data/pinyin.txt
+has_pinyin
+key a
+get_buffer
+init data/wubi86.txt
+get_chinese_punct
+get_full_width
+get_traditional
+key a

@@ -1,0 +1,312 @@
+# 随机对拍脚本：profile=chaos seed=160007
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init data/wubi86.txt
+set_config 0 0 2 1 3 0
+set_code_hint 0
+set_common_chars_only 1
+set_traditional 1
+set_chinese_punct 1
+set_association 0
+set_auto_phrase 0
+toggle_full_width
+load_user_dict tests/replay/fixtures/user_dict_basic.json
+add_user_word hfh 虶畈鉃
+toggle_mode
+toggle_mode
+key u
+key b
+number 3
+key o
+key g
+key o
+key r
+key y
+number 1
+take_beep
+set_chinese_punct 1
+break_auto_phrase
+key z
+key z
+key h
+key u
+key c
+key u
+key n
+space
+set_config 1 0 2 1 5 1
+key u
+key v
+key t
+key a
+space
+punct _
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+get_traditional
+key u
+key e
+key u
+quote
+punct &
+number 10
+key e
+number 1
+key l
+key p
+key q
+punct ;
+key o
+key o
+key p
+key n
+punct [
+get_chinese_punct
+key J
+key a
+key 1
+escape
+key v
+space
+key a
+key d
+key w
+key g
+quote
+key X
+punct .
+punct ,
+get_full_width
+key k
+key y
+key t
+key l
+space
+key u
+key m
+key l
+space
+key x
+key s
+key h
+key i
+key l
+key u
+key o
+key x
+key u
+key e
+key y
+key u
+key w
+key q
+key i
+key j
+number 9
+key a
+key b
+space
+next_page
+quote
+key h
+key a
+key l
+space
+key v
+key m
+toggle_chinese_punct
+get_chinese_punct
+has_pinyin
+key z
+key m
+key a
+key n
+key y
+key u
+number 5
+key v
+key z
+key z
+key x
+number 5
+key q
+key y
+key a
+key j
+space
+key f
+key j
+key n
+space
+key m
+number 6
+set_association 1
+key t
+key o
+number 7
+toggle_full_width
+set_chinese_punct 0
+key r
+key q
+key r
+key y
+space
+key f
+key u
+key q
+key k
+punct ;
+key c
+key z
+key z
+key d
+key b
+space
+punct =
+key m
+key t
+key j
+key f
+space
+punct %
+key V
+key 1
+key x
+key y
+key 1
+escape
+toggle_traditional
+key y
+key t
+space
+escape
+key y
+key l
+key w
+key t
+number 4
+set_traditional 0
+next_page
+toggle_mode
+quote
+punct ,
+quote
+toggle_mode
+key u
+key k
+key f
+key k
+number 2
+backspace
+key i
+key t
+key t
+key j
+space
+toggle_traditional
+key y
+key i
+key u
+key t
+space
+key s
+key r
+key k
+key h
+space
+key c
+key i
+key s
+key h
+key i
+space
+set_common_chars_only 1
+key h
+key o
+key u
+key d
+key a
+key i
+space
+key n
+key y
+key f
+key t
+punct ;
+save_user_dict
+preview_word_code 濮禺掻蕳
+backspace
+space
+toggle_chinese_punct
+key f
+key p
+key t
+key c
+punct (
+take_beep
+key y
+key r
+key g
+key t
+key f
+space
+key g
+key v
+punct {
+key y
+key g
+key a
+space
+toggle_mode
+key a
+key a
+toggle_mode
+key w
+key y
+key g
+key q
+number 3
+key p
+key w
+key d
+key i
+space
+key x
+key s
+key h
+space
+key p
+key w
+key d
+key i
+key x
+key s
+key h
+space
+key b
+punct -
+set_code_hint 1
+key m
+key b
+key g
+key l
+space
+key i
+key i
+key g
+space
+backspace
+key E
+space
+key y
+key g
+key p
+key n
+next_page
+space
+key C
+punct .
+key w
+key d
+key r
+key v
+space
+save_user_dict

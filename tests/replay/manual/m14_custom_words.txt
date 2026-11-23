@@ -1,0 +1,49 @@
+# 自造词：预览编码、添加（成功/无法编码/已存在）、NULL/空串/字面量 -、删除、列表、作为候选
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+preview_word_code 晗戈
+preview_word_code 中国
+preview_word_code 中华人民共和国
+preview_word_code 晗
+preview_word_code 晗x
+preview_word_code -
+preview_word_code \e
+preview_word_code \-
+preview_word_code \s晗戈\s
+preview_word_code 晗\x00戈
+list_custom_words
+add_custom_word 晗戈
+add_custom_word 晗戈
+add_custom_word \s晗戈\t
+add_custom_word 中国
+add_custom_word 工
+add_custom_word 晗x
+add_custom_word -
+add_custom_word \e
+add_custom_word \-
+add_custom_word 晗晗晗
+add_custom_word 晗晗晗晗晗
+add_custom_word 戈戈
+list_custom_words
+key j
+key w
+get_candidate_hint 0
+get_candidate_hint 1
+key a
+key g
+space
+key j
+key w
+key a
+key g
+number 1
+remove_custom_word 晗戈 jwag
+remove_custom_word 晗戈 jwag
+remove_custom_word - jwag
+remove_custom_word 晗戈 -
+remove_custom_word 晗晗晗 xxxx
+list_custom_words
+add_user_word jwag 晗戈
+add_custom_word 晗戈
+list_custom_words
+save_user_dict

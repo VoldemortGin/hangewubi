@@ -1,0 +1,361 @@
+# 随机对拍脚本：profile=custom_words seed=110010
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+add_custom_word 丧晃顛稴
+add_custom_word 芚萛
+add_custom_word 学龄
+add_custom_word 罒瘤唭
+add_custom_word 癁啓侥頟
+add_custom_word 捓氫
+list_custom_words
+key t
+key g
+punct ~
+backspace
+get_candidate_hint 9
+key y
+key h
+key a
+space
+punct "
+key s
+key s
+key s
+key r
+space
+toggle_full_width
+number 3
+key d
+key n
+key j
+key f
+space
+take_beep
+key x
+key f
+key a
+key b
+semicolon
+key r
+key x
+key u
+key u
+space
+key r
+number 4
+get_traditional
+key m
+key f
+key q
+key w
+space
+key t
+key j
+key p
+key f
+space
+key x
+key x
+key l
+key d
+number 4
+semicolon
+enter
+load_user_dict tests/replay/fixtures/user_dict_legacy.json
+take_beep
+key g
+key t
+key f
+key q
+add_custom_word 庅葚汅閻
+key i
+key l
+key g
+key e
+space
+key x
+key i
+key n
+key s
+key h
+key u
+space
+key i
+key y
+key l
+key g
+semicolon
+key x
+key s
+key s
+key b
+number 5
+key c
+key y
+key g
+key g
+key r
+key n
+key w
+key y
+key s
+key a
+key u
+key i
+punct ,
+key c
+key y
+key g
+key g
+space
+key r
+key n
+key w
+key y
+key s
+key a
+key u
+key i
+key h
+key u
+key z
+key h
+key a
+key o
+key d
+key a
+key i
+key d
+key a
+key o
+space
+prev_page
+key f
+number 0
+number 0
+key x
+get_candidates
+key x
+key r
+key t
+key n
+key e
+number 1
+prev_page
+get_traditional
+key g
+key x
+key x
+key n
+space
+key t
+key a
+key n
+key x
+key i
+space
+key f
+key k
+key u
+key g
+number 9
+space
+take_beep
+key f
+key j
+key p
+key f
+number 8
+punct &
+take_beep
+key c
+key o
+key d
+key w
+space
+key h
+key u
+key a
+key a
+key y
+space
+key q
+key c
+key f
+key j
+key c
+next_page
+space
+escape
+key x
+key t
+key l
+key f
+take_beep
+has_pinyin
+has_pinyin
+key t
+key k
+key h
+key m
+space
+is_associating
+key a
+key w
+space
+key d
+preview_word_code \-
+remove_custom_word 学龄 iphw
+get_full_width
+key x
+key e
+key p
+key g
+key c
+space
+punct !
+key u
+key v
+key i
+key p
+key w
+key y
+punct _
+next_page
+key u
+key w
+key l
+key j
+semicolon
+punct [
+key g
+key x
+key q
+key c
+space
+key i
+key g
+key f
+key w
+semicolon
+key y
+punct %
+quote
+quote
+key d
+key u
+key g
+key t
+space
+space
+get_chinese_punct
+key g
+key c
+key y
+key t
+quote
+key z
+key x
+key i
+key a
+key n
+key f
+key u
+backspace
+get_buffer
+key d
+key w
+key m
+key p
+punct [
+key a
+key l
+key g
+key e
+space
+is_associating
+punct ?
+key x
+key a
+key k
+key f
+key n
+number 3
+take_beep
+key z
+key n
+key i
+key n
+key g
+key g
+key u
+punct _
+take_beep
+key j
+key m
+space
+number 3
+prev_page
+add_custom_word 狛朮輬鋢鉺
+get_buffer
+key i
+key p
+key w
+key d
+key s
+number 6
+space
+enter
+key D
+key x
+key b
+key z
+key a
+backspace
+key i
+punct :
+key n
+key i
+key r
+key k
+quote
+has_pinyin
+key w
+key s
+key g
+key v
+next_page
+prev_page
+key f
+key c
+key d
+key y
+number 9
+remove_custom_word 丧晃顛稴 fjft
+key p
+key t
+key t
+key g
+number 6
+get_candidate_hint 1
+is_associating
+quote
+get_full_width
+load_user_dict @saved
+number 5
+break_auto_phrase
+key w
+key a
+key f
+key w
+quote
+key o
+key u
+key e
+key j
+space
+get_mode
+preview_word_code 悲哉
+get_candidates
+save_user_dict

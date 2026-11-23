@@ -1,0 +1,361 @@
+# 随机对拍脚本：profile=association seed=90003
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+set_config 1 1 0 0 5 0
+set_association 1
+get_chinese_punct
+key e
+key m
+key l
+key d
+next_page
+space
+key m
+key q
+key c
+number 1
+set_code_hint 0
+key x
+key g
+key h
+key g
+space
+key q
+key o
+space
+key l
+key t
+key e
+key g
+quote
+key e
+key x
+space
+key s
+key w
+key w
+key d
+space
+key p
+key d
+key t
+space
+space
+key e
+key b
+key a
+key u
+space
+enter
+key o
+key d
+space
+key t
+key a
+key u
+key s
+space
+key b
+key a
+key n
+key g
+key n
+key i
+key f
+key e
+key n
+key l
+key a
+key n
+number 4
+key a
+key w
+key d
+key x
+space
+quote
+backspace
+set_traditional 1
+next_page
+semicolon
+key a
+space
+save_user_dict -
+key z
+key e
+key r
+key d
+key i
+semicolon
+key m
+key w
+key y
+key r
+key v
+semicolon
+key p
+key u
+key t
+key f
+number 3
+key y
+key y
+key v
+semicolon
+key s
+key d
+space
+escape
+number 1
+key p
+key c
+key i
+number 2
+key d
+key m
+key s
+key j
+key g
+number 3
+list_custom_words
+key c
+key h
+key a
+key o
+key y
+key e
+key n
+key i
+key z
+key i
+punct $
+key u
+key q
+key d
+key f
+number 4
+key q
+key g
+key c
+key n
+space
+init_pinyin data/wubi86.txt data/pinyin.txt
+is_associating
+key d
+key x
+key h
+key a
+semicolon
+get_full_width
+key b
+get_buffer
+list_custom_words
+key t
+key b
+space
+prev_page
+get_buffer
+key g
+key m
+semicolon
+key b
+key v
+key j
+key s
+space
+key n
+key m
+space
+number 7
+escape
+backspace
+key r
+key u
+key m
+key d
+key t
+key e
+key a
+key g
+space
+key m
+key g
+key k
+key u
+key h
+key b
+key u
+key l
+space
+key r
+key u
+key m
+key d
+key t
+key e
+key a
+key g
+key m
+key g
+key k
+key u
+space
+key h
+key b
+key u
+key l
+space
+break_auto_phrase
+backspace
+key a
+key y
+key x
+key a
+space
+key z
+key e
+key n
+key d
+key i
+key a
+key n
+space
+key f
+key d
+key r
+key d
+space
+key y
+key a
+space
+key a
+key f
+key u
+key w
+key b
+space
+key k
+key e
+space
+number 1
+number 7
+number 1
+key i
+key g
+space
+key z
+key z
+key z
+key n
+semicolon
+key a
+key p
+key m
+key y
+semicolon
+key l
+key g
+key o
+key p
+space
+prev_page
+key s
+key s
+key s
+space
+semicolon
+backspace
+quote
+key v
+key l
+number 1
+has_pinyin
+key t
+key r
+key r
+key y
+quote
+key w
+key b
+key y
+key g
+space
+key q
+key i
+key n
+key h
+key u
+key i
+quote
+key t
+key h
+punct <
+key l
+backspace
+key r
+key s
+key b
+key n
+space
+backspace
+key m
+key e
+space
+number 1
+prev_page
+quote
+key z
+key s
+key a
+key n
+key j
+key i
+key u
+punct .
+key r
+key c
+space
+next_page
+prev_page
+take_beep
+key f
+key j
+key m
+key t
+space
+key f
+key k
+key k
+key m
+number 3
+key n
+key y
+space
+key n
+key n
+key u
+key n
+space
+key a
+key w
+key s
+key y
+number 1
+set_config 0 1 3 255 10 1
+key g
+key x
+key k
+key l
+space
+toggle_mode
+quote
+key a
+punct ,
+toggle_mode
+key X
+escape
+key c
+key f
+key g
+next_page
+space

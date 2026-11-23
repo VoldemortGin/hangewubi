@@ -1,0 +1,337 @@
+# 随机对拍脚本：profile=default seed=10006
+# 由 scripts/gen_replay_scripts.py 生成，请勿手工编辑
+init_pinyin data/wubi86.txt data/pinyin.txt
+key y
+key y
+key y
+key l
+backspace
+key k
+key g
+key m
+key w
+punct :
+key m
+key q
+key y
+key f
+key i
+key h
+key k
+key h
+space
+key v
+key q
+key p
+quote
+next_page
+key z
+key s
+key h
+key e
+key k
+key e
+space
+key z
+key l
+key a
+key o
+key k
+key u
+semicolon
+punct a
+backspace
+backspace
+key q
+key a
+key j
+key d
+space
+key q
+key r
+key h
+key s
+key v
+next_page
+prev_page
+key B
+key 0
+key 1
+punct .
+key v
+key d
+space
+semicolon
+escape
+key I
+key c
+key x
+key b
+punct .
+key z
+key e
+key s
+key c
+space
+key w
+key x
+key r
+key n
+key b
+key u
+key j
+key i
+key d
+key o
+key n
+key g
+key o
+key u
+punct ^
+key i
+key f
+key w
+key w
+quote
+init_pinyin data/wubi86.txt data/pinyin.txt
+punct ]
+punct !
+key u
+key g
+key x
+key w
+number 1
+key m
+key b
+key l
+key u
+key c
+quote
+key l
+preview_word_code 賞卍
+backspace
+break_auto_phrase
+key y
+key u
+key e
+key g
+key a
+key o
+space
+key q
+key g
+key t
+key m
+space
+key s
+semicolon
+key w
+key u
+key m
+punct ,
+key y
+key o
+key u
+key q
+quote
+punct \\
+punct >
+key k
+key m
+key t
+key h
+space
+key B
+key x
+punct .
+toggle_chinese_punct
+add_custom_word 困惑
+key s
+key k
+key n
+next_page
+prev_page
+number 6
+key a
+key s
+key w
+key v
+key n
+space
+key f
+key g
+key t
+key q
+number 3
+key y
+key y
+space
+key d
+key a
+key n
+key a
+space
+semicolon
+key r
+key u
+semicolon
+key c
+key n
+key f
+key w
+number 6
+key a
+key k
+number 4
+punct \x80
+key b
+key y
+key f
+is_associating
+key r
+punct %
+is_associating
+key a
+key l
+key w
+key m
+semicolon
+get_candidate_hint 50
+key e
+key g
+space
+key q
+key u
+key s
+next_page
+number 2
+key w
+key d
+semicolon
+prev_page
+number 2
+key n
+key c
+space
+backspace
+toggle_mode
+key Q
+key a
+toggle_mode
+key h
+key m
+key p
+key f
+space
+key r
+escape
+key j
+punct :
+get_candidate_hint 9
+key r
+key g
+key y
+space
+key l
+key c
+number 8
+key m
+key y
+key w
+number 4
+key w
+key f
+key y
+key g
+space
+get_candidate_hint 0
+key l
+key g
+key l
+key i
+space
+key h
+key w
+key g
+key c
+number 8
+key l
+key k
+space
+key z
+key n
+key u
+key e
+number 7
+key a
+key f
+key r
+punct {
+key q
+key v
+key f
+key d
+semicolon
+key g
+key f
+key r
+key t
+space
+key Z
+key z
+key 9
+backspace
+punct :
+key t
+key f
+key t
+key d
+space
+key a
+key v
+key p
+key u
+quote
+key g
+key g
+key r
+key m
+space
+key e
+key p
+key r
+next_page
+number 2
+get_full_width
+toggle_mode
+enter
+toggle_mode
+key n
+key b
+key y
+key y
+space
+get_mode
+key f
+key z
+key c
+key z
+space
+next_page
+key k
+key m
+key e
+key g
+key d
+key w
+key g
+key x
+key w
+space
+key c
+key h
+key a
+key l
+key i
+semicolon
+save_user_dict
