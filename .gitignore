@@ -17,6 +17,16 @@ platform/android/app/build/
 platform/android/app/.cxx/
 platform/android/local.properties
 
+# Cloudflare Wrangler 本地缓存
+.wrangler/
+
+# 签名 / 证书 / 密钥（补充）
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.pem
+
 # Android 构建产物（可能是指向外部缓存的符号链接，故不加尾部 /）
 platform/android/.gradle
 platform/android/app/build

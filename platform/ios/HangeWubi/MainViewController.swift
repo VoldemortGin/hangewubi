@@ -8,8 +8,13 @@ class MainViewController: UIViewController {
         title = "晗戈五笔"
         view.backgroundColor = .systemGroupedBackground
 
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.keyboardDismissMode = .interactive
         view.addSubview(scrollView)
 
         let contentView = UIView()
@@ -20,7 +25,7 @@ class MainViewController: UIViewController {
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
 
             contentView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             contentView.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
@@ -100,6 +105,20 @@ class MainViewController: UIViewController {
         settingsButton.addTarget(self, action: #selector(openIMESettings), for: .touchUpInside)
         contentView.addSubview(settingsButton)
 
+        // 试打输入框
+        let testField = UITextField()
+        testField.placeholder = "在这里试打，长按地球键切换到晗戈五笔"
+        testField.font = UIFont.systemFont(ofSize: 16)
+        testField.backgroundColor = .secondarySystemGroupedBackground
+        testField.layer.cornerRadius = 12
+        testField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 1))
+        testField.leftViewMode = .always
+        testField.clearButtonMode = .whileEditing
+        testField.returnKeyType = .done
+        testField.delegate = self
+        testField.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(testField)
+
         let descLabel = UILabel()
         descLabel.text = "晗戈五笔是一款开源的五笔输入法，基于 86 版五笔编码，支持自动上屏、候选词选择等功能。所有数据均在本地处理，不需要网络权限。"
         descLabel.font = UIFont.systemFont(ofSize: 14)
@@ -142,11 +161,20 @@ class MainViewController: UIViewController {
             settingsButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             settingsButton.heightAnchor.constraint(equalToConstant: 50),
 
-            descLabel.topAnchor.constraint(equalTo: settingsButton.bottomAnchor, constant: 32),
+            testField.topAnchor.constraint(equalTo: settingsButton.bottomAnchor, constant: 24),
+            testField.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            testField.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            testField.heightAnchor.constraint(equalToConstant: 50),
+
+            descLabel.topAnchor.constraint(equalTo: testField.bottomAnchor, constant: 32),
             descLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 32),
             descLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -32),
             descLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -40),
         ])
+    }
+
+    @objc private func dismissKeyboard() {
+        view.endEditing(true)
     }
 
     private func makeCardView() -> UIView {
@@ -166,5 +194,11 @@ class MainViewController: UIViewController {
     @objc private func openIMESettings() {
         let settingsVC = SettingsViewController()
         navigationController?.pushViewController(settingsVC, animated: true)
+    }
+}
+
+extension MainViewController: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
     }
 }

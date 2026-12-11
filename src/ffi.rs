@@ -13,7 +13,7 @@
 
 use crate::config::Config;
 use crate::dict::DictEngine;
-use crate::engine::{EngineAction, InputEngine, InputMode};
+use crate::engine::{AddWordError, EngineAction, InputEngine, InputMode};
 use crate::user_dict::UserDict;
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
@@ -58,6 +58,11 @@ pub struct FfiCandidateList {
 }
 
 static ENGINE: Mutex<Option<InputEngine>> = Mutex::new(None);
+
+/// 当前引擎的初始化参数（码表路径、拼音词典路径）及其返回的词条数，
+/// 用于让相同参数的重复初始化幂等。
+type InitKey = (PathBuf, Option<PathBuf>, i64);
+static INIT_KEY: Mutex<Option<InitKey>> = Mutex::new(None);
 
 impl FfiResult {
     /// 未处理结果（用于引擎未初始化等降级场景）
@@ -169,6 +174,23 @@ pub unsafe extern "C" fn ffi_init_with_pinyin(
                 let c_str = unsafe { CStr::from_ptr(dict_path) };
                 PathBuf::from(c_str.to_string_lossy().as_ref())
             };
+            let pinyin_path = if pinyin_dict_path.is_null() {
+                None
+            } else {
+                let c_str = unsafe { CStr::from_ptr(pinyin_dict_path) };
+                Some(PathBuf::from(c_str.to_string_lossy().as_ref()))
+            };
+
+            // 持锁贯穿整个初始化，串行化并发 init；参数相同且引擎已在则直接复用，
+            // 不重建引擎、不丢内存中的用户词典与学习结果。
+            let mut init_key = INIT_KEY.lock().unwrap_or_else(|p| p.into_inner());
+            if let Some((p, py, count)) = init_key.as_ref()
+                && *p == path
+                && *py == pinyin_path
+                && ENGINE.lock().unwrap_or_else(|p| p.into_inner()).is_some()
+            {
+                return *count;
+            }
 
             let mut dict = DictEngine::new();
             let count = match dict.load_from_file(&path) {
@@ -181,21 +203,26 @@ pub unsafe extern "C" fn ffi_init_with_pinyin(
             let mut new_engine = InputEngine::new(dict, user_dict, config);
 
             // 加载拼音词典（如果提供了路径）
-            if !pinyin_dict_path.is_null() {
-                let pinyin_path = unsafe { CStr::from_ptr(pinyin_dict_path) };
-                let pinyin_path = PathBuf::from(pinyin_path.to_string_lossy().as_ref());
+            if let Some(pinyin_path) = &pinyin_path {
                 let mut pinyin_dict = DictEngine::new();
-                if pinyin_dict.load_from_file(&pinyin_path).is_ok() {
+                if pinyin_dict.load_from_file(pinyin_path).is_ok() {
                     new_engine.set_pinyin_dict(pinyin_dict);
                     new_engine.set_config(true, true, 0, 0, 5, true); // 默认启用拼音混输
                 }
             }
 
             *ENGINE.lock().unwrap_or_else(|p| p.into_inner()) = Some(new_engine);
+            *init_key = Some((path, pinyin_path, count as i64));
 
             count as i64
         },
     )
+}
+
+/// 拼音词典是否已加载（未初始化或初始化时无拼音文件均为 false）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_has_pinyin() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.has_pinyin()))
 }
 
 /// 处理字母按键
@@ -330,6 +357,71 @@ pub extern "C" fn ffi_toggle_mode() {
     );
 }
 
+/// 切换中/英文标点，返回新状态（true=中文标点，默认）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_toggle_chinese_punct() -> bool {
+    ffi_guard(|| true, || with_engine(true, |e| e.toggle_chinese_punct()))
+}
+
+/// 查询当前是否中文标点（true=中文标点）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_get_chinese_punct() -> bool {
+    ffi_guard(|| true, || with_engine(true, |e| e.chinese_punct()))
+}
+
+/// 设置中/英文标点（true=中文标点）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_chinese_punct(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_chinese_punct(enabled));
+        },
+    );
+}
+
+/// 切换全角/半角，返回新状态（true=全角，默认半角）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_toggle_full_width() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.toggle_full_width()))
+}
+
+/// 查询当前是否全角（true=全角）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_get_full_width() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.full_width()))
+}
+
+/// 切换繁体输出，返回新状态（true=繁体，默认简体）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_toggle_traditional() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.toggle_traditional()))
+}
+
+/// 设置繁体输出（true=繁体）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_traditional(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_traditional(enabled));
+        },
+    );
+}
+
+/// 查询当前是否繁体输出（true=繁体）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_get_traditional() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.traditional()))
+}
+
+/// 取走并清除「最近一次按键因空码被拒绝且需提示音」标志
+/// 返回 true 表示宿主应发出提示音；调用后标志复位
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_take_beep() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.take_beep()))
+}
+
 /// 获取当前输入模式
 /// 0=中文, 1=英文, 2=临时英文
 #[unsafe(no_mangle)]
@@ -377,7 +469,9 @@ pub extern "C" fn ffi_get_candidates() -> FfiCandidateList {
             let mut ffi_candidates: Vec<FfiCandidate> = candidates
                 .iter()
                 .map(|c| FfiCandidate {
-                    text: CString::new(c.text.as_str()).unwrap_or_default().into_raw(),
+                    text: CString::new(e.output_text(&c.text))
+                        .unwrap_or_default()
+                        .into_raw(),
                     code: CString::new(c.code.as_str()).unwrap_or_default().into_raw(),
                     is_user: c.is_user,
                 })
@@ -391,6 +485,158 @@ pub extern "C" fn ffi_get_candidates() -> FfiCandidateList {
                 count,
             }
         })
+    })
+}
+
+/// 获取当前页第 index 个候选（与 ffi_get_candidates 同序，从 0 起）的编码提示
+/// 即完整编码去掉已输入前缀后的剩余编码；z 通配候选为其完整编码。
+/// 无提示（精确匹配）、序号越界或引擎未初始化时返回 NULL。
+/// 返回的字符串需要调用 ffi_free_string 释放
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_get_candidate_hint(index: usize) -> *mut c_char {
+    ffi_guard(std::ptr::null_mut, || {
+        with_engine(std::ptr::null_mut(), |e| {
+            match e.candidates().get(index).map(|c| c.hint.as_str()) {
+                Some(hint) if !hint.is_empty() => CString::new(hint).unwrap_or_default().into_raw(),
+                _ => std::ptr::null_mut(),
+            }
+        })
+    })
+}
+
+/// 设置逐码提示开关：true=显示前缀匹配补充候选并带编码提示（默认）；false=只显示精确匹配
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_code_hint(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_code_hint(enabled));
+        },
+    );
+}
+
+/// 设置「仅常用字」开关：true=过滤含 GB2312 之外汉字的候选；false=显示全部（默认）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_common_chars_only(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_common_chars_only(enabled));
+        },
+    );
+}
+
+/// 设置「自动造词」开关：true=连续逐字上屏的码表外 2–4 字词组出现第 2 次时自动入库为自造词；false=关闭（默认）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_auto_phrase(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_auto_phrase(enabled));
+        },
+    );
+}
+
+/// 设置「词语联想」开关：true=五笔上屏汉字后候选列出以其开头的更长词的后续部分；false=关闭（默认）
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_set_association(enabled: bool) {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.set_association(enabled));
+        },
+    );
+}
+
+/// 查询当前是否处于词语联想态（编码缓冲为空，但 ffi_get_candidates 返回联想候选）。
+/// 联想关闭或引擎未初始化时恒为 false
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_is_associating() -> bool {
+    ffi_guard(|| false, || with_engine(false, |e| e.is_associating()))
+}
+
+/// 通知引擎「发生了引擎看不到的打断」（如无编码时直通给应用的方向键 / 快捷键 / Tab），
+/// 清空自动造词的连续上屏序列。未开启自动造词时调用无副作用
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_break_auto_phrase() {
+    ffi_guard(
+        || (),
+        || {
+            with_engine((), |e| e.break_phrase_seq());
+        },
+    );
+}
+
+/// 预览某词按五笔 86 词组规则自动计算的编码（供界面显示）
+/// word: UTF-8 词文本。无法编码（含非汉字 / 有字查不到编码）、word 为 NULL 或引擎未初始化时返回 NULL。
+/// 返回的字符串需要调用 ffi_free_string 释放
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ffi_preview_word_code(word: *const c_char) -> *mut c_char {
+    ffi_guard(std::ptr::null_mut, || {
+        if word.is_null() {
+            return std::ptr::null_mut();
+        }
+        let word = unsafe { CStr::from_ptr(word) }.to_string_lossy();
+        with_engine(None, |e| e.preview_word_code(word.trim()))
+            .map(|code| CString::new(code).unwrap_or_default().into_raw())
+            .unwrap_or(std::ptr::null_mut())
+    })
+}
+
+/// 按词自动计算编码并添加为用户自造词
+/// word: UTF-8 词文本（首尾空白忽略）
+/// 返回：0=成功；1=无法编码（含非汉字 / 有字查不到编码）；2=已存在（码表已有该词或已有同码同词自造词）；
+/// -1=word 为 NULL、引擎未初始化或内部错误
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ffi_add_custom_word(word: *const c_char) -> i32 {
+    ffi_guard(
+        || -1,
+        || {
+            if word.is_null() {
+                return -1;
+            }
+            let word = unsafe { CStr::from_ptr(word) }.to_string_lossy();
+            with_engine(-1, |e| match e.add_custom_word(word.trim()) {
+                Ok(_) => 0,
+                Err(AddWordError::Unencodable) => 1,
+                Err(AddWordError::Exists) => 2,
+            })
+        },
+    )
+}
+
+/// 删除一条用户自造词（按词 + 编码；词频学习条目不受影响）
+/// 删除成功返回 true；未找到、参数为 NULL 或引擎未初始化返回 false
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ffi_remove_custom_word(word: *const c_char, code: *const c_char) -> bool {
+    ffi_guard(
+        || false,
+        || {
+            if word.is_null() || code.is_null() {
+                return false;
+            }
+            let word = unsafe { CStr::from_ptr(word) }.to_string_lossy();
+            let code = unsafe { CStr::from_ptr(code) }.to_string_lossy();
+            with_engine(false, |e| e.remove_custom_word(&word, &code))
+        },
+    )
+}
+
+/// 列出全部用户自造词，按编码排序，以 JSON 数组字符串返回：
+/// `[{"text":"晗戈","code":"jfag"}, ...]`（无自造词时为 `[]`）
+/// 引擎未初始化时返回 NULL。返回的字符串需要调用 ffi_free_string 释放
+#[unsafe(no_mangle)]
+pub extern "C" fn ffi_list_custom_words() -> *mut c_char {
+    ffi_guard(std::ptr::null_mut, || {
+        let Some(words) = with_engine(None, |e| Some(e.custom_words())) else {
+            return std::ptr::null_mut();
+        };
+        let list: Vec<serde_json::Value> = words
+            .into_iter()
+            .map(|(text, code)| serde_json::json!({ "text": text, "code": code }))
+            .collect();
+        let json = serde_json::to_string(&list).unwrap_or_else(|_| "[]".to_string());
+        CString::new(json).unwrap_or_default().into_raw()
     })
 }
 
@@ -542,10 +788,60 @@ mod tests {
 
     fn clear_engine() {
         *ENGINE.lock().unwrap_or_else(|p| p.into_inner()) = None;
+        *INIT_KEY.lock().unwrap_or_else(|p| p.into_inner()) = None;
     }
 
     fn buffer_is_empty() -> bool {
         with_engine(true, |e| e.buffer().is_empty())
+    }
+
+    #[test]
+    fn set_chinese_punct_roundtrip() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+        install_test_engine();
+        assert!(ffi_get_chinese_punct(), "默认中文标点");
+        ffi_set_chinese_punct(false);
+        assert!(!ffi_get_chinese_punct());
+        ffi_set_chinese_punct(true);
+        assert!(ffi_get_chinese_punct());
+        clear_engine();
+    }
+
+    // 拼音文件缺失（纯五笔版）时初始化仍成功、无拼音、z 走万能键；带拼音文件则 has_pinyin 为 true。
+    #[test]
+    fn has_pinyin_follows_pinyin_file_presence() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+        clear_engine();
+        assert!(!ffi_has_pinyin(), "未初始化应为 false");
+
+        let dir = tempfile::tempdir().unwrap();
+        let wubi = dir.path().join("wubi.txt");
+        std::fs::write(&wubi, "a\t工\t9999\nzb\t子\t5000\n").unwrap();
+        let pinyin = dir.path().join("pinyin.txt");
+        std::fs::write(&pinyin, "zhao\t找\t9000\n").unwrap();
+        let w = CString::new(wubi.to_str().unwrap()).unwrap();
+        let missing = CString::new(dir.path().join("none.txt").to_str().unwrap()).unwrap();
+        let p = CString::new(pinyin.to_str().unwrap()).unwrap();
+
+        // 拼音路径指向不存在的文件：静默降级
+        assert_eq!(
+            unsafe { ffi_init_with_pinyin(w.as_ptr(), missing.as_ptr()) },
+            2
+        );
+        assert!(!ffi_has_pinyin());
+        ffi_handle_key(b'z' as c_char);
+        ffi_handle_key(b'b' as c_char);
+        let list = ffi_get_candidates();
+        let first = unsafe { CStr::from_ptr((*list.candidates).text) }
+            .to_string_lossy()
+            .into_owned();
+        ffi_free_candidate_list(list);
+        assert_eq!(first, "子", "无拼音时 z 为万能键");
+
+        clear_engine();
+        assert_eq!(unsafe { ffi_init_with_pinyin(w.as_ptr(), p.as_ptr()) }, 2);
+        assert!(ffi_has_pinyin());
+        clear_engine();
     }
 
     // ffi_guard 直接单元测试：正常闭包透传、panic 闭包返回默认值。
@@ -590,6 +886,119 @@ mod tests {
         assert!(!buffer_is_empty());
         let mode = ffi_get_mode();
         assert_eq!(mode, 0); // 重置回中文模式
+
+        clear_engine();
+    }
+
+    // 重复初始化（参数相同）幂等：不重建引擎、不丢内存中的用户词典。
+    #[test]
+    fn repeated_init_with_same_paths_keeps_engine_state() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+        clear_engine();
+        let dir = tempfile::tempdir().unwrap();
+        let dict_path = dir.path().join("wubi.txt");
+        std::fs::write(&dict_path, "a\t工\t9999\nab\t节\t4000\n").unwrap();
+        let c_path = CString::new(dict_path.to_string_lossy().as_ref()).unwrap();
+
+        let first = unsafe { ffi_init(c_path.as_ptr()) };
+        assert_eq!(first, 2);
+        let code = CString::new("xy").unwrap();
+        let text = CString::new("自造").unwrap();
+        unsafe { ffi_add_user_word(code.as_ptr(), text.as_ptr()) };
+        assert_eq!(with_engine(0, |e| e.user_dict().entry_count()), 1);
+
+        // 再次以相同参数初始化：返回相同词条数，用户词仍在
+        let second = unsafe { ffi_init(c_path.as_ptr()) };
+        assert_eq!(second, first);
+        assert_eq!(with_engine(0, |e| e.user_dict().entry_count()), 1);
+
+        clear_engine();
+    }
+
+    fn take_string(p: *mut c_char) -> Option<String> {
+        if p.is_null() {
+            return None;
+        }
+        let s = unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned();
+        unsafe { ffi_free_string(p) };
+        Some(s)
+    }
+
+    #[test]
+    fn association_ffi_roundtrip() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+        clear_engine();
+        assert!(!ffi_is_associating());
+        ffi_set_association(true);
+
+        let mut dict = DictEngine::new();
+        dict.load_from_str("a\t中\t9\naa\t中国\t8\n");
+        let engine = InputEngine::new(dict, UserDict::new(), Config::default());
+        *ENGINE.lock().unwrap_or_else(|p| p.into_inner()) = Some(engine);
+
+        // 默认关：上屏后不进入联想
+        let _ = ffi_handle_key(b'a' as c_char);
+        let r = ffi_handle_space();
+        assert!(matches!(r.action, FfiAction::Commit));
+        unsafe { ffi_free_string(r.text) };
+        assert!(!ffi_is_associating());
+
+        ffi_set_association(true);
+        let _ = ffi_handle_key(b'a' as c_char);
+        let r = ffi_handle_space();
+        unsafe { ffi_free_string(r.text) };
+        assert!(ffi_is_associating());
+        assert!(buffer_is_empty());
+        let list = ffi_get_candidates();
+        assert_eq!(list.count, 1);
+        let c = unsafe { &*list.candidates };
+        assert_eq!(unsafe { CStr::from_ptr(c.text) }.to_str().unwrap(), "国");
+        assert_eq!(unsafe { CStr::from_ptr(c.code) }.to_str().unwrap(), "");
+        ffi_free_candidate_list(list);
+        assert!(ffi_get_candidate_hint(0).is_null());
+        assert!(matches!(ffi_handle_escape().action, FfiAction::Reset));
+        assert!(!ffi_is_associating());
+
+        clear_engine();
+    }
+
+    #[test]
+    fn custom_word_ffi_roundtrip() {
+        let _g = TEST_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+        clear_engine();
+        let w = CString::new("晗戈").unwrap();
+        // 引擎未初始化：安全默认值
+        assert_eq!(unsafe { ffi_add_custom_word(w.as_ptr()) }, -1);
+        assert!(take_string(ffi_list_custom_words()).is_none());
+        assert_eq!(unsafe { ffi_add_custom_word(std::ptr::null()) }, -1);
+
+        let mut dict = DictEngine::new();
+        dict.load_from_str("jfwk\t晗\t1\nagnt\t戈\t1\na\t工\t1\naaaa\t工\t1\n");
+        let engine = InputEngine::new(dict, UserDict::new(), Config::default());
+        *ENGINE.lock().unwrap_or_else(|p| p.into_inner()) = Some(engine);
+
+        assert_eq!(
+            take_string(unsafe { ffi_preview_word_code(w.as_ptr()) }).as_deref(),
+            Some("jfag")
+        );
+        let bad = CString::new("晗x").unwrap();
+        assert!(take_string(unsafe { ffi_preview_word_code(bad.as_ptr()) }).is_none());
+        assert_eq!(take_string(ffi_list_custom_words()).as_deref(), Some("[]"));
+
+        assert_eq!(unsafe { ffi_add_custom_word(w.as_ptr()) }, 0);
+        assert_eq!(unsafe { ffi_add_custom_word(w.as_ptr()) }, 2);
+        assert_eq!(unsafe { ffi_add_custom_word(bad.as_ptr()) }, 1);
+        let single = CString::new("工").unwrap();
+        assert_eq!(unsafe { ffi_add_custom_word(single.as_ptr()) }, 2);
+
+        let json = take_string(ffi_list_custom_words()).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&json).unwrap();
+        assert_eq!(v, serde_json::json!([{ "text": "晗戈", "code": "jfag" }]));
+
+        let code = CString::new("jfag").unwrap();
+        assert!(unsafe { ffi_remove_custom_word(w.as_ptr(), code.as_ptr()) });
+        assert!(!unsafe { ffi_remove_custom_word(w.as_ptr(), code.as_ptr()) });
+        assert_eq!(take_string(ffi_list_custom_words()).as_deref(), Some("[]"));
 
         clear_engine();
     }

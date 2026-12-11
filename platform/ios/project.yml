@@ -22,6 +22,8 @@ targets:
       - path: HangeWubi
       - path: HangeWubi/PrivacyInfo.xcprivacy
         buildPhase: resources
+      - path: ../../THIRD_PARTY_NOTICES.md
+        buildPhase: resources
     info:
       path: HangeWubi/Info.plist
       properties:

@@ -13,6 +13,7 @@
 		2B06FF9AACE2A2124E12EFF8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5DCA93B4954C565640574338 /* Assets.xcassets */; };
 		37688FAE3A58F3E1229B6402 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AE81E9FE2CDDFDAC7253407 /* PrivacyInfo.xcprivacy */; };
 		3E6E3E54B059DC92B647B043 /* CandidateBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F26919AB1921C989A86824C /* CandidateBarView.swift */; };
+		43614AC546ACE175684ED839 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = D87879CCFF82D6AD8990A59E /* THIRD_PARTY_NOTICES.md */; };
 		4AFE072698D56EEEB9396CAB /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE39627AEB85BF8F4933BA26 /* KeyboardView.swift */; };
 		65753CCEEC60BCD572DB78CF /* wubi86.txt in Resources */ = {isa = PBXBuildFile; fileRef = 315C792D33464184088CF859 /* wubi86.txt */; };
 		67170E25F1FBE936537B770C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12362675FA3273DC8D726B48 /* SceneDelegate.swift */; };
@@ -67,6 +68,7 @@
 		AF5825A1A6EB37810669AFC8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		C51A7A2F75280378AAB22BE4 /* HangeWubi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HangeWubi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE8F0CD235CC0065605DF461 /* BridgingHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BridgingHeader.h; sourceTree = "<group>"; };
+		D87879CCFF82D6AD8990A59E /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
 		DA4B5957F17A2A3A39DF8845 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		E05DED22F9AB59CEA474BD85 /* HangeWubi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HangeWubi.entitlements; sourceTree = "<group>"; };
 		FE39627AEB85BF8F4933BA26 /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
@@ -88,6 +90,15 @@
 			path = HangeWubi;
 			sourceTree = "<group>";
 		};
+		54DB38ED90E8F605364BD645 /* 函戈五笔 */ = {
+			isa = PBXGroup;
+			children = (
+				D87879CCFF82D6AD8990A59E /* THIRD_PARTY_NOTICES.md */,
+			);
+			name = "函戈五笔";
+			path = ../..;
+			sourceTree = "<group>";
+		};
 		6F84E48A441D821B54A8B944 /* data */ = {
 			isa = PBXGroup;
 			children = (
@@ -102,6 +113,7 @@
 		B5263ABEDF87FBD0A9642E9B = {
 			isa = PBXGroup;
 			children = (
+				54DB38ED90E8F605364BD645 /* 函戈五笔 */,
 				6F84E48A441D821B54A8B944 /* data */,
 				1334E4D59825D820A0DFF78A /* HangeWubi */,
 				ED46A638177308DD46984A8D /* HangeWubiKeyboard */,
@@ -231,6 +243,7 @@
 			files = (
 				2B06FF9AACE2A2124E12EFF8 /* Assets.xcassets in Resources */,
 				37688FAE3A58F3E1229B6402 /* PrivacyInfo.xcprivacy in Resources */,
+				43614AC546ACE175684ED839 /* THIRD_PARTY_NOTICES.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
