@@ -117,6 +117,8 @@ pub struct InputEngine {
     punctuation: PunctuationConverter,
     /// 临时英文缓冲区（分号引导模式使用）
     temp_english_buffer: String,
+    /// 当前临时英文是否由空码自动转入（退格回到有码前缀时据此回到五笔）
+    empty_code_english: bool,
     /// 当前页码（从 0 开始）
     current_page: usize,
     /// 紧挨着的上一个按键是否为直接上屏的数字（无编码时的数字键）；
@@ -150,6 +152,7 @@ impl InputEngine {
             mode: InputMode::Chinese,
             punctuation: PunctuationConverter::new(),
             temp_english_buffer: String::new(),
+            empty_code_english: false,
             current_page: 0,
             after_digit: false,
             beep_pending: false,
@@ -375,6 +378,7 @@ impl InputEngine {
                 // 转临时英文：整个缓冲（含新字母）转为临时英文缓冲，空格/回车作为英文上屏
                 self.break_phrase_seq();
                 self.mode = InputMode::TempEnglish;
+                self.empty_code_english = true;
                 self.temp_english_buffer = std::mem::take(&mut self.buffer);
                 self.buffer = self.temp_english_buffer.clone();
                 return EngineAction::UpdateCandidates;
@@ -493,6 +497,16 @@ impl InputEngine {
                 return EngineAction::Reset;
             }
             self.buffer = self.temp_english_buffer.clone();
+            // 空码自动转入的临时英文：退格回到有码前缀时回到五笔并恢复候选
+            if self.empty_code_english
+                && self.buffer.bytes().all(|b| b.is_ascii_lowercase())
+                && self.code_exists()
+            {
+                self.mode = InputMode::Chinese;
+                self.temp_english_buffer.clear();
+                self.empty_code_english = false;
+                self.update_candidates();
+            }
             return EngineAction::UpdateCandidates;
         }
 
@@ -763,6 +777,7 @@ impl InputEngine {
         self.buffer.clear();
         self.candidates.clear();
         self.temp_english_buffer.clear();
+        self.empty_code_english = false;
         self.current_page = 0;
         self.assoc_text = None;
     }
@@ -1865,6 +1880,118 @@ e\t鹅\t9000
         engine.handle_key('h');
         assert_eq!(engine.mode(), InputMode::Chinese);
         assert_eq!(engine.buffer(), "h");
+    }
+
+    fn real_dict_engine() -> InputEngine {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("data/wubi86.txt");
+        let mut dict = DictEngine::new();
+        dict.load_from_file(&path).unwrap();
+        let config = Config {
+            candidate_count: 5,
+            auto_commit_on_unique_four: true,
+            wildcard_z_enabled: true,
+            ..Config::default()
+        };
+        InputEngine::new(dict, UserDict::new(), config)
+    }
+
+    /// 全新会话下敲 keys 后的候选（文本 + 编码）
+    fn fresh_candidates(keys: &str) -> Vec<(String, String)> {
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, keys);
+        engine
+            .candidates()
+            .iter()
+            .map(|c| (c.text.clone(), c.code.clone()))
+            .collect()
+    }
+
+    fn assert_same_as_fresh(engine: &InputEngine, keys: &str) {
+        assert_eq!(engine.mode(), InputMode::Chinese);
+        assert_eq!(engine.buffer(), keys);
+        let got: Vec<(String, String)> = engine
+            .candidates()
+            .iter()
+            .map(|c| (c.text.clone(), c.code.clone()))
+            .collect();
+        assert!(!got.is_empty(), "{keys} 应有候选");
+        assert_eq!(got, fresh_candidates(keys), "{keys} 候选应与全新会话一致");
+    }
+
+    #[test]
+    fn test_empty_code_backspace_restores_wubi_candidates() {
+        // 真实码表：ab 有候选（节…），abb 空码转临时英文；退格回到 ab 须回中文并恢复候选
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, "abb");
+        assert_eq!(engine.mode(), InputMode::TempEnglish);
+        assert_eq!(engine.handle_backspace(), EngineAction::UpdateCandidates);
+        assert_same_as_fresh(&engine, "ab");
+        // 恢复后继续敲码照常出字
+        engine.handle_key('c');
+        assert_same_as_fresh(&engine, "abc");
+        assert_eq!(engine.handle_space(), fresh_space("abc"));
+
+        // 第四码空码（aaa 有候选，aaab 无）：退格回 aaa
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, "aaab");
+        assert_eq!(engine.mode(), InputMode::TempEnglish);
+        engine.handle_backspace();
+        assert_same_as_fresh(&engine, "aaa");
+
+        // 空码后继续敲了多个字母：逐个退格，回到有码前缀时恢复
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, "abbxyq");
+        for _ in 0..3 {
+            engine.handle_backspace();
+            assert_eq!(engine.mode(), InputMode::TempEnglish);
+        }
+        assert_eq!(engine.buffer(), "abb");
+        engine.handle_backspace();
+        assert_same_as_fresh(&engine, "ab");
+    }
+
+    fn fresh_space(keys: &str) -> EngineAction {
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, keys);
+        engine.handle_space()
+    }
+
+    #[test]
+    fn test_empty_code_backspace_to_empty_then_new_code() {
+        // 空码 -> 退格删光（含对空缓冲多退几次）-> 再敲有效编码，候选与全新会话一致
+        for bad in ["abb", "aaab", "abbx", "gbcxyz"] {
+            for extra in [0, 3] {
+                let mut engine = real_dict_engine();
+                type_keys(&mut engine, bad);
+                for _ in 0..bad.len() + extra {
+                    engine.handle_backspace();
+                }
+                assert!(engine.buffer().is_empty());
+                assert_eq!(engine.mode(), InputMode::Chinese);
+                type_keys(&mut engine, "ab");
+                assert_same_as_fresh(&engine, "ab");
+            }
+        }
+        // 第五码顶字后跟空码再退格
+        let mut engine = real_dict_engine();
+        type_keys(&mut engine, "gggg");
+        let committed = engine.handle_key('a');
+        assert!(matches!(committed, EngineAction::Commit(_)));
+        type_keys(&mut engine, "bb");
+        engine.handle_backspace();
+        assert_same_as_fresh(&engine, "ab");
+    }
+
+    #[test]
+    fn test_semicolon_temp_english_backspace_stays_english() {
+        // 分号主动引导的临时英文：退格到有码前缀也保持英文（只有空码自动转入的才回五笔）
+        let mut engine = real_dict_engine();
+        engine.handle_semicolon();
+        type_keys(&mut engine, "abb");
+        engine.handle_backspace();
+        assert_eq!(engine.mode(), InputMode::TempEnglish);
+        assert_eq!(engine.buffer(), "ab");
+        assert!(engine.candidates().is_empty());
     }
 
     #[test]
