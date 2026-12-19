@@ -36,3 +36,7 @@ platform/android/local.properties
 /go/cmd/replay/replay
 /tests/abi/*
 !/tests/abi/*.c
+
+# Android 构建产物（可能是指向外部缓存的符号链接，故不加尾部 /）
+platform/android/.gradle
+platform/android/app/build

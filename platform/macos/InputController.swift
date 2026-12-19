@@ -1558,10 +1558,15 @@ class InputController: IMKInputController {
             return true
         }
 
+        // 纯 Ctrl+H/B/F 按 Emacs 键位等同 Backspace/←/→，复用下方对应物理键的处理；
+        // 物理键放行时放行的仍是原始 Ctrl 事件（应用自行按 Emacs 键位处理）。
+        let navKeyCode: UInt16 = pureModifiers == .control ? ([4: 51, 11: 123, 3: 124][keyCode] ?? keyCode) : keyCode
+        let isEmacsNav = navKeyCode != keyCode
+
         // 有修饰键的按键不作为编码输入处理。
-        // Cmd/Ctrl 属应用快捷键：若组合串在途，先丢弃编码与预编辑再放行，
+        // 其余 Cmd/Ctrl 属应用快捷键：若组合串在途，先丢弃编码与预编辑再放行，
         // 避免快捷键后继续打字接在旧码后面。
-        if modifiers.contains(.command) || modifiers.contains(.control) {
+        if !isEmacsNav && (modifiers.contains(.command) || modifiers.contains(.control)) {
             let bufPtr = ffi_get_buffer()
             let buf = bufPtr.flatMap { String(cString: $0) } ?? ""
             if let ptr = bufPtr { ffi_free_string(ptr) }
@@ -1593,9 +1598,9 @@ class InputController: IMKInputController {
         // Backspace must be checked BEFORE character-based switch,
         // because backspace produces \u{7F} (DEL) which is non-empty
         // and would fall through to the default branch otherwise.
-        if keyCode == 51 {
+        if navKeyCode == 51 {
             result = ffi_handle_backspace()
-        } else if let handled = handleNavigationKey(keyCode: keyCode, client: client) {
+        } else if let handled = handleNavigationKey(keyCode: navKeyCode, client: client) {
             return handled
         } else if let ch = chars.first {
             switch ch {
