@@ -490,6 +490,115 @@ func TestEmptyCodeSkippedWithPinyinMixed(t *testing.T) {
 	assertEq(t, e.Buffer(), "h")
 }
 
+func realDictEngine(t *testing.T) *InputEngine {
+	t.Helper()
+	cfg := DefaultConfig()
+	cfg.CandidateCount = 5
+	cfg.AutoCommitOnUniqueFour = true
+	cfg.WildcardZEnabled = true
+	return NewInputEngine(loadRealDict(t), NewUserDict(), cfg)
+}
+
+// candPairs 当前候选（文本 + 编码）
+func candPairs(e *InputEngine) [][2]string {
+	out := [][2]string{}
+	for _, c := range e.Candidates() {
+		out = append(out, [2]string{c.Text, c.Code})
+	}
+	return out
+}
+
+// freshCandidates 全新会话下敲 keys 后的候选（文本 + 编码）
+func freshCandidates(t *testing.T, keys string) [][2]string {
+	t.Helper()
+	e := realDictEngine(t)
+	typeKeys(e, keys)
+	return candPairs(e)
+}
+
+func freshSpace(t *testing.T, keys string) EngineAction {
+	t.Helper()
+	e := realDictEngine(t)
+	typeKeys(e, keys)
+	return e.HandleSpace()
+}
+
+func assertSameAsFresh(t *testing.T, e *InputEngine, keys string) {
+	t.Helper()
+	assertEq(t, e.Mode(), ModeChinese)
+	assertEq(t, e.Buffer(), keys)
+	got := candPairs(e)
+	assertTrue(t, len(got) > 0, keys, "应有候选")
+	assertEq(t, got, freshCandidates(t, keys), keys, "候选应与全新会话一致")
+}
+
+func TestEmptyCodeBackspaceRestoresWubiCandidates(t *testing.T) {
+	// 真实码表：ab 有候选（节…），abb 空码转临时英文；退格回到 ab 须回中文并恢复候选
+	e := realDictEngine(t)
+	typeKeys(e, "abb")
+	assertEq(t, e.Mode(), ModeTempEnglish)
+	act(t, e.HandleBackspace(), UpdateCandidates)
+	assertSameAsFresh(t, e, "ab")
+	// 恢复后继续敲码照常出字
+	e.HandleKey('c')
+	assertSameAsFresh(t, e, "abc")
+	act(t, e.HandleSpace(), freshSpace(t, "abc"))
+
+	// 第四码空码（aaa 有候选，aaab 无）：退格回 aaa
+	e = realDictEngine(t)
+	typeKeys(e, "aaab")
+	assertEq(t, e.Mode(), ModeTempEnglish)
+	e.HandleBackspace()
+	assertSameAsFresh(t, e, "aaa")
+
+	// 空码后继续敲了多个字母：逐个退格，回到有码前缀时恢复
+	e = realDictEngine(t)
+	typeKeys(e, "abbxyq")
+	for i := 0; i < 3; i++ {
+		e.HandleBackspace()
+		assertEq(t, e.Mode(), ModeTempEnglish)
+	}
+	assertEq(t, e.Buffer(), "abb")
+	e.HandleBackspace()
+	assertSameAsFresh(t, e, "ab")
+}
+
+func TestEmptyCodeBackspaceToEmptyThenNewCode(t *testing.T) {
+	// 空码 -> 退格删光（含对空缓冲多退几次）-> 再敲有效编码，候选与全新会话一致
+	for _, bad := range []string{"abb", "aaab", "abbx", "gbcxyz"} {
+		for _, extra := range []int{0, 3} {
+			e := realDictEngine(t)
+			typeKeys(e, bad)
+			for i := 0; i < len(bad)+extra; i++ {
+				e.HandleBackspace()
+			}
+			assertEq(t, e.Buffer(), "")
+			assertEq(t, e.Mode(), ModeChinese)
+			typeKeys(e, "ab")
+			assertSameAsFresh(t, e, "ab")
+		}
+	}
+	// 第五码顶字后跟空码再退格
+	e := realDictEngine(t)
+	typeKeys(e, "gggg")
+	committed := e.HandleKey('a')
+	assertEq(t, committed.Kind, ActionCommit)
+	typeKeys(e, "bb")
+	e.HandleBackspace()
+	assertSameAsFresh(t, e, "ab")
+}
+
+func TestSemicolonTempEnglishBackspaceStaysEnglish(t *testing.T) {
+	// 分号主动引导的临时英文：退格到有码前缀也保持英文（只有空码自动转入的才回五笔）
+	e := realDictEngine(t)
+	e.HandleSemicolon()
+	typeKeys(e, "abb")
+	e.HandleBackspace()
+	assertEq(t, e.Mode(), ModeTempEnglish)
+	assertEq(t, e.Buffer(), "ab")
+	assertTrue(t, len(e.Candidates()) == 0)
+}
+
 func TestSemicolonTempEnglish(t *testing.T) {
 	e := createTestEngine()
 	act(t, e.HandleSemicolon(), UpdateCandidates)

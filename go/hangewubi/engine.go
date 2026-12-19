@@ -209,6 +209,8 @@ type InputEngine struct {
 	punctuation *PunctuationConverter
 	// 临时英文缓冲区（分号引导模式使用）
 	tempEnglishBuffer string
+	// 当前临时英文是否由空码自动转入（退格回到有码前缀时据此回到五笔）
+	emptyCodeEnglish bool
 	// 当前页码（从 0 开始）
 	currentPage int
 	// 紧挨着的上一个按键是否为直接上屏的数字（无编码时的数字键）；
@@ -453,6 +455,7 @@ func (e *InputEngine) HandleKey(key rune) EngineAction {
 			// 转临时英文：整个缓冲（含新字母）转为临时英文缓冲，空格/回车作为英文上屏
 			e.BreakPhraseSeq()
 			e.mode = ModeTempEnglish
+			e.emptyCodeEnglish = true
 			e.tempEnglishBuffer = e.buffer
 			return UpdateCandidates
 		}
@@ -567,6 +570,13 @@ func (e *InputEngine) HandleBackspace() EngineAction {
 			return Reset
 		}
 		e.buffer = e.tempEnglishBuffer
+		// 空码自动转入的临时英文：退格回到有码前缀时回到五笔并恢复候选
+		if e.emptyCodeEnglish && isASCIILower(e.buffer) && e.codeExists() {
+			e.mode = ModeChinese
+			e.tempEnglishBuffer = ""
+			e.emptyCodeEnglish = false
+			e.updateCandidates()
+		}
 		return UpdateCandidates
 	}
 
@@ -828,8 +838,19 @@ func (e *InputEngine) reset() {
 	e.buffer = ""
 	e.candidates = e.candidates[:0]
 	e.tempEnglishBuffer = ""
+	e.emptyCodeEnglish = false
 	e.currentPage = 0
 	e.assocText = nil
+}
+
+// isASCIILower s 的每个字节是否都是 ASCII 小写字母（对应 Rust 的 bytes().all(is_ascii_lowercase)）
+func isASCIILower(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 'a' || s[i] > 'z' {
+			return false
+		}
+	}
+	return true
 }
 
 // IsAssociating 是否处于词语联想态（缓冲为空、候选为联想词后续部分）

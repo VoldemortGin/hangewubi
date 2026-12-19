@@ -1,0 +1,89 @@
+# 空码自动转临时英文后退格：回到码表前缀时恢复五笔候选；分号/大写引导的临时英文退格保持英文
+init data/wubi86.txt
+# ab 有候选，abb 空码转临时英文；退格回 ab 恢复候选，继续敲码照常出字
+key a
+key b
+key b
+backspace
+key c
+space
+# 第四码空码：aaab → 退格回 aaa
+key a
+key a
+key a
+key b
+backspace
+escape
+# 空码后继续敲多个字母：逐个退格，回到有码前缀时恢复
+key a
+key b
+key b
+key x
+key y
+key q
+backspace
+backspace
+backspace
+backspace
+space
+# 空码后退格删光（含对空缓冲多退几次），再输入有效编码
+key a
+key b
+key b
+backspace
+backspace
+backspace
+backspace
+backspace
+backspace
+key a
+key b
+space
+key g
+key b
+key c
+key x
+key y
+key z
+backspace
+backspace
+backspace
+backspace
+backspace
+backspace
+key a
+key b
+escape
+# 第五码顶字后跟空码再退格
+key g
+key g
+key g
+key g
+key a
+key b
+key b
+backspace
+space
+# 分号引导的临时英文：退格到有码前缀仍保持英文
+semicolon
+key a
+key b
+key b
+backspace
+space
+# 大写引导的临时英文：退格到小写有码前缀仍保持英文
+key A
+key b
+key b
+backspace
+backspace
+enter
+# 空码转入后退格到含大写的内容不回五笔
+key a
+key b
+key b
+key C
+backspace
+backspace
+backspace
+space
