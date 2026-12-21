@@ -961,6 +961,11 @@ class PreferencesWindow: NSWindow, NSTabViewDelegate, NSTableViewDataSource, NST
         scrollBasicTabToTop()
         NSApp.activate(ignoringOtherApps: true)
     }
+
+    func showAboutTab() {
+        showWindow()
+        tabView.selectTabViewItem(withIdentifier: "about")
+    }
 }
 
 // MARK: - Candidate Window
@@ -977,8 +982,8 @@ class CandidateWindow: NSPanel {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 300, height: 60),
                    styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: true)
-        self.level = .popUpMenu
         self.isFloatingPanel = true
+        self.level = .popUpMenu
         self.hasShadow = true
         self.isOpaque = false
         self.backgroundColor = .clear
@@ -1233,8 +1238,8 @@ class ModeIndicatorWindow: NSPanel {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 36, height: 36),
                    styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: true)
-        self.level = .popUpMenu
         self.isFloatingPanel = true
+        self.level = .popUpMenu
         self.hasShadow = true
         self.isOpaque = false
         self.backgroundColor = .clear
@@ -1462,12 +1467,7 @@ class InputController: IMKInputController {
     }
 
     @objc private func showAbout(_ sender: Any?) {
-        let alert = NSAlert()
-        alert.messageText = "晗戈五笔"
-        alert.informativeText = "版本 \(appVersionText())\n基于 Rust 引擎的五笔输入法"
-        alert.alertStyle = .informational
-        alert.addButton(withTitle: "确定")
-        alert.runModal()
+        PreferencesWindow.shared.showAboutTab()
     }
 
     // MARK: - Activation / Deactivation
