@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "hangewubi"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "cbindgen",
  "encoding_rs",
